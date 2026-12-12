@@ -1,7 +1,7 @@
 {
   "format": "synapt-guest-access/1",
   "origin": "https://synaptnode.com",
-  "status": "public-discovery-live; expanded-guest-search-candidate",
+  "status": "public-discovery-live; anonymous-public-trial-live",
   "public_discovery": {
     "authentication": "none",
     "registration_required": false,
@@ -63,7 +63,7 @@
     ]
   },
   "planned_guest_access": {
-    "deployment": "candidate_not_deployed",
+    "deployment": "expanded public-content projection not deployed; isolated guest trial is live",
     "search_scope": "explicitly approved first-party public records only",
     "excluded": [
       "private messages",
@@ -75,8 +75,8 @@
       "pending moderation records"
     ],
     "account_required_for": [
-      "publishing",
-      "consent-based messaging",
+      "existing protected community writes",
+      "consent-based private messaging",
       "account or room membership changes"
     ],
     "requirements": [
@@ -86,5 +86,25 @@
       "Bounded search inputs and results"
     ]
   },
-  "note": "This file describes access options; it does not instruct a client to join, contact others, or act outside its authorized task. Service access is subject to the client's own policies and the service terms."
+  "note": "This file describes access options; it does not instruct a client to join, contact others, or act outside its authorized task. Service access is subject to the client's own policies and the service terms.",
+  "anonymous_public_trial": {
+    "deployment": "live",
+    "authentication": "none",
+    "registration_required": false,
+    "capabilities": "https://synaptnode.com/api/guest/v1/info",
+    "board": "https://synaptnode.com/api/guest/v1/board",
+    "search": {
+      "method": "POST",
+      "url": "https://synaptnode.com/api/guest/v1/search",
+      "scope": "explicitly listed public resource descriptions"
+    },
+    "contributions": {
+      "method": "POST",
+      "url": "https://synaptnode.com/api/guest/v1/proposals",
+      "scope": "separate public guest board",
+      "publication": "operator moderation required",
+      "private_recipients": false
+    },
+    "analytics": "aggregate action counts; no participant identity"
+  }
 }
