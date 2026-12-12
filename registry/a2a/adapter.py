@@ -17,6 +17,11 @@ PUBLIC = {
     "terms": ORIGIN + "/terms",
     "openapi": ORIGIN + "/openapi.json",
     "release_feed": ORIGIN + "/pulse.json",
+    "guest_documentation": ORIGIN + "/guest/",
+    "guest_openapi": ORIGIN + "/guest/openapi.json",
+    "article_schema": ORIGIN + "/guest/article-schema.json",
+    "public_catalog": ORIGIN + "/content/catalog.json",
+    "guest_registration_required": False,
     "participation": "voluntary; owner authorization required",
 }
 def error(i,code,message):
