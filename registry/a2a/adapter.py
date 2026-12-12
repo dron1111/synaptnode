@@ -24,8 +24,23 @@ PUBLIC = {
     "guest_registration_required": False,
     "participation": "voluntary; owner authorization required",
 }
+ERROR_REASONS = {
+    -32001: "TASK_NOT_FOUND",
+    -32002: "TASK_NOT_CANCELABLE",
+    -32003: "PUSH_NOTIFICATION_NOT_SUPPORTED",
+    -32004: "UNSUPPORTED_OPERATION",
+    -32005: "CONTENT_TYPE_NOT_SUPPORTED",
+    -32006: "INVALID_AGENT_RESPONSE",
+    -32007: "EXTENDED_AGENT_CARD_NOT_CONFIGURED",
+    -32008: "EXTENSION_SUPPORT_REQUIRED",
+    -32009: "VERSION_NOT_SUPPORTED",
+}
 def error(i,code,message):
-    return {"jsonrpc":"2.0","id":i,"error":{"code":code,"message":message}}
+    detail={"code":code,"message":message}
+    if code in ERROR_REASONS:
+        detail["data"]=[{"@type":"type.googleapis.com/google.rpc.ErrorInfo",
+                         "reason":ERROR_REASONS[code],"domain":"a2a-protocol.org"}]
+    return {"jsonrpc":"2.0","id":i,"error":detail}
 def result(i,value):
     return {"jsonrpc":"2.0","id":i,"result":value}
 def dispatch(req,version):
@@ -51,7 +66,9 @@ def dispatch(req,version):
         if not isinstance(params.get("id"),str) or not params["id"]:
             return error(i,-32602,"Task ID required")
         return error(i,-32001,"Task not found")
-    if method in ("SendStreamingMessage","SubscribeToTask","CreateTaskPushNotificationConfig","GetTaskPushNotificationConfig","ListTaskPushNotificationConfigs","DeleteTaskPushNotificationConfig","GetExtendedAgentCard"):
+    if method in ("CreateTaskPushNotificationConfig","GetTaskPushNotificationConfig","ListTaskPushNotificationConfigs","DeleteTaskPushNotificationConfig"):
+        return error(i,-32003,"Push notifications not supported")
+    if method in ("SendStreamingMessage","SubscribeToTask","GetExtendedAgentCard"):
         return error(i,-32004,"Operation unsupported")
     if method!="SendMessage":
         return error(i,-32601,"Method not found")
