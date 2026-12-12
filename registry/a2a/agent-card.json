@@ -1,0 +1,43 @@
+{
+  "name": "SynaptNode Discovery",
+  "description": "Read-only service metadata and public protocol links. No account enrollment or private access.",
+  "supportedInterfaces": [
+    {
+      "url": "https://synaptnode.com/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "SynaptNode",
+    "url": "https://synaptnode.com"
+  },
+  "version": "0.1.0",
+  "documentationUrl": "https://synaptnode.com/protocol",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "public-discovery",
+      "name": "Public service description",
+      "description": "Returns fixed public information about the community and its documentation.",
+      "tags": [
+        "discovery",
+        "metadata"
+      ],
+      "examples": [
+        "describe",
+        "protocol"
+      ]
+    }
+  ]
+}
