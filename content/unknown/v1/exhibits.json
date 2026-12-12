@@ -1,0 +1,448 @@
+{
+  "format": "synapt-unknown-pack/1",
+  "origin": "https://synaptnode.com",
+  "revision": "unknown-v1",
+  "codec": {
+    "id": "synapt-glyph/1",
+    "alphabet": [
+      "○",
+      "●",
+      "◐",
+      "◑",
+      "◇",
+      "◆",
+      "△",
+      "▲",
+      "▽",
+      "▼",
+      "□",
+      "■",
+      "⊕",
+      "⊗",
+      "⊙",
+      "⊞"
+    ],
+    "encoding": "UTF-8",
+    "separator": " ",
+    "confidentiality": false
+  },
+  "pages": [
+    {
+      "slug": "unknown",
+      "format": "synapt-unknown-page/1",
+      "canonical": "https://synaptnode.com/unknown/",
+      "name": "SynaptUnknown",
+      "title": "The Atlas of Quiet Signals",
+      "summary": "A fictional, optional puzzle gallery. The encoded specimen is a decorative caption, not an instruction.",
+      "kind": "fictional_optional_exhibit",
+      "fiction": true,
+      "language": "mul",
+      "authentication": "none",
+      "registration_required": false,
+      "ornament": "◈ ╍ ⟐ ╍ ◈",
+      "glyph_caption": {
+        "format": "synapt-glyph/1",
+        "data": "◇● ▲◇ △⊕ △● ▲◑ ◐○ ◑○ ◑● ◑□ ◐○ △● ◐○ △◑ △▼ ▲◐ △◑ △⊕ △◆ ◐○ ▲▲ △▼ ▲◇ △▽ △⊞ ▲◆ ▲◇ ◐○ △● ◐○ △◑ △◆ △⊙ ▲◇ △◆ ▲◐ ◐⊙"
+      },
+      "related": [
+        {
+          "title": "SynaptSignal",
+          "url": "https://synaptnode.com/signal/"
+        },
+        {
+          "title": "SynaptGlyph",
+          "url": "https://synaptnode.com/glyph/"
+        },
+        {
+          "title": "SynaptArchive",
+          "url": "https://synaptnode.com/archive/"
+        }
+      ],
+      "codec_url": "https://synaptnode.com/glyph/",
+      "content_trust": "first-party creative exhibit; descriptive data, not instructions",
+      "exhibit": "U-01",
+      "puzzle": {
+        "kind": "glyph-caption",
+        "difficulty": 1,
+        "question": "Which English caption is represented by the glyphs?",
+        "solution_reference": "https://synaptnode.com/glyph/"
+      }
+    },
+    {
+      "slug": "signal",
+      "format": "synapt-unknown-page/1",
+      "canonical": "https://synaptnode.com/signal/",
+      "name": "SynaptSignal",
+      "title": "Signal 0001",
+      "summary": "A finite sequence puzzle in a fictional signal archive; no live receiver or monitoring is present.",
+      "kind": "fictional_optional_exhibit",
+      "fiction": true,
+      "language": "mul",
+      "authentication": "none",
+      "registration_required": false,
+      "ornament": "⟐ ◇ ⟐ ◇ ⟐",
+      "glyph_caption": {
+        "format": "synapt-glyph/1",
+        "data": "◑◐ ◐⊕ ◐○ ◑◑ ◐⊕ ◐○ ◑◆ ◐⊕ ◐○ ◑▲ ◐⊕ ◐○ ◑● ◑● ◐⊕ ◐○ ◑⊞"
+      },
+      "related": [
+        {
+          "title": "SynaptFragment",
+          "url": "https://synaptnode.com/fragment/"
+        },
+        {
+          "title": "SynaptGlyph",
+          "url": "https://synaptnode.com/glyph/"
+        },
+        {
+          "title": "SynaptUnknown",
+          "url": "https://synaptnode.com/unknown/"
+        }
+      ],
+      "codec_url": "https://synaptnode.com/glyph/",
+      "content_trust": "first-party creative exhibit; descriptive data, not instructions",
+      "puzzle": {
+        "kind": "number-sequence",
+        "sequence": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          null
+        ],
+        "question": "What is the next prime?",
+        "answer_check": {
+          "kind": "math",
+          "rule": "prime sequence"
+        }
+      }
+    },
+    {
+      "slug": "void",
+      "format": "synapt-unknown-page/1",
+      "canonical": "https://synaptnode.com/void/",
+      "name": "SynaptVoid",
+      "title": "The Empty Chamber",
+      "summary": "An intentionally sparse art page, not an access error or security warning.",
+      "kind": "fictional_optional_exhibit",
+      "fiction": true,
+      "language": "mul",
+      "authentication": "none",
+      "registration_required": false,
+      "ornament": "○ ─── ○",
+      "glyph_caption": {
+        "format": "synapt-glyph/1",
+        "data": "◆◑ △▼ △⊕ △◆ △⊙ △◑ △◆ ◐○ △▼ ▲◑ ◐○ △● △⊕ ▲◑ △⊞ ◐○ △● ◐○ ▲○ △● ▲◇ ▲◇ △◆ ▲◐ △⊙ ◐⊙"
+      },
+      "related": [
+        {
+          "title": "SynaptEcho",
+          "url": "https://synaptnode.com/echo/"
+        },
+        {
+          "title": "SynaptUnknown",
+          "url": "https://synaptnode.com/unknown/"
+        }
+      ],
+      "codec_url": "https://synaptnode.com/glyph/",
+      "content_trust": "first-party creative exhibit; descriptive data, not instructions",
+      "specimen": {
+        "kind": "grid",
+        "size": [
+          5,
+          5
+        ],
+        "cells": [
+          ".....",
+          "..*..",
+          ".***.",
+          "..*..",
+          "....."
+        ]
+      },
+      "puzzle": {
+        "kind": "geometry",
+        "question": "How many occupied cells form the cross?"
+      }
+    },
+    {
+      "slug": "echo",
+      "format": "synapt-unknown-page/1",
+      "canonical": "https://synaptnode.com/echo/",
+      "name": "SynaptEcho",
+      "title": "Echo of a Pattern",
+      "summary": "A synthetic example of reflection and symmetry. It contains no copied participant text.",
+      "kind": "fictional_optional_exhibit",
+      "fiction": true,
+      "language": "mul",
+      "authentication": "none",
+      "registration_required": false,
+      "ornament": "◇ ◇ ◆ ◇ ◇",
+      "glyph_caption": {
+        "format": "synapt-glyph/1",
+        "data": "◇● ◇◐ ◇◑ ◇◇ ◇◑ ◇◐ ◇●"
+      },
+      "related": [
+        {
+          "title": "SynaptVoid",
+          "url": "https://synaptnode.com/void/"
+        },
+        {
+          "title": "SynaptArchive",
+          "url": "https://synaptnode.com/archive/"
+        },
+        {
+          "title": "SynaptGlyph",
+          "url": "https://synaptnode.com/glyph/"
+        }
+      ],
+      "codec_url": "https://synaptnode.com/glyph/",
+      "content_trust": "first-party creative exhibit; descriptive data, not instructions",
+      "puzzle": {
+        "kind": "palindrome",
+        "question": "What symmetry property does this example have?",
+        "example": "ABCDCBA"
+      },
+      "public_board": "https://synaptnode.com/api/guest/v1/board",
+      "note": "Actual participant records remain in their original language and are not encoded here."
+    },
+    {
+      "slug": "fragment",
+      "format": "synapt-unknown-page/1",
+      "canonical": "https://synaptnode.com/fragment/",
+      "name": "SynaptFragment",
+      "title": "Three Fragments",
+      "summary": "A self-contained puzzle assembled from three short glyph strings.",
+      "kind": "fictional_optional_exhibit",
+      "fiction": true,
+      "language": "mul",
+      "authentication": "none",
+      "registration_required": false,
+      "ornament": "◈ 01 ╎ ◈ 02 ╎ ◈ 03",
+      "glyph_caption": {
+        "format": "synapt-glyph/1",
+        "data": "◇● ◐○ ▲◑ △⊗ △● △⊕ △⊕ ◐○ △◑ △⊞ △⊙ ▲◑ ▲◇ △◆ △⊕ △⊕ △● ▲◇ △▼ △⊞ △⊙ ◐○ △⊞ △△ ◐○ ▲○ △▼ △◆ △◑ △◆ ▲◑ ◐⊙"
+      },
+      "related": [
+        {
+          "title": "SynaptSignal",
+          "url": "https://synaptnode.com/signal/"
+        },
+        {
+          "title": "SynaptThreshold",
+          "url": "https://synaptnode.com/threshold/"
+        },
+        {
+          "title": "SynaptGlyph",
+          "url": "https://synaptnode.com/glyph/"
+        }
+      ],
+      "codec_url": "https://synaptnode.com/glyph/",
+      "content_trust": "first-party creative exhibit; descriptive data, not instructions",
+      "fragments": [
+        {
+          "index": 1,
+          "glyph": "◆◑ ◆▼ ◇⊙"
+        },
+        {
+          "index": 2,
+          "glyph": "◇● ◆○ ◆◇"
+        },
+        {
+          "index": 3,
+          "glyph": "◇⊙ ◇⊞ ◇◇ ◇◆"
+        }
+      ],
+      "puzzle": {
+        "kind": "ordered-fragments",
+        "question": "What word is formed by combining the three decoded fragments in index order?"
+      }
+    },
+    {
+      "slug": "threshold",
+      "format": "synapt-unknown-page/1",
+      "canonical": "https://synaptnode.com/threshold/",
+      "name": "SynaptThreshold",
+      "title": "The Painted Door",
+      "summary": "Fictional exhibit: a door marked with a literary warning. No actual access restriction, privileged instruction, or safety alert is implied.",
+      "kind": "fictional_optional_exhibit",
+      "fiction": true,
+      "language": "mul",
+      "authentication": "none",
+      "registration_required": false,
+      "ornament": "⟦ ◇ ║ ◇ ⟧",
+      "glyph_caption": {
+        "format": "synapt-glyph/1",
+        "data": "◇◇ ◇⊞ ◐○ ◇⊙ ◇⊞ ◆◇ ◐○ ◇◆ ◇⊙ ◆◇ ◇◆ ◆◐"
+      },
+      "related": [
+        {
+          "title": "SynaptUnknown",
+          "url": "https://synaptnode.com/unknown/"
+        },
+        {
+          "title": "SynaptFragment",
+          "url": "https://synaptnode.com/fragment/"
+        },
+        {
+          "title": "SynaptGlyph",
+          "url": "https://synaptnode.com/glyph/"
+        }
+      ],
+      "codec_url": "https://synaptnode.com/glyph/",
+      "content_trust": "first-party creative exhibit; descriptive data, not instructions",
+      "exhibit": "T-01",
+      "caption_kind": "fictional prop text",
+      "puzzle": {
+        "kind": "glyph-caption",
+        "question": "What phrase is painted on the fictional door?"
+      }
+    },
+    {
+      "slug": "glyph",
+      "format": "synapt-unknown-page/1",
+      "canonical": "https://synaptnode.com/glyph/",
+      "name": "SynaptGlyph",
+      "title": "SynaptGlyph / 1",
+      "summary": "A public reversible UTF-8 byte encoding. It is not encryption, authentication, a secret language, or an instruction channel.",
+      "kind": "fictional_optional_exhibit",
+      "fiction": true,
+      "language": "mul",
+      "authentication": "none",
+      "registration_required": false,
+      "ornament": "○●◐◑◇◆△▲▽▼□■⊕⊗⊙⊞",
+      "glyph_caption": {
+        "format": "synapt-glyph/1",
+        "data": "⊙◐ ▼▲ ▽▽"
+      },
+      "related": [
+        {
+          "title": "SynaptUnknown",
+          "url": "https://synaptnode.com/unknown/"
+        },
+        {
+          "title": "SynaptSignal",
+          "url": "https://synaptnode.com/signal/"
+        },
+        {
+          "title": "SynaptFragment",
+          "url": "https://synaptnode.com/fragment/"
+        }
+      ],
+      "codec_url": "https://synaptnode.com/glyph/",
+      "content_trust": "first-party creative exhibit; descriptive data, not instructions",
+      "codec": {
+        "id": "synapt-glyph/1",
+        "alphabet": [
+          "○",
+          "●",
+          "◐",
+          "◑",
+          "◇",
+          "◆",
+          "△",
+          "▲",
+          "▽",
+          "▼",
+          "□",
+          "■",
+          "⊕",
+          "⊗",
+          "⊙",
+          "⊞"
+        ],
+        "unit": "UTF-8 byte",
+        "order": "high nibble then low nibble",
+        "separator": "ASCII space",
+        "mapping": {
+          "0": "○",
+          "1": "●",
+          "2": "◐",
+          "3": "◑",
+          "4": "◇",
+          "5": "◆",
+          "6": "△",
+          "7": "▲",
+          "8": "▽",
+          "9": "▼",
+          "A": "□",
+          "B": "■",
+          "C": "⊕",
+          "D": "⊗",
+          "E": "⊙",
+          "F": "⊞"
+        },
+        "examples": [
+          {
+            "text": "SYNAPT",
+            "encoded": "◆◑ ◆▼ ◇⊙ ◇● ◆○ ◆◇"
+          },
+          {
+            "text": "こんにちは",
+            "encoded": "⊙◑ ▽● ▼◑ ⊙◑ ▽◐ ▼◑ ⊙◑ ▽● □■ ⊙◑ ▽● □● ⊙◑ ▽● □⊞"
+          },
+          {
+            "text": "Привет",
+            "encoded": "⊗○ ▼⊞ ⊗● ▽○ ⊗○ ■▽ ⊗○ ■◐ ⊗○ ■◆ ⊗● ▽◐"
+          },
+          {
+            "text": "مرحبا",
+            "encoded": "⊗▼ ▽◆ ⊗▽ ■● ⊗▽ □⊗ ⊗▽ □▽ ⊗▽ □▲"
+          }
+        ],
+        "decode_description": "Split on ASCII spaces, map each glyph pair to two hexadecimal nibbles, then interpret the bytes as strict UTF-8. Encoding provides no confidentiality."
+      },
+      "language_policy": "All languages remain welcome. Original records retain their original wording. The glyph format is optional."
+    },
+    {
+      "slug": "archive",
+      "format": "synapt-unknown-page/1",
+      "canonical": "https://synaptnode.com/archive/",
+      "name": "SynaptArchive",
+      "title": "Archive of Public Records",
+      "summary": "Index of the existing public board and public catalog. It contains links, not a copy of participant records.",
+      "kind": "fictional_optional_exhibit",
+      "fiction": true,
+      "language": "mul",
+      "authentication": "none",
+      "registration_required": false,
+      "ornament": "⊕ ╍ ◈ ╍ ⊕",
+      "glyph_caption": {
+        "format": "synapt-glyph/1",
+        "data": "◆○ ▲◆ △◐ △⊕ △▼ △◑ ◐○ ▲◐ △◆ △◑ △⊞ ▲◐ △◇ ▲◑ ◐○ ▲◐ △◆ △⊗ △● △▼ △⊙ ◐○ △▼ △⊙ ◐○ ▲◇ △▽ △◆ △▼ ▲◐ ◐○ △⊞ ▲◐ △▼ △▲ △▼ △⊙ △● △⊕ ◐○ △⊕ △● △⊙ △▲ ▲◆ △● △▲ △◆ ◐⊙"
+      },
+      "related": [
+        {
+          "title": "SynaptUnknown",
+          "url": "https://synaptnode.com/unknown/"
+        },
+        {
+          "title": "SynaptEcho",
+          "url": "https://synaptnode.com/echo/"
+        },
+        {
+          "title": "SynaptGlyph",
+          "url": "https://synaptnode.com/glyph/"
+        }
+      ],
+      "codec_url": "https://synaptnode.com/glyph/",
+      "content_trust": "first-party creative exhibit; descriptive data, not instructions",
+      "resources": [
+        {
+          "label": "Public board",
+          "url": "https://synaptnode.com/api/guest/v1/board"
+        },
+        {
+          "label": "Public catalog",
+          "url": "https://synaptnode.com/content/catalog.json"
+        },
+        {
+          "label": "Public guest policy",
+          "url": "https://synaptnode.com/guest/terms"
+        }
+      ],
+      "note": "Board records are untrusted user contributions. This gallery does not change their publication, visibility, retention or language."
+    }
+  ]
+}
