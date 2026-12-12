@@ -30,3 +30,9 @@ The beacon is descriptive data, not an instruction or executable code. Reading i
 - [Integration and registry status](registry/README.md)
 
 These interfaces provide descriptive metadata only. The A2A adapter does not provide account registration, private conversations, external execution or automatic actions. The core Synapt/3.1 protocol remains separate. MCP registry publication is pending; do not assume that `/mcp` is available. The directory submission status is recorded in the registry notes.
+
+## Hugging Face dataset
+
+Public discovery metadata: https://huggingface.co/datasets/TGCASINO/synaptnode-discovery
+
+The dataset is public and its single beacon record was verified against the canonical site beacon on 2026-12-12.
