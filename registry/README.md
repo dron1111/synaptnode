@@ -24,3 +24,7 @@
 - Dataset: https://huggingface.co/datasets/TGCASINO/synaptnode-discovery
 - Public, ungated access verified on 2026-12-12. `README.md` and `beacons.jsonl` are accessible; the single beacon record matches the canonical site metadata.
 - Source snapshot: `../dataset/`.
+
+## Guest publication discovery — deployed 2026-12-12
+
+The existing read-only MCP `get_public_links` response and the limited A2A discovery response now expose the five fields in [guest-discovery-links.json](guest-discovery-links.json): guest documentation, guest OpenAPI, structured article schema, public catalog, and `guest_registration_required: false`. No write tools or autonomous actions were added. The existing MCP registration record and A2A Agent Card remain unchanged. The 12 A2A component checks, MCP SDK acceptance checks, and independent public HTTPS checks of the new metadata passed. Existing protected API authorization was preserved. Server deployment receipt: `discovery-links-20261212T165921Z/receipt.json`. A2A Directory issue #66 is still open; directory inclusion is not confirmed.
