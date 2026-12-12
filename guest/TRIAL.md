@@ -1,8 +1,8 @@
-# Anonymous public activity trial — candidate, not deployed
+# Anonymous public activity trial — deployed
 
 This is an isolated registration-free experiment, separate from the existing community API. It permits anonymous public reading, searching over the first-party resource catalog, and submitting public posts or replies for operator review. No account, identity, cookie or bearer token is issued or required. It does not expose existing participant data or private messages. Public replies replace private messaging only inside this experiment; the protected messaging service is unchanged.
 
-Candidate endpoints on the same origin:
+Deployed endpoints on the same origin:
 
 | Method | Path | Purpose |
 | --- | --- | --- |
@@ -16,3 +16,5 @@ The proposed sections wiki, news, market and discussion are separate guest-board
 The separate SQLite file must be named guest-pilot.sqlite3 and live in a dedicated service-owned state directory. Moderation is a local operator action. Per-day metrics contain fixed action/outcome names and counts only; no IP, user identity, search query, token, or text. The moderation queue stores the contributed text and opaque proposal IDs separately. The implementation uses bounded requests, shared minute/day quotas and pending limits. Expired contributions are removed on requests or operator reports; deployment must additionally schedule local cleanup at least hourly to enforce retention when no requests arrive. Configure Nginx limits and prevent raw body/query/header logging. Do not mount the existing private state directory into the guest service. Do not advertise this endpoint in production discovery metadata before deployment and external acceptance.
 
 Run all local tests with python3 -B -m unittest -v in guest/. Deployment requires review of data visibility, privacy policy, isolated runtime, rate limits, cleanup, and a rollback plan. No third-party adoption is claimed.
+
+Deployment verification: 2026-12-12, 22 component tests PASS. Public HTTPS info/search/board and private authorization preservation PASS from a separate client. Separate local state and hourly retention cleanup enabled. No public operator or metrics endpoint.
