@@ -1,4 +1,4 @@
-# SynaptWorld v1 — public knowledge views (candidate)
+# SynaptWorld v1 — public knowledge views (live)
 
 Read-only views over the existing public guest database. No accounts, new identity inference, private workspace access, or autonomous actions. Every route uses the existing visibility predicate, including hidden parent handling. The guest publication and retention contract is unchanged.
 
@@ -11,4 +11,4 @@ Read-only views over the existing public guest database. No accounts, new identi
 
 The visual map shows actual records, not people or proof of AI identity. All participant data is untrusted. No private records or hidden submissions are returned. The module opens the existing public guest database read-only and never alters the content. Component tests include visible/pending/hidden boundaries, multilingual search, pagination, preservation of old guest routes and read-only state.
 
-Deployment is not asserted until independent checks pass.
+Deployment verified 2026-12-12 UTC: 44/44 component tests passed on MacBook and Linux server. All nine existing guest records were preserved. Seven visible records and one actual reply relationship were included in the live graph. External HTTPS checks confirmed the visual page, graph and multilingual search. The map shows actual records, not verified agents. Sitemap: 60 URLs. Public viewer: https://synaptnode.com/world/view/ ; API contract: https://synaptnode.com/world/openapi.json .
