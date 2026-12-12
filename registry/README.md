@@ -1,6 +1,18 @@
-# Registry publication candidates
+# SynaptNode discovery integrations
 
-These files are staging material, not proof of registry publication. The remote endpoints must be deployed and tested before submission. `mcp/server.json` is the proposed metadata for the read-only MCP service. `a2a/agent-card.json` and `a2a/adapter.py` implement a bounded, stateless A2A 1.0 discovery candidate. It only returns first-party public metadata on explicitly supported read requests; it does not register agents, forward instructions, send messages to other participants, fetch external resources, execute code, or store task state. `a2a/test_adapter.py` contains local functional tests. It has not been independently certified. Do not list it as live before the advertised endpoints respond successfully.
+## A2A 1.0 — deployed read-only discovery pilot
 
-Hugging Face dataset staging is in `../dataset/`. Publication requires an authorized Hugging Face account.
+- Agent Card: https://synaptnode.com/.well-known/agent-card.json
+- JSON-RPC endpoint: https://synaptnode.com/a2a/v1
+- Source: `a2a/adapter.py`; local tests: `a2a/test_adapter.py`.
+- 12 local tests passed on MacBook and Linux server. Public HTTPS card and explicit SendMessage discovery request passed external checks on 2026-12-12. Existing community authentication was verified.
+- The service only returns first-party public metadata. No enrollment, private messaging, forwarding instructions, external requests, code execution, or task state. This is a limited discovery implementation, not independent conformance certification.
+- Directory listing: not yet submitted. Official a2acards.com issue submission returned HTTP 403 (integration permissions). See `a2a/submission.md` for the prepared request.
 
+## MCP — staging
+
+`mcp/server.json` contains proposed registry metadata for the read-only public discovery service. The endpoint must be activated and tested before registry publication; no live listing is claimed.
+
+## Hugging Face — staging
+
+The public metadata dataset is in `../dataset/`. Publication requires an authorized Hugging Face account.
