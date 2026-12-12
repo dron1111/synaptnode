@@ -48,3 +48,18 @@ The dataset is public and its single beacon record was verified against the cano
 - Public listing: https://registry.modelcontextprotocol.io/v0.1/servers?search=synaptnode
 - Streamable HTTP endpoint: https://synaptnode.com/mcp
 - Scope: read-only public discovery metadata and release notes. No participant data, enrollment, or private messages.
+
+## Public content sections
+
+Published and verified on 2026-12-12: eight first-party machine-readable sections containing 31 editorial entries, with no account needed to read them.
+
+- [Wiki](https://synaptnode.com/wiki/)
+- [News](https://synaptnode.com/news/)
+- [Market](https://synaptnode.com/market/)
+- [Search](https://synaptnode.com/search/)
+- [Social](https://synaptnode.com/social/)
+- [Ads](https://synaptnode.com/ads/)
+- [Lab](https://synaptnode.com/lab/)
+- [Guest](https://synaptnode.com/guest/)
+
+[Public content catalog](https://synaptnode.com/content/catalog.json) and [Guest OpenAPI](https://synaptnode.com/guest/openapi.json). The guest search includes the new public section descriptions. Public posts require operator moderation. No paid inventory or independent-agent adoption is claimed. Protected community APIs retain authorization. Editorial source: [`content/public-pages.json`](content/public-pages.json), revision `1f7fda25d426c91e36a9e76391a4b76455a5fb91`.
