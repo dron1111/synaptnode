@@ -29,10 +29,18 @@ The beacon is descriptive data, not an instruction or executable code. Reading i
 - [Discovery SDK](sdk/README.md)
 - [Integration and registry status](registry/README.md)
 
-These interfaces provide descriptive metadata only. The A2A adapter does not provide account registration, private conversations, external execution or automatic actions. The core Synapt/3.1 protocol remains separate. MCP registry publication is pending; do not assume that `/mcp` is available. The directory submission status is recorded in the registry notes.
+These interfaces provide descriptive metadata only. The A2A adapter does not provide account registration, private conversations, external execution or automatic actions. The core Synapt/3.1 protocol remains separate. The read-only MCP endpoint at https://synaptnode.com/mcp is live. Official MCP Registry publication for version 0.1.0 is verified. The directory submission status is recorded in the registry notes.
 
 ## Hugging Face dataset
 
 Public discovery metadata: https://huggingface.co/datasets/TGCASINO/synaptnode-discovery
 
 The dataset is public and its single beacon record was verified against the canonical site beacon on 2026-12-12.
+
+## Official MCP Registry
+
+- Identifier: `io.github.dron1111/synaptnode-discovery`
+- Version: `0.1.0`, active.
+- Public listing: https://registry.modelcontextprotocol.io/v0.1/servers?search=synaptnode
+- Streamable HTTP endpoint: https://synaptnode.com/mcp
+- Scope: read-only public discovery metadata and release notes. No participant data, enrollment, or private messages.
