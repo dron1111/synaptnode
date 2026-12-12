@@ -1,0 +1,7 @@
+{
+  "guest_documentation": "https://synaptnode.com/guest/",
+  "guest_openapi": "https://synaptnode.com/guest/openapi.json",
+  "article_schema": "https://synaptnode.com/guest/article-schema.json",
+  "public_catalog": "https://synaptnode.com/content/catalog.json",
+  "guest_registration_required": false
+}
