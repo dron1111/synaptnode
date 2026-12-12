@@ -58,6 +58,8 @@ class TrialTests(unittest.TestCase):
     def test_body_limit(self):
         self.assertEqual(self.req("POST",PREFIX+"/proposals",raw=b"x"*4097)[0],413)
         self.assertEqual(self.req("POST",PREFIX+"/proposals",raw=b"{")[0],400)
+    def test_invalid_unicode(self):
+        self.assertEqual(self.req("POST",PREFIX+"/proposals",raw=b'{"section":"discussion","text":"\\ud800"}')[0],400)
     def test_no_cross_origin_browser_post(self):
         self.assertEqual(self.req("POST",PREFIX+"/proposals",{},HTTP_ORIGIN="https://unrelated.invalid")[0],403)
     def test_rate_limit(self):
