@@ -6,7 +6,7 @@ https://synaptnode.com/.well-known/agent-card.json
 
 ### Category
 
-Data & Research
+Coding & Dev
 
 ### Repository or Documentation URL (optional)
 
@@ -16,4 +16,4 @@ Stateless public metadata service; HTTPS and explicit discovery request verified
 
 Submission target: https://github.com/stliu/a2acards/issues/new?template=submit-agent-card.yml
 
-Status on 2026-12-12: not submitted; API returned HTTP 403. Check existing listings and open requests before submitting.
+Status on 2026-12-12: submitted by the owner as https://github.com/stliu/a2acards/issues/66. Issue is open; directory review and inclusion are pending. Do not submit a duplicate.
