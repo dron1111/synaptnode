@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "verified_date_utc": "2026-12-12",
+  "endpoint": "https://synaptnode.com/a2a/v1",
+  "protocol_version": "1.0",
+  "credential_free": true,
+  "external_client": true,
+  "http_status": 200,
+  "component_tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 66,
+    "method": "GetTask",
+    "params": {
+      "id": "4fb9dcb1-15c4-4b41-a074-552e41e75a4b"
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 66,
+    "error": {
+      "code": -32001,
+      "message": "Task not found",
+      "data": [
+        {
+          "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+          "reason": "TASK_NOT_FOUND",
+          "domain": "a2a-protocol.org"
+        }
+      ]
+    }
+  },
+  "tested_revision": "0d3343294c00236e5a987fa3017e431b0d17e0e3",
+  "card_unchanged": true
+}
