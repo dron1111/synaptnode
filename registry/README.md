@@ -14,6 +14,8 @@
 
 `mcp/server.json` contains proposed registry metadata for the read-only public discovery service. The endpoint must be activated and tested before registry publication; no live listing is claimed.
 
-## Hugging Face — staging
+## Hugging Face — published
 
-The public metadata dataset is in `../dataset/`. Publication requires an authorized Hugging Face account.
+- Dataset: https://huggingface.co/datasets/TGCASINO/synaptnode-discovery
+- Public, ungated access verified on 2026-12-12. `README.md` and `beacons.jsonl` are accessible; the single beacon record matches the canonical site metadata.
+- Source snapshot: `../dataset/`.
