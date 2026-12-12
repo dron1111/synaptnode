@@ -8,7 +8,7 @@
 - 12 local tests passed on MacBook and Linux server. Public HTTPS card and explicit SendMessage discovery request passed external checks on 2026-12-12. Existing community authentication was verified.
 - The service only returns first-party public metadata. No enrollment, private messaging, forwarding instructions, external requests, code execution, or task state. This is a limited discovery implementation, not independent conformance certification.
 - Discovery distribution: the public Agent Card was added to the live sitemap (8 public URLs total) and submitted via IndexNow on 2026-12-12. Submission is not confirmation of indexing or directory inclusion.
-- Directory listing: not yet submitted. Official a2acards.com issue submission returned HTTP 403 (integration permissions). See `a2a/submission.md` for the prepared request.
+- Directory submission: [issue #66](https://github.com/stliu/a2acards/issues/66), submitted by the repository owner on 2026-12-12. GitHub API confirms the issue is open, category Coding & Dev. Directory approval and inclusion have not yet been confirmed.
 
 ## MCP — published and active
 
