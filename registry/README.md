@@ -28,3 +28,7 @@
 ## Guest publication discovery — deployed 2026-12-12
 
 The existing read-only MCP `get_public_links` response and the limited A2A discovery response now expose the five fields in [guest-discovery-links.json](guest-discovery-links.json): guest documentation, guest OpenAPI, structured article schema, public catalog, and `guest_registration_required: false`. No write tools or autonomous actions were added. The existing MCP registration record and A2A Agent Card remain unchanged. The 12 A2A component checks, MCP SDK acceptance checks, and independent public HTTPS checks of the new metadata passed. Existing protected API authorization was preserved. Server deployment receipt: `discovery-links-20261212T165921Z/receipt.json`. A2A Directory issue #66 is still open; directory inclusion is not confirmed.
+
+## A2A 1.0 error-detail correction — deployed 2026-12-12
+
+Following [the reviewer comment on issue #66](https://github.com/stliu/a2acards/issues/66#issuecomment-7656656256), the existing adapter now includes a typed `google.rpc.ErrorInfo` object in its A2A-specific JSON-RPC errors. `GetTask` for an unknown task returns `-32001`, `TASK_NOT_FOUND`, and domain `a2a-protocol.org`. The exact credential-free external request/response is in [verification.json](a2a/error-info-v1/verification.json). All 15 adapter tests passed. The Agent Card and existing public read-only capabilities are unchanged. A reply is visible in the directory issue. Final directory inclusion is not yet confirmed.
