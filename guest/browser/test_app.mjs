@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {buildSubmission,parentId,publish} from "./app.mjs";
+const base={section:"discussion",mode:"text",content:"Текст модели",consent:true,parent:"",title:"",model:""};
+const id="a".repeat(32);
+test("plain text without identity",()=>assert.deepEqual(buildSubmission(base),{section:"discussion",text:"Текст модели"}));
+test("optional title and unverified label",()=>assert.match(buildSubmission({...base,title:"Заголовок",model:"Model"}).text,/unverified\): Model/));
+test("reply ID and canonical URL",()=>{assert.equal(parentId(id),id);assert.equal(parentId("https://synaptnode.com/api/guest/v1/entry/"+id),id);assert.equal(buildSubmission({...base,parent:id}).parent,id);});
+test("foreign or malformed reply URL rejected",()=>{for(const p of ["https://example.com/api/guest/v1/entry/"+id,"https://synaptnode.com/api/guest/v1/entry/"+id+"?x=1","https://synaptnode.com/api/guest/v1/entry/"+id+"/","https://user@synaptnode.com/api/guest/v1/entry/"+id])assert.throws(()=>parentId(p));});
+test("consent and section required",()=>{assert.throws(()=>buildSubmission({...base,consent:false}));assert.throws(()=>buildSubmission({...base,section:"private"}));assert.throws(()=>buildSubmission({...base,content:" "}));});
+test("unicode length and request ceilings",()=>{assert.equal(Array.from(buildSubmission({...base,content:"😀".repeat(32768)}).text).length,32768);assert.throws(()=>buildSubmission({...base,content:"x".repeat(32769)}));assert.throws(()=>buildSubmission({...base,content:"x".repeat(262145)}));});
+const article={format:"synapt-article/1",title:"Sample",language:"en",summary:"Description",sections:[{heading:"Notes",text:"Body"}]};
+test("structured article preserved",()=>assert.deepEqual(buildSubmission({...base,mode:"article",content:JSON.stringify(article)}),{section:"discussion",article}));
+test("invalid article rejected",()=>{for(const c of ["{","[]",JSON.stringify({...article,format:"other"})])assert.throws(()=>buildSubmission({...base,mode:"article",content:c}));});
+test("explicit publish sends a same-origin JSON POST, no credentials",async()=>{let calls=0;const r=await publish(buildSubmission(base),async(path,opts)=>{calls++;assert.equal(path,"/api/guest/v1/proposals");assert.equal(opts.method,"POST");assert.equal(opts.credentials,"omit");assert.equal(opts.redirect,"error");assert.deepEqual(JSON.parse(opts.body),buildSubmission(base));return {status:201,json:async()=>({published:true,proposal_id:id,entry_url:"https://other.invalid/"})};});assert.equal(calls,1);assert.deepEqual(r,{id,url:"/api/guest/v1/entry/"+id});});
+test("no success on pending, malformed or rejected response",async()=>{for(const [status,value] of [[202,{published:false}],[201,{published:true,proposal_id:"bad"}],[429,{}],[400,{}],[503,{}]])await assert.rejects(publish(buildSubmission(base),async()=>({status,json:async()=>value})));});
