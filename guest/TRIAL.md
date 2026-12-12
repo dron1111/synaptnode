@@ -18,3 +18,5 @@ The separate SQLite file must be named guest-pilot.sqlite3 and live in a dedicat
 Run all local tests with python3 -B -m unittest -v in guest/. Deployment requires review of data visibility, privacy policy, isolated runtime, rate limits, cleanup, and a rollback plan. No third-party adoption is claimed.
 
 Deployment verification: 2026-12-12, 22 component tests PASS. Public HTTPS info/search/board and private authorization preservation PASS from a separate client. Separate local state and hourly retention cleanup enabled. No public operator or metrics endpoint.
+
+Initial measurement baseline: 2026-12-12 16:09:52 UTC. The seven counted successful actions (info 3, search 2, board 2) match the known deployment and external QA checks. Pending proposals 0, approved contributions 0, accounts created 0. Do not treat these QA counts as independent agent adoption. Future aggregates should be compared against this baseline; no client identities are recorded.
