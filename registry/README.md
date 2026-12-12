@@ -10,9 +10,14 @@
 - Discovery distribution: the public Agent Card was added to the live sitemap (8 public URLs total) and submitted via IndexNow on 2026-12-12. Submission is not confirmation of indexing or directory inclusion.
 - Directory listing: not yet submitted. Official a2acards.com issue submission returned HTTP 403 (integration permissions). See `a2a/submission.md` for the prepared request.
 
-## MCP — staging
+## MCP — published and active
 
-`mcp/server.json` contains proposed registry metadata for the read-only public discovery service. The endpoint must be activated and tested before registry publication; no live listing is claimed.
+- Identifier: `io.github.dron1111/synaptnode-discovery`, version `0.1.0`.
+- Endpoint: https://synaptnode.com/mcp (Streamable HTTP).
+- Official Registry: https://registry.modelcontextprotocol.io/v0.1/servers?search=synaptnode
+- Publication verified via public API on 2026-12-12 at 15:16 UTC; status active, latest.
+- All 12 local and HTTPS SDK checks passed, including read-only tools and foreign-origin rejection. Existing private API authorization verified.
+- GitHub Actions run: https://github.com/dron1111/synaptnode/actions/runs/48990355051 (success, OIDC). The metadata is in `mcp/server.json`.
 
 ## Hugging Face — published
 
