@@ -217,6 +217,8 @@ class GuestTrial:
                     if len(raw)!=size:
                         raise ValueError()
                     payload=json.loads(raw.decode("utf-8"),parse_constant=lambda _:(_ for _ in ()).throw(ValueError()))
+                    # Reject lone surrogate characters before storage or response encoding.
+                    json.dumps(payload,ensure_ascii=False,allow_nan=False).encode("utf-8")
                 except (ValueError,TypeError,UnicodeError,RecursionError) as exc:
                     raise GuestError(400,"Invalid JSON") from exc
                 value=handler(payload)
