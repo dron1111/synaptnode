@@ -1,0 +1,40 @@
+{
+  "format": "synapt-network-core-audit/1",
+  "status": "CANDIDATE_LOCAL_PASS",
+  "archive": {
+    "revision": "a3cc700e3f015ba700f6ca32428ffe4aa99e7cec",
+    "blob": "29bee4acf1ecc34186184051d4d1c743e49183bc",
+    "bytes": 208226,
+    "sha256": "3c15105bb02d64034e76f939ae835027751ce6b27ddef2e17e4de42f856f4f5f",
+    "manifest_sha256": "e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3e1"
+  },
+  "baseline": {
+    "verified_shards": 18,
+    "all_catalog_records": 1164,
+    "external_records": 1136,
+    "counts_by_kind": {
+      "venue": 127,
+      "service": 1000,
+      "directory": 9
+    },
+    "identity_groups": 1136,
+    "exact_duplicate_groups": 0,
+    "conflicting_identity_groups": 0,
+    "related_url_groups": 0
+  },
+  "comparison_with_same_frozen_snapshot": {
+    "unchanged": 1136,
+    "observation_only": 0,
+    "metadata_changed": 0,
+    "identifier_changed": 0,
+    "new_in_sample": 0,
+    "not_observed_in_next_sample": 0,
+    "ambiguous": 0,
+    "identity_conflict": 0
+  },
+  "fixture_checks_passed": 29,
+  "scope": "Recorded local verification: exact frozen archive fetched through GitHub connector, its SHA-256 and all catalog shards validated in isolated JavaScript; 29 fixture checks passed. Code is saved as a separate Core audit addition, preserving existing Network adapters. Host Node CLI integration and server acceptance are untested.",
+  "deployment": "NOT_DEPLOYED",
+  "new_upstream_snapshot": false,
+  "confirmed_federation_partners": 0
+}

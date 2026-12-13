@@ -1,0 +1,11 @@
+# SynaptNetwork — frozen Core audit addition
+
+This addition preserves the existing Network adapters and supports comparison of two explicitly supplied, independently pinned local Core catalog snapshots. It does not collect from external providers, execute listed tools, publish updates, or claim partnerships. Service identity is the exact source-scoped registry name; venue and directory identity is the source-scoped HTTPS reference (archive entries retain stable IDs). Distinct sources/kinds sharing a URL remain separate. Multiple records under one identity are kept as duplicate/conflict groups. ID drift, missing observations, metadata changes, source changes and observation-only updates are separate outcomes. No absence is classified as a removed service.
+
+## Local usage
+
+Extract the existing frozen Core V1 archive into an explicitly chosen local directory with an ordinary archive reader. The catalog is `public/unified-search/catalog` within the archive. Run `node test_network.js`. Use `node compare.js inspect <catalog-dir> <manifest-sha256>` to produce an inventory, and `node compare.js compare <old-catalog-dir> <old-manifest-sha256> <new-catalog-dir> <new-manifest-sha256>` to emit a deterministic report. Output goes to stdout; the program never writes catalog files. The expected manifest pins must come from the reviewed snapshot release, not from an untrusted request. Only the six already supported Core sources are accepted; a new source requires a separately reviewed adapter and data-use terms. A comparison is not approval to publish.
+
+## Evidence and limits
+
+The 208226-byte archived baseline was recovered through the GitHub connector and its SHA-256, manifest and all 18 shard digests checked. It contains 1164 catalog records, of which 1136 are venue/service/directory metadata. The baseline had 1136 source-scoped identity groups with no duplicate or conflicting groups under the implemented rules. The recorded 29 fixture checks passed in the isolated JavaScript runtime. The production Node CLI uses Node's standard crypto and file reader; the Node CLI itself has not been run on the target host. Baseline self-comparison is an integrity regression, not a fresh observation. No new upstream sample, federation partner, or server deployment is claimed. Missing records in bounded samples are not classified as removals.
