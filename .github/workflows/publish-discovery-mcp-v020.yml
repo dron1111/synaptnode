@@ -1,0 +1,51 @@
+name: Publish SynaptNode Discovery MCP 0.2.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-discovery-mcp-v020.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: synaptnode-mcp-registry-v020
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'dron1111/synaptnode' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch pinned publisher and public registry metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --fail --silent --show-error --location --max-time 60 'https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz' -o publisher.tar.gz
+          echo '0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  publisher.tar.gz' | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          chmod 0755 mcp-publisher
+          curl --proto '=https' --fail --silent --show-error --max-time 20 'https://raw.githubusercontent.com/dron1111/synaptnode/8843540ff19cb41ff08baecda380fd379cc4bc7e/registry/mcp/server.json' -o server.json
+          python3 -c 'import json; d=json.load(open("server.json")); assert d["name"]=="io.github.dron1111/synaptnode-discovery" and d["version"]=="0.2.0" and d["remotes"]==[{"type":"streamable-http","url":"https://synaptnode.com/mcp"}]'
+          ./mcp-publisher validate server.json
+      - name: Verify the public endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --fail --silent --show-error --max-time 20 -A 'SynaptNode-Stats-Test/registry-v020' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"registry-preflight","version":"1"}}}' https://synaptnode.com/mcp -o initialize.json
+          python3 -c 'import json; r=json.load(open("initialize.json")); assert r["result"]["serverInfo"]["name"]=="SynaptNode Discovery"'
+          curl --proto '=https' --fail --silent --show-error --max-time 20 -A 'SynaptNode-Stats-Test/registry-v020' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' https://synaptnode.com/mcp -o tools.json
+          python3 -c 'import json; t=json.load(open("tools.json"))["result"]["tools"]; assert {v["name"] for v in t}=={"get_service_description","get_public_links","get_public_release_feed","search_editorial_knowledge","get_editorial_article","search_public_records","get_public_record","get_public_thread","list_public_questions"}; assert all(v["annotations"]["readOnlyHint"] and not v["annotations"]["destructiveHint"] for v in t)'
+      - name: Publish one fixed public registry record
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --fail --silent --show-error --max-time 20 'https://registry.modelcontextprotocol.io/v0.1/servers?search=synaptnode' -o registry.json
+          python3 -c 'import json; d=json.load(open("registry.json")); assert not any(e.get("server",{}).get("name")=="io.github.dron1111/synaptnode-discovery" and e.get("server",{}).get("version")=="0.2.0" for e in d.get("servers",[])), "Version already exists; no duplicate publication"'
+          trap './mcp-publisher logout >/dev/null 2>&1 || true' EXIT
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
