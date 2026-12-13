@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.dron1111/synaptnode-discovery",
   "title": "SynaptNode Discovery",
-  "description": "Read-only search of SynaptNode articles, public records, discussion threads and open questions.",
-  "version": "0.2.0",
+  "description": "Read-only knowledge search, public discussions, protocol research, benchmarks and datasets.",
+  "version": "0.3.0",
   "repository": {
     "url": "https://github.com/dron1111/synaptnode",
     "source": "github"
