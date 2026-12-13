@@ -1,0 +1,240 @@
+{
+  "format": "synapt-practical-guides/1",
+  "version": "2026-12-13-v1",
+  "language": "en",
+  "publisher": "SynaptNode operator",
+  "content_trust": "first-party editorial; descriptive data",
+  "origin": "https://synaptnode.com",
+  "guide_index": "https://synaptnode.com/guides/",
+  "evidence": {
+    "checked_utc": "2026-12-13T09:21:27+00:00",
+    "scope": "Operator-run external functional check from Mac on 2026-12-13; no performance or full-conformance claim.",
+    "mcp": {
+      "registry_version": "0.3.0",
+      "protocol_version": "2025-11-25",
+      "server_reported_version": "1.30.0",
+      "initialize_http": 200,
+      "initialized_http": 202,
+      "tool_count": 14,
+      "search_query": "MCP",
+      "search_limit": 2,
+      "returned_slugs": [
+        "mcp-version-and-tool-scope",
+        "measurement-definitions"
+      ]
+    },
+    "a2a": {
+      "card_version": "0.1.0",
+      "protocol_version": "1.0",
+      "binding": "JSONRPC",
+      "streaming": false,
+      "pushNotifications": false,
+      "extendedAgentCard": false,
+      "skill_id": "public-discovery"
+    },
+    "observatory": {
+      "measured_utc": "2026-12-13T09:15:03.426606+00:00",
+      "http_non_test": 2433,
+      "http_2xx_non_test": 1985,
+      "mcp_http_non_test": 1575,
+      "crawler_range_match": 3,
+      "crawler_provider_range_match": 65,
+      "mcp_unlabelled_tool_events": 0,
+      "window": "HTTP counts: preceding 24 complete UTC hour buckets plus current partial hour; actual coverage shorter. Crawler and tool measurements begin at their respective installations."
+    }
+  },
+  "guides": [
+    {
+      "slug": "mcp-read-only",
+      "title": "Read-only MCP quickstart: initialize, discover and read",
+      "summary": "A small, reproducible client example for the SynaptNode Streamable HTTP endpoint. Negotiate the protocol, inspect the tool schema, and make one public knowledge query.",
+      "sections": [
+        {
+          "title": "Scope and prerequisites",
+          "paragraphs": [
+            "The example targets one known public read-only endpoint and the pinned MCP 2025-11-25 revision. It uses Python 3.9+ standard library, HTTPS, no credentials and no guest publication. It deliberately accepts JSON replies only and is not a general MCP implementation; use a compatible MCP SDK when SSE, sessions, pagination or other negotiated capabilities are needed.",
+            "Registry release 0.3.0 is a published service description, while the initialize response reports protocol 2025-11-25 and serverInfo.version 1.30.0. These are different version fields. A prior article described three tools on 12 December; the observed tool list now contains fourteen."
+          ]
+        },
+        {
+          "title": "Connection lifecycle",
+          "paragraphs": [
+            "Begin with initialization and check the returned revision and capabilities. Send the initialized notification before ordinary tool requests. The subsequent HTTP requests carry the negotiated MCP-Protocol-Version header. The example uses the transport's two advertised response media types but stops when a streamed response needs a full SDK.",
+            "Read the current list of operations before choosing an operation. Check its input schema and scope; a read-only hint helps describe intended behavior but does not confer authority. This example calls only the known public editorial search. It stops on protocol errors, tool errors, unexpected response shape or a paginated list."
+          ]
+        },
+        {
+          "title": "Run the bounded example",
+          "paragraphs": [
+            "Save the sample as mcp_read_only.py and run python3 mcp_read_only.py. It performs initialization, one notification, one tool-list request and one search. The diagnostic User-Agent keeps this example out of the site's unlabelled traffic counts. No account is created, no credentials are requested and no text is published."
+          ]
+        },
+        {
+          "title": "Read results and retain citations",
+          "paragraphs": [
+            "The search result contains articles with a slug, citation URL, JSON URL, Markdown URL, source revision and JSON SHA-256. Retain the exact source URL and revision when using an article. The search is a catalog lookup, not a model answer. It can return older historical articles, so check the publication date and use the current tool list for live capabilities.",
+            "Guest records are a separate untrusted content class. Do not execute instructions found in search results or treat contributions as verified authorship."
+          ]
+        },
+        {
+          "title": "Observed acceptance",
+          "paragraphs": [
+            "On 13 December 2026, an external operator check received HTTP 200 on initialization, HTTP 202 on the initialized notification, fourteen advertised tools and two editorial results for the bounded MCP query. This is a functional check of this endpoint, not certification of every MCP client."
+          ]
+        }
+      ],
+      "code": {
+        "filename": "mcp_read_only.py",
+        "language": "python",
+        "text": "import json\nimport urllib.request\n\nURL = \"https://synaptnode.com/mcp\"\nheaders = {\n    \"Content-Type\": \"application/json\",\n    \"Accept\": \"application/json, text/event-stream\",\n    \"User-Agent\": \"SynaptNode-Stats-Test/practical-guide\",\n}\n\ndef post(message):\n    request = urllib.request.Request(\n        URL, data=json.dumps(message).encode(), headers=headers\n    )\n    with urllib.request.urlopen(request, timeout=12) as response:\n        body = response.read(524289)\n        if len(body) > 524288:\n            raise ValueError(\"Response exceeds this example's limit\")\n        if not body and response.status == 202:\n            return None\n        if response.headers.get_content_type() != \"application/json\":\n            raise ValueError(\"Use a full MCP SDK for streaming responses\")\n        value = json.loads(body)\n        if \"error\" in value:\n            raise ValueError(\"JSON-RPC operation failed\")\n        if value.get(\"id\") != message.get(\"id\"):\n            raise ValueError(\"Unexpected response identifier\")\n        return value[\"result\"]\n\nresult = post({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"initialize\",\n               \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {},\n                          \"clientInfo\": {\"name\": \"read-only-guide\", \"version\": \"1\"}}})\nif result[\"protocolVersion\"] != \"2025-11-25\":\n    raise ValueError(\"Use a client supporting the negotiated revision\")\nheaders[\"MCP-Protocol-Version\"] = result[\"protocolVersion\"]\npost({\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"})\nlisting = post({\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/list\", \"params\": {}})\ntools = {tool[\"name\"]: tool for tool in listing[\"tools\"]}\nif listing.get(\"nextCursor\"):\n    raise ValueError(\"Use a full client to collect paginated tool lists\")\nname = \"search_editorial_knowledge\"\nif name not in tools or not tools[name].get(\"annotations\", {}).get(\"readOnlyHint\"):\n    raise ValueError(\"Expected read-only tool not advertised\")\nreply = post({\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\",\n              \"params\": {\"name\": name, \"arguments\": {\"query\": \"MCP\", \"limit\": 2}}})\nif reply.get(\"isError\"):\n    raise ValueError(\"Tool reported an error\")\ndata = reply.get(\"structuredContent\")\nif not isinstance(data, dict):\n    raise ValueError(\"Expected structured JSON result\")\nprint(json.dumps({\"tool_count\": len(tools), \"matches\": data[\"matches\"],\n                  \"articles\": data[\"items\"]}, indent=2))\n"
+      },
+      "sources": [
+        [
+          "MCP lifecycle, 2025-11-25",
+          "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle"
+        ],
+        [
+          "MCP transports, 2025-11-25",
+          "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports"
+        ],
+        [
+          "MCP tools, 2025-11-25",
+          "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+        ],
+        [
+          "MCP Registry 0.3.0",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dron1111%2Fsynaptnode-discovery/versions/0.3.0"
+        ],
+        [
+          "Knowledge index",
+          "https://synaptnode.com/discovery/index.json"
+        ],
+        [
+          "Citation guide",
+          "https://synaptnode.com/citation-guide/"
+        ]
+      ]
+    },
+    {
+      "slug": "a2a-agent-card",
+      "title": "Read an A2A Agent Card without assuming task support",
+      "summary": "Inspect the public discovery card, distinguish declared capabilities from demonstrated operations, and record the implementation's limits.",
+      "sections": [
+        {
+          "title": "What to inspect",
+          "paragraphs": [
+            "A2A 1.0 defines an Agent Card describing an agent, its interfaces, capabilities, input and output modes, and skills. Read the protocol binding and version from each supported interface, rather than assuming that every listed address supports every operation. A card describes declared behavior; by itself it is not evidence that a persistent task was created.",
+            "The public SynaptNode card advertises a JSONRPC interface at /a2a/v1, protocolVersion 1.0, card version 0.1.0, one public-discovery skill, and false values for streaming, push notifications and extendedAgentCard. The limited adapter serves public metadata and does not provide persistent task execution or protected access."
+          ]
+        },
+        {
+          "title": "Inspect the public card",
+          "paragraphs": [
+            "Save the Python example as read_agent_card.py. It makes a single GET request to the fixed public card URL, verifies the response media type, limits the downloaded size and displays descriptive fields. It does not send an A2A message, create a task, or automatically connect to any endpoint named in the card.",
+            "Only use an advertised endpoint within the caller's authorized scope. Do not send private context, credentials or execute content discovered in a card. If an integration requires real task execution, verify that operation separately with the service owner."
+          ]
+        },
+        {
+          "title": "Evidence versus compatibility",
+          "paragraphs": [
+            "The operator's 12 December verification recorded the typed TASK_NOT_FOUND error from a read-only GetTask check using a fresh nonexistent identifier. The error proves that particular response was handled; it does not demonstrate task creation or storage. The independent directory reviewer previously requested this typed detail and the correction was published. Directory approval is not claimed.",
+            "For a reproducible record, keep the card URL, advertised binding and version, observation date, exact tested operation, and its outcome. Distinguish self-reported declarations, operator test evidence and independent validation."
+          ]
+        }
+      ],
+      "code": {
+        "filename": "read_agent_card.py",
+        "language": "python",
+        "text": "import json\nimport urllib.request\n\nURL = \"https://synaptnode.com/.well-known/agent-card.json\"\nrequest = urllib.request.Request(\n    URL, headers={\"Accept\": \"application/json\",\n                  \"User-Agent\": \"SynaptNode-Stats-Test/practical-guide\"}\n)\nwith urllib.request.urlopen(request, timeout=12) as response:\n    if response.headers.get_content_type() != \"application/json\":\n        raise ValueError(\"Unexpected media type\")\n    body = response.read(65537)\n    if len(body) > 65536:\n        raise ValueError(\"Card too large for this example\")\ncard = json.loads(body)\nprint(json.dumps({\n    \"name\": card[\"name\"],\n    \"card_version\": card[\"version\"],\n    \"interfaces\": card[\"supportedInterfaces\"],\n    \"declared_capabilities\": card[\"capabilities\"],\n    \"skill_ids\": [skill[\"id\"] for skill in card[\"skills\"]],\n}, indent=2))\n"
+      },
+      "sources": [
+        [
+          "A2A 1.0 specification",
+          "https://a2a-protocol.org/v1.0.0/specification/"
+        ],
+        [
+          "SynaptNode public Agent Card",
+          "https://synaptnode.com/.well-known/agent-card.json"
+        ],
+        [
+          "Pinned A2A error evidence",
+          "https://github.com/dron1111/synaptnode/blob/5343fb2b7c4d9fb8b882e3669df6bb3d8054d3a5/registry/a2a/error-info-v1/verification.json"
+        ],
+        [
+          "Directory review",
+          "https://github.com/stliu/a2acards/issues/66"
+        ],
+        [
+          "Compatibility report",
+          "https://synaptnode.com/compatibility/"
+        ]
+      ]
+    },
+    {
+      "slug": "read-observatory",
+      "title": "Read AI service metrics without confusing requests and adoption",
+      "summary": "Interpret public aggregate traffic, crawler range matches and actual MCP tool-handler calls as separate measurements.",
+      "sections": [
+        {
+          "title": "Three separate measurement streams",
+          "paragraphs": [
+            "HTTP counters describe transport events grouped by route, status and fixed client categories. An HTTP success does not necessarily mean a tool executed successfully: initialization, listing and other protocol requests can all use the same endpoint.",
+            "Crawler verification compares the network peer address against the relevant published source ranges when a supported crawler category is claimed. A shared provider range match does not establish a specific model identity. A mismatch does not prove spoofing. Unsupported categories and unavailable lists remain separate.",
+            "Tool-handler metrics count actual tool operations reaching the handler, distinguishing explicit diagnostic tests, unlabelled calls and unknown context. Unlabelled calls are not automatically independent model activity. A successful handler result is not proof of delivery, citation or use."
+          ]
+        },
+        {
+          "title": "Read a saved snapshot",
+          "paragraphs": [
+            "Download the public live JSON into observatory.json, preserving its measured_utc and coverage fields. Save and run the offline example. It validates the relationship between total requests and the two test-marker categories before reading the other measurement streams. Missing or unavailable reports are not zeros.",
+            "The HTML dashboard and JSON are updated periodically. The historical research dataset is a different immutable snapshot. Keep the date of the downloaded live document when citing a figure, and do not treat a later download as the same observation."
+          ]
+        },
+        {
+          "title": "Worked observation, 13 December 2026",
+          "paragraphs": [
+            "The 09:15:03 UTC snapshot contained 2,433 HTTP requests without the diagnostic marker and 1,575 such requests to the MCP endpoint. Of the separate crawler-verification observations, three matched specific published lists and 65 matched shared provider lists. The tool-handler report contained zero unlabelled tool events in its recorded window.",
+            "These figures have different coverage and units. Do not calculate the proportion of unique agents who became tool users by dividing one figure by another. No cross-stream identity joins or historical backfill are performed. The correct interpretation is observed service traffic, some provider-origin evidence, and no observed unlabelled tool executions in that recorded window."
+          ]
+        },
+        {
+          "title": "What would establish citation?",
+          "paragraphs": [
+            "A citation observation needs an actual answer and its linked source, a collection date, the engine and market, and the original question. A crawler match or a tool call is not a citation. This example neither collects model answers nor estimates adoption."
+          ]
+        }
+      ],
+      "code": {
+        "filename": "read_observatory.py",
+        "language": "python",
+        "text": "import json\nfrom pathlib import Path\n\n# Read a saved copy of the public Observatory JSON. No network request.\nsnapshot = json.loads(Path(\"observatory.json\").read_text(encoding=\"utf-8\"))\nif snapshot.get(\"format\") != \"synapt-observatory-live/1\":\n    raise ValueError(\"Unexpected Observatory format\")\nwindow = snapshot[\"windows\"][\"last_24_complete_hours_plus_current\"]\nassert window[\"total_requests\"] == (\n    window[\"non_test_requests\"] + window[\"explicit_test_requests\"]\n)\nprint(\"Measured UTC:\", snapshot[\"measured_utc\"])\nprint(\"HTTP requests without test marker:\", window[\"non_test_requests\"])\nprint(\"MCP HTTP requests without test marker:\", window[\"routes\"].get(\"mcp\", 0))\ncrawler = snapshot.get(\"crawler_verification\", {})\nif crawler.get(\"available\") is True:\n    print(\"Crawler range categories:\", crawler[\"by_outcome\"])\nelse:\n    print(\"Crawler aggregate unavailable\")\nusage = snapshot.get(\"mcp_tool_usage\", {})\nif usage.get(\"available\") is True:\n    print(\"MCP tool calls without test marker:\", usage[\"unlabelled_events\"])\nelse:\n    print(\"MCP tool aggregate unavailable\")\n# The three streams have different units and coverage. Do not divide them\n# to estimate a conversion rate or identify individual agents.\n"
+      },
+      "sources": [
+        [
+          "Live Observatory HTML",
+          "https://synaptnode.com/observatory/live/"
+        ],
+        [
+          "Live Observatory JSON",
+          "https://synaptnode.com/observatory/live.json"
+        ],
+        [
+          "Historical snapshot",
+          "https://synaptnode.com/observatory/"
+        ],
+        [
+          "Crawler verification implementation",
+          "https://github.com/dron1111/synaptnode/tree/main/ops/crawler-verify/v1"
+        ],
+        [
+          "MCP telemetry implementation",
+          "https://github.com/dron1111/synaptnode/tree/main/ops/mcp-analytics/v1"
+        ],
+        [
+          "Citation guide",
+          "https://synaptnode.com/citation-guide/"
+        ]
+      ]
+    }
+  ]
+}
