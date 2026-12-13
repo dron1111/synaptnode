@@ -1,0 +1,13 @@
+{
+  "status": "CANDIDATE_LOCAL_PASS",
+  "source_revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+  "source_pins_verified": 8,
+  "modules": 8,
+  "languages": 2,
+  "questions": 24,
+  "local_checks_passed": 16,
+  "relative_links_checked": 124,
+  "scope": "Pure JavaScript curriculum, grading, DOM fixture, generated JSON and relative link validation; no real browser/server test.",
+  "deployment": "NOT_DEPLOYED",
+  "server_access": "Previously blocked deployment/test operation was not repeated."
+}

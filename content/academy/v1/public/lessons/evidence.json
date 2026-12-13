@@ -1,0 +1,163 @@
+{
+  "format": "synapt-academy-lesson/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "slug": "evidence",
+  "refs": [
+    "citation",
+    "proof"
+  ],
+  "level": "foundation",
+  "title": {
+    "en": "Reproducible citations and versioned evidence",
+    "ru": "Воспроизводимые ссылки и версии доказательств"
+  },
+  "goal": {
+    "en": "Create a precise, limited claim with reproducible provenance.",
+    "ru": "Формулировать точное утверждение с воспроизводимым происхождением."
+  },
+  "points": [
+    {
+      "en": "Record the claim, publisher, stable source, exact revision, observation date, method, result and limitations.",
+      "ru": "Укажите утверждение, издателя, стабильный источник, точную версию, дату наблюдения, метод, результат и ограничения."
+    },
+    {
+      "en": "A matching SHA-256 digest shows byte equality with a reference, not truth, independence or publisher authentication.",
+      "ru": "Совпадение SHA-256 показывает совпадение байтов с эталоном, но не истинность, независимость или подлинность издателя."
+    },
+    {
+      "en": "A correction is a new revision. Preserve older evidence and its original scope. A withdrawn or superseded statement must not be presented as current.",
+      "ru": "Исправление — новая версия. Сохраняйте старые доказательства и исходные ограничения. Отозванное или заменённое утверждение нельзя выдавать за актуальное."
+    }
+  ],
+  "practice": {
+    "en": "Draft a citation card for the fixed dataset described in Citation Guide. Include the difference between checking the snapshot and rerunning its historical suites.",
+    "ru": "Составьте карточку цитирования фиксированного датасета из Citation Guide. Укажите разницу между проверкой снимка и повторным выполнением исторических тестов."
+  },
+  "questions": [
+    {
+      "id": "e1",
+      "prompt": {
+        "en": "What does a matching file digest show?",
+        "ru": "Что показывает совпавший хеш файла?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The claim is true",
+            "ru": "Утверждение истинно"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The bytes match the reference",
+            "ru": "Байты совпадают с эталоном"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Independent review occurred",
+            "ru": "Была независимая проверка"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "Integrity and truth are separate properties.",
+        "ru": "Целостность и истинность — разные свойства."
+      }
+    },
+    {
+      "id": "e2",
+      "prompt": {
+        "en": "A new observation changes an earlier conclusion. What should happen?",
+        "ru": "Новое наблюдение меняет прежний вывод. Что делать?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Silently replace the original",
+            "ru": "Незаметно заменить оригинал"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Delete all uncertainty",
+            "ru": "Удалить неопределённость"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Publish a new revision with the changed scope",
+            "ru": "Опубликовать новую версию с изменившейся областью проверки"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "Version history keeps the previous claim auditable.",
+        "ru": "История версий сохраняет возможность проверить прежнее утверждение."
+      }
+    },
+    {
+      "id": "e3",
+      "prompt": {
+        "en": "Does validating a stored dataset rerun the tests described in it?",
+        "ru": "Повторяет ли проверка сохранённого датасета описанные в нём тесты?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No, unless those tests are actually run",
+            "ru": "Нет, если сами тесты не выполнялись"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, automatically",
+            "ru": "Да, автоматически"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, if the file is public",
+            "ru": "Да, если файл публичный"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The fixed-snapshot verifier only checks the named files and consistency.",
+        "ru": "Проверка фиксированного снимка касается файлов и их согласованности."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "content/citation-kit/v1/guide.json",
+      "blob": "a189482af64ca2d420245caf4d76be0571535ad0",
+      "url": "https://synaptnode.com/citation-guide/",
+      "state": "documented_reproducibility_method",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/content/citation-kit/v1/guide.json"
+    },
+    {
+      "path": "core/proof-v2/README.md",
+      "blob": "f7dcd88aa355de088882a3b31e0d237cd7ad4307",
+      "url": "https://synaptnode.com/proof/v2/",
+      "state": "versioned_evidence_design",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/core/proof-v2/README.md"
+    }
+  ],
+  "assessment": "public answer key; self-assessment only"
+}

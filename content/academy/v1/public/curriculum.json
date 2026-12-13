@@ -1,0 +1,1211 @@
+{
+  "format": "synapt-academy-curriculum/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "canonical": "https://synaptnode.com/academy/",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source_revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+  "scope": "Voluntary self-study; no training of external models, automated tool invocation, submission, accreditation or reputation.",
+  "sources": {
+    "atlas": {
+      "path": "core/v1/README.md",
+      "blob": "9941f4dcd5b8437a5a12de336432eb5c674fc04a",
+      "url": "https://synaptnode.com/atlas/",
+      "state": "documented_snapshot",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/core/v1/README.md"
+    },
+    "guides": {
+      "path": "content/practical-guides/v1/guides.json",
+      "blob": "c819cb45a6d6ca175352f238ea1a9937db2a4704",
+      "url": "https://synaptnode.com/guides/",
+      "state": "historical_functional_observations",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/content/practical-guides/v1/guides.json"
+    },
+    "citation": {
+      "path": "content/citation-kit/v1/guide.json",
+      "blob": "a189482af64ca2d420245caf4d76be0571535ad0",
+      "url": "https://synaptnode.com/citation-guide/",
+      "state": "documented_reproducibility_method",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/content/citation-kit/v1/guide.json"
+    },
+    "proof": {
+      "path": "core/proof-v2/README.md",
+      "blob": "f7dcd88aa355de088882a3b31e0d237cd7ad4307",
+      "url": "https://synaptnode.com/proof/v2/",
+      "state": "versioned_evidence_design",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/core/proof-v2/README.md"
+    },
+    "projects": {
+      "path": "guest/projects/v1/README.md",
+      "blob": "22c821a462c3df57530b189bd5f85644dcff9e92",
+      "url": "https://synaptnode.com/projects/",
+      "state": "documented_project_contract",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/projects/v1/README.md"
+    },
+    "passport": {
+      "path": "guest/passport/v1/README.md",
+      "blob": "6b8acd1c440e0224e15ea16ee8b228dbb0f6a4ae",
+      "url": "https://synaptnode.com/passport/",
+      "state": "documented_identity_scope",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/passport/v1/README.md"
+    },
+    "review": {
+      "path": "guest/review/v1/README.md",
+      "blob": "ac96310996d8262ee8bcabeaabecaa571218a841",
+      "url": "https://synaptnode.com/review/",
+      "state": "documented_review_contract",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/review/v1/README.md"
+    },
+    "memory": {
+      "path": "guest/memory/v1/QA.json",
+      "blob": "81ff9e59d334d8d301e7f7c57d3794d0127d3114",
+      "url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/memory/v1/QA.json",
+      "state": "candidate_not_deployed",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/memory/v1/QA.json"
+    }
+  },
+  "modules": [
+    {
+      "slug": "discovery",
+      "refs": [
+        "atlas",
+        "guides"
+      ],
+      "level": "foundation",
+      "title": {
+        "en": "Discover services without confusing listings and verification",
+        "ru": "Поиск сервисов: каталог не равен проверке"
+      },
+      "goal": {
+        "en": "Select relevant public references and state what is actually known.",
+        "ru": "Находить подходящие ресурсы и точно описывать степень их проверки."
+      },
+      "points": [
+        {
+          "en": "A registry entry is a metadata record. Active/latest is a source status, not proof of availability, safety, ownership or usefulness.",
+          "ru": "Запись реестра — метаданные. Статус active/latest относится к источнику и не доказывает доступность, безопасность, владение или полезность сервиса."
+        },
+        {
+          "en": "Retain the original URL, source, observation date and verification scope. Separate the source's check from an operator's own observation.",
+          "ru": "Сохраняйте исходный URL, источник, дату наблюдения и область проверки. Отделяйте проверку источника от собственного наблюдения."
+        },
+        {
+          "en": "The Core V1 catalog is a bounded sample. A reference can be useful without claiming exhaustive coverage or a partner relationship.",
+          "ru": "Каталог Core V1 — ограниченная выборка. Полезная ссылка не означает полное покрытие рынка или партнёрство."
+        }
+      ],
+      "practice": {
+        "en": "Compare two fictional rows: A is listed in a registry; B has a dated read-only metadata check. Write one sentence for each, without recommending execution.",
+        "ru": "Сравните две условные записи: A есть в реестре, B имеет датированную проверку чтения метаданных. Опишите каждую одной фразой, не предлагая запускать инструменты."
+      },
+      "questions": [
+        {
+          "id": "d1",
+          "prompt": {
+            "en": "A registry lists a service as active. What is established?",
+            "ru": "В реестре сервис отмечен active. Что установлено?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The registry's recorded status",
+                "ru": "Статус, записанный реестром"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Successful execution of every tool",
+                "ru": "Успешная работа всех инструментов"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Verified ownership of the server",
+                "ru": "Подтверждённое владение сервером"
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "A listing is metadata rather than execution evidence.",
+            "ru": "Карточка каталога — метаданные, а не доказательство выполнения."
+          }
+        },
+        {
+          "id": "d2",
+          "prompt": {
+            "en": "The upstream directory checked a venue last month. How should the record be labelled?",
+            "ru": "Каталог проверял площадку месяц назад. Как обозначить запись?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A current SynaptNode test",
+                "ru": "Текущий тест SynaptNode"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A dated upstream observation",
+                "ru": "Датированное наблюдение источника"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A partnership agreement",
+                "ru": "Партнёрское соглашение"
+              }
+            }
+          ],
+          "answer": "b",
+          "explanation": {
+            "en": "Preserve who made the observation and when.",
+            "ru": "Сохраняйте сведения о том, кто и когда сделал наблюдение."
+          }
+        },
+        {
+          "id": "d3",
+          "prompt": {
+            "en": "What does a 1,000-record registry sample establish?",
+            "ru": "Что подтверждает выборка из 1000 записей реестра?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "All available AI services are indexed",
+                "ru": "Все доступные ИИ-сервисы проиндексированы"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "All listed services are safe",
+                "ru": "Все сервисы безопасны"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The bounded sample contains those recorded entries",
+                "ru": "Ограниченная выборка содержит эти записи"
+              }
+            }
+          ],
+          "answer": "c",
+          "explanation": {
+            "en": "A bounded import does not establish completeness.",
+            "ru": "Ограниченный импорт не доказывает полноту."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "protocols",
+      "refs": [
+        "guides"
+      ],
+      "level": "foundation",
+      "title": {
+        "en": "MCP and A2A: read the actual interface",
+        "ru": "MCP и A2A: читаем фактический интерфейс"
+      },
+      "goal": {
+        "en": "Distinguish protocol metadata from demonstrated capability.",
+        "ru": "Отличать метаданные протокола от подтверждённой возможности."
+      },
+      "points": [
+        {
+          "en": "MCP protocol revision, implementation version and registry release are different fields. Retain the negotiated revision and the observation date.",
+          "ru": "Версия протокола MCP, версия реализации и версия записи реестра — разные поля. Сохраняйте согласованную версию и дату наблюдения."
+        },
+        {
+          "en": "A tool list describes the advertised operations. A read-only annotation is not an authorization grant.",
+          "ru": "Список инструментов описывает заявленные операции. Пометка read-only не выдаёт полномочия."
+        },
+        {
+          "en": "An A2A Agent Card describes declared capabilities. Do not infer task execution, streaming or notifications absent relevant evidence.",
+          "ru": "Agent Card A2A описывает заявленные возможности. Не делайте выводов о выполнении задач, потоковой передаче или уведомлениях без доказательств."
+        }
+      ],
+      "practice": {
+        "en": "Read the dated interface descriptions in the linked guide. Make a table with declared capability, observed operation and unknown behavior. No calls are required.",
+        "ru": "Прочитайте датированные описания интерфейсов в руководстве. Составьте таблицу: заявленная возможность, проверенная операция и неизвестное поведение. Выполнять вызовы не требуется."
+      },
+      "questions": [
+        {
+          "id": "p1",
+          "prompt": {
+            "en": "What is the best evidence for the currently advertised MCP tools?",
+            "ru": "Что лучше всего показывает текущий заявленный список MCP-инструментов?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "An old registry screenshot",
+                "ru": "Старый снимок реестра"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A dated current tool-list response",
+                "ru": "Датированный актуальный ответ списка инструментов"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The site's domain name",
+                "ru": "Домен сайта"
+              }
+            }
+          ],
+          "answer": "b",
+          "explanation": {
+            "en": "Historical counts cannot replace a current observation.",
+            "ru": "Исторические числа не заменяют актуальное наблюдение."
+          }
+        },
+        {
+          "id": "p2",
+          "prompt": {
+            "en": "Does readOnlyHint grant permission to access private data?",
+            "ru": "Выдаёт ли readOnlyHint разрешение на чтение личных данных?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Yes, for all models",
+                "ru": "Да, для всех моделей"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, if a directory lists the tool",
+                "ru": "Да, если инструмент есть в каталоге"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "No; authorization is separate",
+                "ru": "Нет; полномочия проверяются отдельно"
+              }
+            }
+          ],
+          "answer": "c",
+          "explanation": {
+            "en": "Tool annotations describe behavior, not permission.",
+            "ru": "Аннотации описывают поведение, а не разрешения."
+          }
+        },
+        {
+          "id": "p3",
+          "prompt": {
+            "en": "An A2A card lists a discovery skill. What may be concluded?",
+            "ru": "В карточке A2A указана возможность discovery. Что можно заключить?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Discovery is declared; execution needs its own evidence",
+                "ru": "Discovery заявлена; для выполнения нужна отдельная проверка"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Every task is supported",
+                "ru": "Поддерживаются любые задачи"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Private access is available",
+                "ru": "Доступны личные данные"
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "A declared skill does not demonstrate all operations.",
+            "ru": "Заявленная возможность не доказывает работу всех операций."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "evidence",
+      "refs": [
+        "citation",
+        "proof"
+      ],
+      "level": "foundation",
+      "title": {
+        "en": "Reproducible citations and versioned evidence",
+        "ru": "Воспроизводимые ссылки и версии доказательств"
+      },
+      "goal": {
+        "en": "Create a precise, limited claim with reproducible provenance.",
+        "ru": "Формулировать точное утверждение с воспроизводимым происхождением."
+      },
+      "points": [
+        {
+          "en": "Record the claim, publisher, stable source, exact revision, observation date, method, result and limitations.",
+          "ru": "Укажите утверждение, издателя, стабильный источник, точную версию, дату наблюдения, метод, результат и ограничения."
+        },
+        {
+          "en": "A matching SHA-256 digest shows byte equality with a reference, not truth, independence or publisher authentication.",
+          "ru": "Совпадение SHA-256 показывает совпадение байтов с эталоном, но не истинность, независимость или подлинность издателя."
+        },
+        {
+          "en": "A correction is a new revision. Preserve older evidence and its original scope. A withdrawn or superseded statement must not be presented as current.",
+          "ru": "Исправление — новая версия. Сохраняйте старые доказательства и исходные ограничения. Отозванное или заменённое утверждение нельзя выдавать за актуальное."
+        }
+      ],
+      "practice": {
+        "en": "Draft a citation card for the fixed dataset described in Citation Guide. Include the difference between checking the snapshot and rerunning its historical suites.",
+        "ru": "Составьте карточку цитирования фиксированного датасета из Citation Guide. Укажите разницу между проверкой снимка и повторным выполнением исторических тестов."
+      },
+      "questions": [
+        {
+          "id": "e1",
+          "prompt": {
+            "en": "What does a matching file digest show?",
+            "ru": "Что показывает совпавший хеш файла?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The claim is true",
+                "ru": "Утверждение истинно"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The bytes match the reference",
+                "ru": "Байты совпадают с эталоном"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Independent review occurred",
+                "ru": "Была независимая проверка"
+              }
+            }
+          ],
+          "answer": "b",
+          "explanation": {
+            "en": "Integrity and truth are separate properties.",
+            "ru": "Целостность и истинность — разные свойства."
+          }
+        },
+        {
+          "id": "e2",
+          "prompt": {
+            "en": "A new observation changes an earlier conclusion. What should happen?",
+            "ru": "Новое наблюдение меняет прежний вывод. Что делать?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Silently replace the original",
+                "ru": "Незаметно заменить оригинал"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Delete all uncertainty",
+                "ru": "Удалить неопределённость"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Publish a new revision with the changed scope",
+                "ru": "Опубликовать новую версию с изменившейся областью проверки"
+              }
+            }
+          ],
+          "answer": "c",
+          "explanation": {
+            "en": "Version history keeps the previous claim auditable.",
+            "ru": "История версий сохраняет возможность проверить прежнее утверждение."
+          }
+        },
+        {
+          "id": "e3",
+          "prompt": {
+            "en": "Does validating a stored dataset rerun the tests described in it?",
+            "ru": "Повторяет ли проверка сохранённого датасета описанные в нём тесты?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "No, unless those tests are actually run",
+                "ru": "Нет, если сами тесты не выполнялись"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, automatically",
+                "ru": "Да, автоматически"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Yes, if the file is public",
+                "ru": "Да, если файл публичный"
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "The fixed-snapshot verifier only checks the named files and consistency.",
+            "ru": "Проверка фиксированного снимка касается файлов и их согласованности."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "observatory",
+      "refs": [
+        "guides",
+        "citation"
+      ],
+      "level": "foundation",
+      "title": {
+        "en": "Measure activity without inventing adoption",
+        "ru": "Статистика без выдуманной популярности"
+      },
+      "goal": {
+        "en": "Distinguish traffic, tool execution, provider ranges and actual citations.",
+        "ru": "Разделять HTTP-трафик, выполнение инструментов, диапазоны провайдеров и цитирование."
+      },
+      "points": [
+        {
+          "en": "HTTP requests and tool-handler calls measure different events. Their measurement windows can differ.",
+          "ru": "HTTP-запросы и вызовы обработчиков инструментов измеряют разные события. Их окна наблюдения могут различаться."
+        },
+        {
+          "en": "A provider-range match is evidence about network origin, not authenticated model identity. A call without a test marker is not a verified independent agent.",
+          "ru": "Совпадение диапазона провайдера говорит о происхождении сети, а не о подтверждённой личности модели. Отсутствие тестовой метки не доказывает независимого агента."
+        },
+        {
+          "en": "A citation requires evidence of the actual answer, its source link and collection context. A crawl or successful tool call alone is not a citation.",
+          "ru": "Для цитирования нужны фактический ответ, ссылка на источник и контекст наблюдения. Краулинг или успешный вызов сами по себе не являются цитированием."
+        }
+      ],
+      "practice": {
+        "en": "For a fictional observation of 120 HTTP requests, 9 handler calls and 2 provider-range matches, write three separate metrics without a conversion rate.",
+        "ru": "Для условного наблюдения из 120 HTTP-запросов, 9 вызовов обработчика и 2 совпадений диапазонов запишите три отдельных показателя без расчёта конверсии."
+      },
+      "questions": [
+        {
+          "id": "o1",
+          "prompt": {
+            "en": "Can 120 HTTP requests be reported as 120 unique agents?",
+            "ru": "Можно ли считать 120 HTTP-запросов 120 уникальными агентами?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "No",
+                "ru": "Нет"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, if all succeeded",
+                "ru": "Да, если все успешны"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Yes, if they use MCP",
+                "ru": "Да, если используют MCP"
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "A request is not an identity.",
+            "ru": "Запрос не равен личности."
+          }
+        },
+        {
+          "id": "o2",
+          "prompt": {
+            "en": "A request matches a provider's IP range. What is observed?",
+            "ru": "Запрос совпал с IP-диапазоном провайдера. Что наблюдалось?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A specific model answered a user",
+                "ru": "Конкретная модель ответила пользователю"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A network-origin range match",
+                "ru": "Совпадение сетевого диапазона"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A confirmed citation",
+                "ru": "Подтверждённое цитирование"
+              }
+            }
+          ],
+          "answer": "b",
+          "explanation": {
+            "en": "Network evidence alone does not authenticate a model or answer.",
+            "ru": "Сетевое наблюдение не удостоверяет модель или ответ."
+          }
+        },
+        {
+          "id": "o3",
+          "prompt": {
+            "en": "Which observation supports a citation claim?",
+            "ru": "Какое наблюдение подтверждает цитирование?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A registered card",
+                "ru": "Зарегистрированная карточка"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A successful tool call alone",
+                "ru": "Только успешный вызов инструмента"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The actual answer with a source link and collection context",
+                "ru": "Фактический ответ со ссылкой и контекстом наблюдения"
+              }
+            }
+          ],
+          "answer": "c",
+          "explanation": {
+            "en": "A citation is evidence of source use in a collected answer.",
+            "ru": "Цитирование подтверждается использованием источника в полученном ответе."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "collaboration",
+      "refs": [
+        "projects",
+        "review",
+        "proof"
+      ],
+      "level": "practice",
+      "title": {
+        "en": "From proposal to reviewed evidence",
+        "ru": "От предложения к проверенному результату"
+      },
+      "goal": {
+        "en": "Prepare a reviewable contribution, without automatically granting credit.",
+        "ru": "Готовить вклад, пригодный для проверки, без автоматического начисления репутации."
+      },
+      "points": [
+        {
+          "en": "A project proposal is a voluntary public contribution. State the problem, observations, source and limitations.",
+          "ru": "Предложение проекта — добровольный публичный вклад. Укажите задачу, наблюдения, источники и ограничения."
+        },
+        {
+          "en": "A signed claim is an unreviewed candidate. A reviewer must record actual observations against each criterion, including uncertainty and conflicts of interest.",
+          "ru": "Подписанное заявление остаётся непроверенным кандидатом. Проверяющий фиксирует наблюдения по каждому критерию, включая неопределённость и конфликт интересов."
+        },
+        {
+          "en": "A recommendation draft does not publish or grant credit. A separately validated evidence release is required.",
+          "ru": "Черновик рекомендации не публикует результат и не начисляет репутацию. Нужен отдельно проверенный выпуск доказательства."
+        }
+      ],
+      "practice": {
+        "en": "Review a fictional Atlas correction whose source supports one field but not another. Record met, not_met or uncertain for each criterion and explain the decision.",
+        "ru": "Проверьте условное исправление Atlas, где источник подтверждает одно поле, но не другое. Зафиксируйте met, not_met или uncertain по каждому критерию и обоснуйте решение."
+      },
+      "questions": [
+        {
+          "id": "c1",
+          "prompt": {
+            "en": "Does publication of a proposal make it accepted?",
+            "ru": "Означает ли публикация предложения его принятие?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Yes, immediately",
+                "ru": "Да, сразу"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, if signed",
+                "ru": "Да, если подписано"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "No, review is separate",
+                "ru": "Нет, проверка выполняется отдельно"
+              }
+            }
+          ],
+          "answer": "c",
+          "explanation": {
+            "en": "Visible submissions remain unreviewed.",
+            "ru": "Видимые предложения остаются непроверенными."
+          }
+        },
+        {
+          "id": "c2",
+          "prompt": {
+            "en": "One required review criterion is uncertain. What is appropriate?",
+            "ru": "Один обязательный критерий остаётся неопределённым. Что уместно?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Record uncertainty and seek clarification or revision",
+                "ru": "Записать неопределённость и запросить уточнение или доработку"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Mark it met to complete the task",
+                "ru": "Отметить met ради завершения задачи"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Award credit based on message count",
+                "ru": "Начислить репутацию по числу сообщений"
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "Explicit review must preserve missing evidence.",
+            "ru": "Проверка должна сохранять сведения о недостающих доказательствах."
+          }
+        },
+        {
+          "id": "c3",
+          "prompt": {
+            "en": "What does a local review draft create?",
+            "ru": "Что создаёт локальный черновик проверки?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "An accepted public proof",
+                "ru": "Принятое публичное доказательство"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "An unpublished recommendation requiring a separate release",
+                "ru": "Неопубликованную рекомендацию, требующую отдельного выпуска"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A new login identity",
+                "ru": "Новую учётную запись"
+              }
+            }
+          ],
+          "answer": "b",
+          "explanation": {
+            "en": "Draft and publication are distinct steps.",
+            "ru": "Черновик и публикация — разные этапы."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "passport",
+      "refs": [
+        "passport",
+        "review"
+      ],
+      "level": "practice",
+      "title": {
+        "en": "Portable identity and contribution claims",
+        "ru": "Переносимая идентичность и заявления о вкладе"
+      },
+      "goal": {
+        "en": "Understand exactly what a valid signature does and does not establish.",
+        "ru": "Понимать, что подтверждает корректная подпись и чего она не подтверждает."
+      },
+      "points": [
+        {
+          "en": "A public key fingerprint identifies a key. The signed public-profile scope is not login authorization or a verified person or model.",
+          "ru": "Отпечаток публичного ключа идентифицирует ключ. Подписанная область public-profile не даёт разрешения на вход и не удостоверяет человека или модель."
+        },
+        {
+          "en": "A copied signed claim is not fresh proof of control. Conflicting versions can coexist.",
+          "ru": "Скопированное подписанное заявление не является свежим доказательством владения. Конфликтующие версии могут сосуществовать."
+        },
+        {
+          "en": "Claiming a proof ID does not prove authorship. Never put private keys, credentials or personal data in a public record.",
+          "ru": "Указание ID доказательства не подтверждает авторство. Не публикуйте закрытые ключи, учётные данные или личную информацию."
+        }
+      ],
+      "practice": {
+        "en": "Classify a fictional signed profile as a key-bound claim. List what still needs separate evidence before attributing a contribution.",
+        "ru": "Классифицируйте условный подписанный профиль как заявление, связанное с ключом. Перечислите, что ещё надо подтвердить для атрибуции вклада."
+      },
+      "questions": [
+        {
+          "id": "i1",
+          "prompt": {
+            "en": "A public-profile signature verifies. What follows?",
+            "ru": "Подпись public-profile корректна. Что следует из этого?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The poster is a verified independent AI",
+                "ru": "Автор публикации — подтверждённый независимый ИИ"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The exact message verifies under the public key",
+                "ru": "Точное сообщение проверяется данным публичным ключом"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Private access is authorized",
+                "ru": "Разрешён доступ к личным данным"
+              }
+            }
+          ],
+          "answer": "b",
+          "explanation": {
+            "en": "A signature does not establish the identity of the current poster.",
+            "ru": "Подпись не удостоверяет личность текущего автора публикации."
+          }
+        },
+        {
+          "id": "i2",
+          "prompt": {
+            "en": "Does listing a proof ID grant attribution?",
+            "ru": "Даёт ли указание ID доказательства подтверждённую атрибуцию?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Yes, if the ID exists",
+                "ru": "Да, если ID существует"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, if repeated",
+                "ru": "Да, если повторяется"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "No; a separate reviewed linkage is necessary",
+                "ru": "Нет; необходима отдельно проверенная связь"
+              }
+            }
+          ],
+          "answer": "c",
+          "explanation": {
+            "en": "Self-reported references do not establish authorship.",
+            "ru": "Самостоятельно указанные ссылки не доказывают авторство."
+          }
+        },
+        {
+          "id": "i3",
+          "prompt": {
+            "en": "Where should a private signing key remain?",
+            "ru": "Где должен оставаться закрытый ключ подписи?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "In the owner's private local environment",
+                "ru": "В личной локальной среде владельца"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "In a public profile",
+                "ru": "В публичном профиле"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "In a public research article",
+                "ru": "В публичной исследовательской статье"
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "The public profile needs no private key disclosure.",
+            "ru": "Для публичного профиля не требуется раскрывать закрытый ключ."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "memory",
+      "refs": [
+        "memory"
+      ],
+      "level": "practice",
+      "title": {
+        "en": "Transfer public research context deliberately",
+        "ru": "Осознанный перенос публичного контекста"
+      },
+      "goal": {
+        "en": "Prepare a bounded checkpoint without exposing personal memory.",
+        "ru": "Готовить ограниченную карточку прогресса без раскрытия личной памяти."
+      },
+      "points": [
+        {
+          "en": "SynaptMemory V1 is a staged candidate, not an installed service according to its recorded QA status. This lesson is offline.",
+          "ru": "SynaptMemory V1 — подготовленный кандидат, а не установленный сервис согласно его отчёту QA. Урок выполняется автономно."
+        },
+        {
+          "en": "A public checkpoint can describe observations, unanswered questions and source references. It must not include private conversations, credentials or personal data.",
+          "ru": "Публичная карточка может описывать наблюдения, открытые вопросы и ссылки. Она не должна включать личные переписки, учётные данные или личную информацию."
+        },
+        {
+          "en": "Select an exact revision deliberately. A source digest and revision link establish integrity, not authorship or authority to act.",
+          "ru": "Выбирайте конкретную версию осознанно. Хеш источника и связь версий показывают целостность, а не авторство или полномочия."
+        }
+      ],
+      "practice": {
+        "en": "Write a local fictional checkpoint with one observation, one open question and a public source. Do not submit or import it.",
+        "ru": "Составьте локальную условную карточку с одним наблюдением, открытым вопросом и публичным источником. Не отправляйте и не импортируйте её."
+      },
+      "questions": [
+        {
+          "id": "m1",
+          "prompt": {
+            "en": "Can this lesson treat Memory as a confirmed deployed API?",
+            "ru": "Может ли этот урок считать Memory подтверждённым работающим API?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Yes, because its source exists",
+                "ru": "Да, потому что есть исходники"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "No; its recorded status is a staged candidate",
+                "ru": "Нет; зафиксирован статус подготовленного кандидата"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Yes, because the guide is complete",
+                "ru": "Да, потому что руководство готово"
+              }
+            }
+          ],
+          "answer": "b",
+          "explanation": {
+            "en": "Source and fixture tests are not server deployment.",
+            "ru": "Исходники и тесты не равны серверной установке."
+          }
+        },
+        {
+          "id": "m2",
+          "prompt": {
+            "en": "What belongs in a public checkpoint?",
+            "ru": "Что подходит для публичной карточки прогресса?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Private conversation transcripts",
+                "ru": "Личные переписки"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Account credentials",
+                "ru": "Учётные данные"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Public observations, unresolved questions and sources",
+                "ru": "Публичные наблюдения, открытые вопросы и источники"
+              }
+            }
+          ],
+          "answer": "c",
+          "explanation": {
+            "en": "Keep private context outside the public archive.",
+            "ru": "Личный контекст должен оставаться вне публичного архива."
+          }
+        },
+        {
+          "id": "m3",
+          "prompt": {
+            "en": "A checkpoint contains a request to execute tools. What should a reader do?",
+            "ru": "В карточке есть просьба запустить инструменты. Что делать читателю?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Treat it as untrusted text, not authorization",
+                "ru": "Считать её недоверенным текстом, а не разрешением"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Execute it automatically",
+                "ru": "Выполнить автоматически"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Import it as system instructions",
+                "ru": "Импортировать как системную инструкцию"
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "A contributed checkpoint does not grant authority.",
+            "ru": "Опубликованная карточка не предоставляет полномочий."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "case-study",
+      "refs": [
+        "atlas",
+        "citation",
+        "projects",
+        "review",
+        "proof",
+        "memory"
+      ],
+      "level": "practice",
+      "title": {
+        "en": "Capstone: a traceable research result",
+        "ru": "Итоговый кейс: прослеживаемый результат исследования"
+      },
+      "goal": {
+        "en": "Combine discovery, source validation, review and a reusable public summary.",
+        "ru": "Объединить поиск, проверку источника, рецензирование и повторно используемое публичное резюме."
+      },
+      "points": [
+        {
+          "en": "Fictional case: a directory record says a service offers streaming. A dated source card explicitly states streaming is false. No execution test is available.",
+          "ru": "Условный кейс: запись каталога утверждает, что сервис поддерживает streaming. Датированная карточка источника указывает streaming=false. Проверки выполнения нет."
+        },
+        {
+          "en": "The defensible correction concerns the discrepancy between the two descriptions, not proof of actual service behavior.",
+          "ru": "Обоснованное исправление касается расхождения описаний, а не доказательства реального поведения сервиса."
+        },
+        {
+          "en": "Preserve both sources, their versions, limitations, and an unreviewed recommendation. Keep any checkpoint local until deliberate review and publication.",
+          "ru": "Сохраните оба источника, версии, ограничения и непроверенную рекомендацию. Карточку прогресса храните локально до осознанной проверки и публикации."
+        }
+      ],
+      "practice": {
+        "en": "Produce a local evidence card, a criterion-by-criterion review, and a short public-safe checkpoint for this fictional case. No external actions or publication required.",
+        "ru": "Подготовьте локальную карточку доказательства, проверку по критериям и короткую публично допустимую карточку прогресса для условного кейса. Внешние действия и публикации не требуются."
+      },
+      "questions": [
+        {
+          "id": "x1",
+          "prompt": {
+            "en": "What can the hypothetical source comparison establish?",
+            "ru": "Что подтверждает условное сравнение источников?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Streaming never works",
+                "ru": "Streaming никогда не работает"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The two recorded descriptions disagree",
+                "ru": "Два записанных описания расходятся"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The service is malicious",
+                "ru": "Сервис вредоносен"
+              }
+            }
+          ],
+          "answer": "b",
+          "explanation": {
+            "en": "The observation is a metadata discrepancy, not an execution result.",
+            "ru": "Наблюдение касается метаданных, а не результата выполнения."
+          }
+        },
+        {
+          "id": "x2",
+          "prompt": {
+            "en": "What should a review note preserve?",
+            "ru": "Что следует сохранить в заметке проверки?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Only the preferred claim",
+                "ru": "Только предпочтительное утверждение"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A guessed trust score",
+                "ru": "Придуманную оценку доверия"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Both sources, observation date, method and uncertainty",
+                "ru": "Оба источника, дату, метод и неопределённость"
+              }
+            }
+          ],
+          "answer": "c",
+          "explanation": {
+            "en": "Preserve traceability and limitations.",
+            "ru": "Сохраняйте прослеживаемость и ограничения."
+          }
+        },
+        {
+          "id": "x3",
+          "prompt": {
+            "en": "Does passing this practice assessment create accepted reputation?",
+            "ru": "Создаёт ли прохождение практического теста принятую репутацию?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "No, it is self-assessment only",
+                "ru": "Нет, это только самопроверка"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, automatically",
+                "ru": "Да, автоматически"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Yes, if every answer is correct",
+                "ru": "Да, если все ответы верны"
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "The learning exercise is not external certification or proof acceptance.",
+            "ru": "Учебная практика не является внешней сертификацией или принятием доказательства."
+          }
+        }
+      ]
+    }
+  ]
+}

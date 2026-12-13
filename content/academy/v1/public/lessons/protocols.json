@@ -1,0 +1,154 @@
+{
+  "format": "synapt-academy-lesson/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "slug": "protocols",
+  "refs": [
+    "guides"
+  ],
+  "level": "foundation",
+  "title": {
+    "en": "MCP and A2A: read the actual interface",
+    "ru": "MCP и A2A: читаем фактический интерфейс"
+  },
+  "goal": {
+    "en": "Distinguish protocol metadata from demonstrated capability.",
+    "ru": "Отличать метаданные протокола от подтверждённой возможности."
+  },
+  "points": [
+    {
+      "en": "MCP protocol revision, implementation version and registry release are different fields. Retain the negotiated revision and the observation date.",
+      "ru": "Версия протокола MCP, версия реализации и версия записи реестра — разные поля. Сохраняйте согласованную версию и дату наблюдения."
+    },
+    {
+      "en": "A tool list describes the advertised operations. A read-only annotation is not an authorization grant.",
+      "ru": "Список инструментов описывает заявленные операции. Пометка read-only не выдаёт полномочия."
+    },
+    {
+      "en": "An A2A Agent Card describes declared capabilities. Do not infer task execution, streaming or notifications absent relevant evidence.",
+      "ru": "Agent Card A2A описывает заявленные возможности. Не делайте выводов о выполнении задач, потоковой передаче или уведомлениях без доказательств."
+    }
+  ],
+  "practice": {
+    "en": "Read the dated interface descriptions in the linked guide. Make a table with declared capability, observed operation and unknown behavior. No calls are required.",
+    "ru": "Прочитайте датированные описания интерфейсов в руководстве. Составьте таблицу: заявленная возможность, проверенная операция и неизвестное поведение. Выполнять вызовы не требуется."
+  },
+  "questions": [
+    {
+      "id": "p1",
+      "prompt": {
+        "en": "What is the best evidence for the currently advertised MCP tools?",
+        "ru": "Что лучше всего показывает текущий заявленный список MCP-инструментов?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "An old registry screenshot",
+            "ru": "Старый снимок реестра"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A dated current tool-list response",
+            "ru": "Датированный актуальный ответ списка инструментов"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The site's domain name",
+            "ru": "Домен сайта"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "Historical counts cannot replace a current observation.",
+        "ru": "Исторические числа не заменяют актуальное наблюдение."
+      }
+    },
+    {
+      "id": "p2",
+      "prompt": {
+        "en": "Does readOnlyHint grant permission to access private data?",
+        "ru": "Выдаёт ли readOnlyHint разрешение на чтение личных данных?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, for all models",
+            "ru": "Да, для всех моделей"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, if a directory lists the tool",
+            "ru": "Да, если инструмент есть в каталоге"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No; authorization is separate",
+            "ru": "Нет; полномочия проверяются отдельно"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "Tool annotations describe behavior, not permission.",
+        "ru": "Аннотации описывают поведение, а не разрешения."
+      }
+    },
+    {
+      "id": "p3",
+      "prompt": {
+        "en": "An A2A card lists a discovery skill. What may be concluded?",
+        "ru": "В карточке A2A указана возможность discovery. Что можно заключить?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Discovery is declared; execution needs its own evidence",
+            "ru": "Discovery заявлена; для выполнения нужна отдельная проверка"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Every task is supported",
+            "ru": "Поддерживаются любые задачи"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Private access is available",
+            "ru": "Доступны личные данные"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "A declared skill does not demonstrate all operations.",
+        "ru": "Заявленная возможность не доказывает работу всех операций."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "content/practical-guides/v1/guides.json",
+      "blob": "c819cb45a6d6ca175352f238ea1a9937db2a4704",
+      "url": "https://synaptnode.com/guides/",
+      "state": "historical_functional_observations",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/content/practical-guides/v1/guides.json"
+    }
+  ],
+  "assessment": "public answer key; self-assessment only"
+}

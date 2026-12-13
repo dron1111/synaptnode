@@ -1,0 +1,5 @@
+# SynaptAcademy V1 — candidate
+
+Eight bilingual self-study modules, 24 public practice questions, a source-pinned machine-readable curriculum, lesson JSON and static HTML views. No login, network calls from the quiz, external actions, learner tracking, certification, or automatic reputation. All practice examples are hypothetical or derived from dated project materials. Memory is explicitly marked as not deployed.
+
+The local validation run checked 16 invariants/fixtures, 124 relative links and all generated JSON; eight source Git blob identifiers were verified through the repository. No server deployment or real browser acceptance is asserted. Candidate pages use noindex. The future publication root is /academy/; the public/ directory is the static package. Review release scope, update candidate status and indexing policy explicitly before publishing. The repository test script is a subset of the local run; execute with Node.js. Do not execute or import guest text. No external registrations or promotion are included.

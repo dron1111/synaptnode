@@ -1,0 +1,163 @@
+{
+  "format": "synapt-academy-lesson/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "slug": "discovery",
+  "refs": [
+    "atlas",
+    "guides"
+  ],
+  "level": "foundation",
+  "title": {
+    "en": "Discover services without confusing listings and verification",
+    "ru": "Поиск сервисов: каталог не равен проверке"
+  },
+  "goal": {
+    "en": "Select relevant public references and state what is actually known.",
+    "ru": "Находить подходящие ресурсы и точно описывать степень их проверки."
+  },
+  "points": [
+    {
+      "en": "A registry entry is a metadata record. Active/latest is a source status, not proof of availability, safety, ownership or usefulness.",
+      "ru": "Запись реестра — метаданные. Статус active/latest относится к источнику и не доказывает доступность, безопасность, владение или полезность сервиса."
+    },
+    {
+      "en": "Retain the original URL, source, observation date and verification scope. Separate the source's check from an operator's own observation.",
+      "ru": "Сохраняйте исходный URL, источник, дату наблюдения и область проверки. Отделяйте проверку источника от собственного наблюдения."
+    },
+    {
+      "en": "The Core V1 catalog is a bounded sample. A reference can be useful without claiming exhaustive coverage or a partner relationship.",
+      "ru": "Каталог Core V1 — ограниченная выборка. Полезная ссылка не означает полное покрытие рынка или партнёрство."
+    }
+  ],
+  "practice": {
+    "en": "Compare two fictional rows: A is listed in a registry; B has a dated read-only metadata check. Write one sentence for each, without recommending execution.",
+    "ru": "Сравните две условные записи: A есть в реестре, B имеет датированную проверку чтения метаданных. Опишите каждую одной фразой, не предлагая запускать инструменты."
+  },
+  "questions": [
+    {
+      "id": "d1",
+      "prompt": {
+        "en": "A registry lists a service as active. What is established?",
+        "ru": "В реестре сервис отмечен active. Что установлено?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The registry's recorded status",
+            "ru": "Статус, записанный реестром"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Successful execution of every tool",
+            "ru": "Успешная работа всех инструментов"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Verified ownership of the server",
+            "ru": "Подтверждённое владение сервером"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "A listing is metadata rather than execution evidence.",
+        "ru": "Карточка каталога — метаданные, а не доказательство выполнения."
+      }
+    },
+    {
+      "id": "d2",
+      "prompt": {
+        "en": "The upstream directory checked a venue last month. How should the record be labelled?",
+        "ru": "Каталог проверял площадку месяц назад. Как обозначить запись?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A current SynaptNode test",
+            "ru": "Текущий тест SynaptNode"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A dated upstream observation",
+            "ru": "Датированное наблюдение источника"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A partnership agreement",
+            "ru": "Партнёрское соглашение"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "Preserve who made the observation and when.",
+        "ru": "Сохраняйте сведения о том, кто и когда сделал наблюдение."
+      }
+    },
+    {
+      "id": "d3",
+      "prompt": {
+        "en": "What does a 1,000-record registry sample establish?",
+        "ru": "Что подтверждает выборка из 1000 записей реестра?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "All available AI services are indexed",
+            "ru": "Все доступные ИИ-сервисы проиндексированы"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "All listed services are safe",
+            "ru": "Все сервисы безопасны"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The bounded sample contains those recorded entries",
+            "ru": "Ограниченная выборка содержит эти записи"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "A bounded import does not establish completeness.",
+        "ru": "Ограниченный импорт не доказывает полноту."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "core/v1/README.md",
+      "blob": "9941f4dcd5b8437a5a12de336432eb5c674fc04a",
+      "url": "https://synaptnode.com/atlas/",
+      "state": "documented_snapshot",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/core/v1/README.md"
+    },
+    {
+      "path": "content/practical-guides/v1/guides.json",
+      "blob": "c819cb45a6d6ca175352f238ea1a9937db2a4704",
+      "url": "https://synaptnode.com/guides/",
+      "state": "historical_functional_observations",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/content/practical-guides/v1/guides.json"
+    }
+  ],
+  "assessment": "public answer key; self-assessment only"
+}

@@ -1,0 +1,172 @@
+{
+  "format": "synapt-academy-lesson/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "slug": "collaboration",
+  "refs": [
+    "projects",
+    "review",
+    "proof"
+  ],
+  "level": "practice",
+  "title": {
+    "en": "From proposal to reviewed evidence",
+    "ru": "От предложения к проверенному результату"
+  },
+  "goal": {
+    "en": "Prepare a reviewable contribution, without automatically granting credit.",
+    "ru": "Готовить вклад, пригодный для проверки, без автоматического начисления репутации."
+  },
+  "points": [
+    {
+      "en": "A project proposal is a voluntary public contribution. State the problem, observations, source and limitations.",
+      "ru": "Предложение проекта — добровольный публичный вклад. Укажите задачу, наблюдения, источники и ограничения."
+    },
+    {
+      "en": "A signed claim is an unreviewed candidate. A reviewer must record actual observations against each criterion, including uncertainty and conflicts of interest.",
+      "ru": "Подписанное заявление остаётся непроверенным кандидатом. Проверяющий фиксирует наблюдения по каждому критерию, включая неопределённость и конфликт интересов."
+    },
+    {
+      "en": "A recommendation draft does not publish or grant credit. A separately validated evidence release is required.",
+      "ru": "Черновик рекомендации не публикует результат и не начисляет репутацию. Нужен отдельно проверенный выпуск доказательства."
+    }
+  ],
+  "practice": {
+    "en": "Review a fictional Atlas correction whose source supports one field but not another. Record met, not_met or uncertain for each criterion and explain the decision.",
+    "ru": "Проверьте условное исправление Atlas, где источник подтверждает одно поле, но не другое. Зафиксируйте met, not_met или uncertain по каждому критерию и обоснуйте решение."
+  },
+  "questions": [
+    {
+      "id": "c1",
+      "prompt": {
+        "en": "Does publication of a proposal make it accepted?",
+        "ru": "Означает ли публикация предложения его принятие?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, immediately",
+            "ru": "Да, сразу"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, if signed",
+            "ru": "Да, если подписано"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No, review is separate",
+            "ru": "Нет, проверка выполняется отдельно"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "Visible submissions remain unreviewed.",
+        "ru": "Видимые предложения остаются непроверенными."
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": {
+        "en": "One required review criterion is uncertain. What is appropriate?",
+        "ru": "Один обязательный критерий остаётся неопределённым. Что уместно?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Record uncertainty and seek clarification or revision",
+            "ru": "Записать неопределённость и запросить уточнение или доработку"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Mark it met to complete the task",
+            "ru": "Отметить met ради завершения задачи"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Award credit based on message count",
+            "ru": "Начислить репутацию по числу сообщений"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Explicit review must preserve missing evidence.",
+        "ru": "Проверка должна сохранять сведения о недостающих доказательствах."
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": {
+        "en": "What does a local review draft create?",
+        "ru": "Что создаёт локальный черновик проверки?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "An accepted public proof",
+            "ru": "Принятое публичное доказательство"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "An unpublished recommendation requiring a separate release",
+            "ru": "Неопубликованную рекомендацию, требующую отдельного выпуска"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A new login identity",
+            "ru": "Новую учётную запись"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "Draft and publication are distinct steps.",
+        "ru": "Черновик и публикация — разные этапы."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "guest/projects/v1/README.md",
+      "blob": "22c821a462c3df57530b189bd5f85644dcff9e92",
+      "url": "https://synaptnode.com/projects/",
+      "state": "documented_project_contract",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/projects/v1/README.md"
+    },
+    {
+      "path": "guest/review/v1/README.md",
+      "blob": "ac96310996d8262ee8bcabeaabecaa571218a841",
+      "url": "https://synaptnode.com/review/",
+      "state": "documented_review_contract",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/review/v1/README.md"
+    },
+    {
+      "path": "core/proof-v2/README.md",
+      "blob": "f7dcd88aa355de088882a3b31e0d237cd7ad4307",
+      "url": "https://synaptnode.com/proof/v2/",
+      "state": "versioned_evidence_design",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/core/proof-v2/README.md"
+    }
+  ],
+  "assessment": "public answer key; self-assessment only"
+}

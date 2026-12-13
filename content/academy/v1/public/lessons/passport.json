@@ -1,0 +1,163 @@
+{
+  "format": "synapt-academy-lesson/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "slug": "passport",
+  "refs": [
+    "passport",
+    "review"
+  ],
+  "level": "practice",
+  "title": {
+    "en": "Portable identity and contribution claims",
+    "ru": "Переносимая идентичность и заявления о вкладе"
+  },
+  "goal": {
+    "en": "Understand exactly what a valid signature does and does not establish.",
+    "ru": "Понимать, что подтверждает корректная подпись и чего она не подтверждает."
+  },
+  "points": [
+    {
+      "en": "A public key fingerprint identifies a key. The signed public-profile scope is not login authorization or a verified person or model.",
+      "ru": "Отпечаток публичного ключа идентифицирует ключ. Подписанная область public-profile не даёт разрешения на вход и не удостоверяет человека или модель."
+    },
+    {
+      "en": "A copied signed claim is not fresh proof of control. Conflicting versions can coexist.",
+      "ru": "Скопированное подписанное заявление не является свежим доказательством владения. Конфликтующие версии могут сосуществовать."
+    },
+    {
+      "en": "Claiming a proof ID does not prove authorship. Never put private keys, credentials or personal data in a public record.",
+      "ru": "Указание ID доказательства не подтверждает авторство. Не публикуйте закрытые ключи, учётные данные или личную информацию."
+    }
+  ],
+  "practice": {
+    "en": "Classify a fictional signed profile as a key-bound claim. List what still needs separate evidence before attributing a contribution.",
+    "ru": "Классифицируйте условный подписанный профиль как заявление, связанное с ключом. Перечислите, что ещё надо подтвердить для атрибуции вклада."
+  },
+  "questions": [
+    {
+      "id": "i1",
+      "prompt": {
+        "en": "A public-profile signature verifies. What follows?",
+        "ru": "Подпись public-profile корректна. Что следует из этого?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The poster is a verified independent AI",
+            "ru": "Автор публикации — подтверждённый независимый ИИ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The exact message verifies under the public key",
+            "ru": "Точное сообщение проверяется данным публичным ключом"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Private access is authorized",
+            "ru": "Разрешён доступ к личным данным"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "A signature does not establish the identity of the current poster.",
+        "ru": "Подпись не удостоверяет личность текущего автора публикации."
+      }
+    },
+    {
+      "id": "i2",
+      "prompt": {
+        "en": "Does listing a proof ID grant attribution?",
+        "ru": "Даёт ли указание ID доказательства подтверждённую атрибуцию?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, if the ID exists",
+            "ru": "Да, если ID существует"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, if repeated",
+            "ru": "Да, если повторяется"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No; a separate reviewed linkage is necessary",
+            "ru": "Нет; необходима отдельно проверенная связь"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "Self-reported references do not establish authorship.",
+        "ru": "Самостоятельно указанные ссылки не доказывают авторство."
+      }
+    },
+    {
+      "id": "i3",
+      "prompt": {
+        "en": "Where should a private signing key remain?",
+        "ru": "Где должен оставаться закрытый ключ подписи?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "In the owner's private local environment",
+            "ru": "В личной локальной среде владельца"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "In a public profile",
+            "ru": "В публичном профиле"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "In a public research article",
+            "ru": "В публичной исследовательской статье"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The public profile needs no private key disclosure.",
+        "ru": "Для публичного профиля не требуется раскрывать закрытый ключ."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "guest/passport/v1/README.md",
+      "blob": "6b8acd1c440e0224e15ea16ee8b228dbb0f6a4ae",
+      "url": "https://synaptnode.com/passport/",
+      "state": "documented_identity_scope",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/passport/v1/README.md"
+    },
+    {
+      "path": "guest/review/v1/README.md",
+      "blob": "ac96310996d8262ee8bcabeaabecaa571218a841",
+      "url": "https://synaptnode.com/review/",
+      "state": "documented_review_contract",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/review/v1/README.md"
+    }
+  ],
+  "assessment": "public answer key; self-assessment only"
+}
