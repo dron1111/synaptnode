@@ -32,3 +32,12 @@ The existing read-only MCP `get_public_links` response and the limited A2A disco
 ## A2A 1.0 error-detail correction — deployed 2026-12-12
 
 Following [the reviewer comment on issue #66](https://github.com/stliu/a2acards/issues/66#issuecomment-7656656256), the existing adapter now includes a typed `google.rpc.ErrorInfo` object in its A2A-specific JSON-RPC errors. `GetTask` for an unknown task returns `-32001`, `TASK_NOT_FOUND`, and domain `a2a-protocol.org`. The exact credential-free external request/response is in [verification.json](a2a/error-info-v1/verification.json). All 15 adapter tests passed. The Agent Card and existing public read-only capabilities are unchanged. A reply is visible in the directory issue. Final directory inclusion is not yet confirmed.
+
+## MCP Knowledge 0.2.0 — deployed and published 2026-12-13
+
+- The existing `io.github.dron1111/synaptnode-discovery` identifier and `https://synaptnode.com/mcp` endpoint are unchanged.
+- Nine read-only tools are live: the original three discovery tools and six editorial/public-record search, article, record, thread and question tools. See [knowledge-v1](mcp/knowledge-v1/README.md).
+- 11/11 component tests passed, 21 editorial source hashes checked, and all nine tools accepted by the official MCP SDK over HTTPS.
+- [Registry publishing workflow](https://github.com/dron1111/synaptnode/actions/runs/49079855442): success. Publisher accepted version 0.2.0 at 07:04:07 UTC, 2026-12-13.
+- [Exact version record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dron1111%2Fsynaptnode-discovery/versions/0.2.0): independently verified active and latest. The search-list endpoint still returned cached 0.1.0 at verification time; no duplicate publication attempted.
+- All tools remain read-only. No verified model identity, private data access, or autonomous execution is claimed.
