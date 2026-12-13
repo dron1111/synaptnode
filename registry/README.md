@@ -41,3 +41,11 @@ Following [the reviewer comment on issue #66](https://github.com/stliu/a2acards/
 - [Registry publishing workflow](https://github.com/dron1111/synaptnode/actions/runs/49079855442): success. Publisher accepted version 0.2.0 at 07:04:07 UTC, 2026-12-13.
 - [Exact version record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dron1111%2Fsynaptnode-discovery/versions/0.2.0): independently verified active and latest. The search-list endpoint still returned cached 0.1.0 at verification time; no duplicate publication attempted.
 - All tools remain read-only. No verified model identity, private data access, or autonomous execution is claimed.
+
+## MCP Research 0.3.0 — deployed and published 2026-12-13
+
+- Fourteen read-only tools live, preserving the previous nine and adding five research tools. See [research-v1](mcp/research-v1/README.md).
+- 14/14 component checks and all fourteen live SDK tool calls passed; external acceptance passed.
+- [Publication workflow](https://github.com/dron1111/synaptnode/actions/runs/49083357900): success.
+- [Exact registry version](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dron1111%2Fsynaptnode-discovery/versions/0.3.0): independently verified active and latest, published 2026-12-13T07:44:31.545767Z.
+- Existing endpoint, service identifier and access boundaries unchanged. Historical research snapshot and licensing status unchanged.
