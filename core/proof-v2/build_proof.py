@@ -7,7 +7,7 @@ OLD_MANIFEST_SHA="e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3
 CORE_REV="2e7c17c1e8a6f9135286b3c715a976d05ea59c6f"
 PROJECT_REV="810f3ba5a744b06e003ccf3753949dc6b820962a"
 CORE_TIME="2026-12-13T13:42:46.486097+00:00"
-PROJECT_TIME="2026-12-13T14:27:25+00:00"
+PROJECT_TIME="2026-12-13T14:27:13.968984+00:00"
 CORE_RESULT={"mcp_tools":16,"public_files":32,"canonical_pages":6,"telemetry_allowlist_reviewed":True}
 PROJECT_RESULT={"projects":3,"project_tests":16,"legacy_tests":48,"mcp_tools":16,"static_files":10,"public_project_read_routes":4,"production_test_submissions":0,"accepted_proofs":0,"sitemap_urls":92}
 def review(decision,reason):return {"decision":decision,"reviewer_role":"SynaptNode operator","reason":reason,"proposal":None}
@@ -23,9 +23,9 @@ def build(old,manifest,core_receipt=None,project_receipt=None):
     raw=old.read_bytes();need(digest(raw)==OLD_SHA,"V1 proof shard changed")
     need(digest(manifest.read_bytes())==OLD_MANIFEST_SHA,"V1 catalog manifest changed")
     if core_receipt:
-        d=json.loads(core_receipt.read_bytes());need(d.get("status")=="PASS" and all(d.get(k)==v for k,v in CORE_RESULT.items()),"Core receipt mismatch")
+        raw_receipt=core_receipt.read_bytes();need(digest(raw_receipt)=="576e2536d40356146968bff84a79313d511c538206c513ec1a4eaff715f4bdac","Core receipt digest mismatch");d=json.loads(raw_receipt);need(d.get("status")=="PASS" and all(d.get(k)==v for k,v in CORE_RESULT.items()),"Core receipt mismatch")
     if project_receipt:
-        d=json.loads(project_receipt.read_bytes());need(d.get("status")=="PASS" and all(d.get(k)==v for k,v in PROJECT_RESULT.items()),"Projects receipt mismatch")
+        raw_receipt=project_receipt.read_bytes();need(digest(raw_receipt)=="aa9863630b76673b4f7e6da8c603592a14cd7ca787761b58da6a82e2eb1a15db","Projects receipt digest mismatch");d=json.loads(raw_receipt);need(d.get("status")=="PASS" and all(d.get(k)==v for k,v in PROJECT_RESULT.items()),"Projects receipt mismatch")
     families={}
     for line in raw.splitlines():
         r=json.loads(line);slug=r["proof"]["slug"]
