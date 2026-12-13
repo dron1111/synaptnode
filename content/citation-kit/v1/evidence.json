@@ -1,0 +1,46 @@
+{
+  "format": "synapt-citation-integrity-report/1",
+  "checked_utc": "2026-12-13T09:11:44.995939+00:00",
+  "status": "PASS",
+  "snapshot": "2026-12-13-v1",
+  "checked_files": [
+    {
+      "name": "manifest.json",
+      "source_url": "https://synaptnode.com/dataset/manifest.json",
+      "bytes": 884,
+      "sha256": "4700a9a68e95caa72c19e47261412e6939cb64e1200d0f18e56ea1a182af167d"
+    },
+    {
+      "name": "2026-12-13-v1.json",
+      "source_url": "https://synaptnode.com/dataset/2026-12-13-v1.json",
+      "bytes": 17267,
+      "sha256": "e22662c581b0934baba018ef57af2febb0023db4cc9d89baa02a1927a6a322ff"
+    },
+    {
+      "name": "2026-12-13-v1.csv",
+      "source_url": "https://synaptnode.com/dataset/2026-12-13-v1.csv",
+      "bytes": 1422,
+      "sha256": "decf4b1caaaf23103b6bc89a23a63ee572ded3957027fb17c1c1ee9034b489fc"
+    }
+  ],
+  "editorial_metadata_records": 21,
+  "historical_test_suite_records": 4,
+  "csv_suite_records": 4,
+  "suite_counts_agree": true,
+  "license_status": "Publicly accessible; no additional redistribution license has been assigned by the operator. Third-party materials and guest contributions are excluded.",
+  "scope": "First-party offline integrity check of a fixed published snapshot; not independent certification.",
+  "limitations": [
+    "Hashes confirm byte equality with these pins; not cryptographic publisher authentication.",
+    "Historical results describe named revisions, not current live state.",
+    "Overlapping suites are not unique-test totals.",
+    "No model citation, adoption, or redistribution rights are inferred."
+  ],
+  "test_evidence": {
+    "tests_passed": 7,
+    "tests_total": 7,
+    "environment": "External Mac client, exact files retrieved over HTTPS; tests performed on local copies.",
+    "verifier_revision": "e12f38ea27a9c967901741cec18783bedd092d20",
+    "verifier_sha256": "f8fcff2df85abbeac6aae2f02087c72a4b19a1132b67c05087c328f916d633f0",
+    "test_sha256": "b73ceb2f011fedf11848a2fb403d7514b1d93a31d5a0b8672fbf49e11cf3a6d3"
+  }
+}
