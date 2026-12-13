@@ -1,0 +1,25 @@
+{
+  "status": "CANDIDATE_LOCAL_PASS",
+  "source_revision": "a3cc700e3f015ba700f6ca32428ffe4aa99e7cec",
+  "tests": {
+    "passed": 31,
+    "real_board_records": 127,
+    "real_board_groups": {
+      "verified": 104,
+      "reported": 1,
+      "completeness": 22
+    },
+    "registry_fixture_records": 3
+  },
+  "source_pins": {
+    "boards_revision": "3cc191c7584212210b0ca7727335ae37c58ddb8c",
+    "boards_blob": "a622ec76e83a21b8b301f5e688fa697d45f60e02",
+    "board_license_blob": "6ca207ef004cb69d03041e7e5c288a2be4968045",
+    "registry_terms_revision": "5d21edfb3968d76a4858e6d8d97b9a732a491232",
+    "registry_terms_blob": "97b7eaff1c1420a6124a441680e3f2455d371cf0",
+    "core_manifest_blob": "491ec1bcf77c987c756a561056eff373a2bdb66f"
+  },
+  "scope": "Actual pinned board JSON processed in isolated JavaScript; registry adapter and comparison tested on synthetic fixtures. Node CLI source prepared; filesystem/hash integration and live acceptance not executed.",
+  "deployment": "NOT_DEPLOYED",
+  "server_access": "Previously blocked server-side operation was not repeated."
+}

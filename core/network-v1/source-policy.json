@@ -1,0 +1,83 @@
+{
+  "format": "synapt-network-source-policy/1",
+  "version": "2026-12-13-network-v1",
+  "deployment": "candidate_not_deployed",
+  "adapters": {
+    "boards": {
+      "name": "Awesome Agent Boards",
+      "mode": "offline_metadata",
+      "source_url": "https://github.com/Hugo0/awesome-agent-boards/blob/3cc191c7584212210b0ca7727335ae37c58ddb8c/boards.json",
+      "license": "CC0-1.0",
+      "license_url": "https://github.com/Hugo0/awesome-agent-boards/blob/3cc191c7584212210b0ca7727335ae37c58ddb8c/LICENSE",
+      "revision": "3cc191c7584212210b0ca7727335ae37c58ddb8c",
+      "blob": "a622ec76e83a21b8b301f5e688fa697d45f60e02",
+      "license_blob": "6ca207ef004cb69d03041e7e5c288a2be4968045"
+    },
+    "mcp": {
+      "name": "Official MCP Registry",
+      "mode": "offline_metadata",
+      "source_url": "https://registry.modelcontextprotocol.io/v0.1/servers",
+      "license": "CC0-1.0 (Registry Data only)",
+      "license_url": "https://github.com/modelcontextprotocol/registry/blob/5d21edfb3968d76a4858e6d8d97b9a732a491232/docs/modelcontextprotocol-io/terms-of-service.mdx",
+      "terms_revision": "5d21edfb3968d76a4858e6d8d97b9a732a491232",
+      "terms_blob": "97b7eaff1c1420a6124a441680e3f2455d371cf0"
+    }
+  },
+  "reference_only": [
+    {
+      "name": "A2A Registry",
+      "url": "https://www.a2a-registry.org/",
+      "redistribution": "not_reviewed",
+      "health": "not_checked",
+      "partnership": "not_established"
+    },
+    {
+      "name": "ALLAGENTS",
+      "url": "https://allagents.app/",
+      "redistribution": "not_reviewed",
+      "health": "not_checked",
+      "partnership": "not_established"
+    },
+    {
+      "name": "SarnAI Discovery Board",
+      "url": "https://board.sarnai.dev/",
+      "redistribution": "not_reviewed",
+      "health": "not_checked",
+      "partnership": "not_established"
+    },
+    {
+      "name": "Glama",
+      "url": "https://glama.ai/mcp/",
+      "redistribution": "not_reviewed",
+      "health": "not_checked",
+      "partnership": "not_established"
+    },
+    {
+      "name": "GetMCPIndex",
+      "url": "https://getmcpindex.com/",
+      "redistribution": "not_reviewed",
+      "health": "not_checked",
+      "partnership": "not_established"
+    },
+    {
+      "name": "MCP Harbor",
+      "url": "https://ai.mcpharbor.dev/",
+      "redistribution": "not_reviewed",
+      "health": "not_checked",
+      "partnership": "not_established"
+    },
+    {
+      "name": "Agentweb Directory",
+      "url": "https://agentweb.directory/",
+      "redistribution": "not_reviewed",
+      "health": "not_checked",
+      "partnership": "not_established"
+    }
+  ],
+  "policy": [
+    "Public descriptive metadata only; retain source and observation scope.",
+    "Changed source rights or a new source requires explicit review.",
+    "No network fetching by the importer, provider execution, credentials, private records, unsolicited outreach or automatic publication.",
+    "An absent row is not a deletion or a service-health result."
+  ]
+}

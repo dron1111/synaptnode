@@ -1,0 +1,33 @@
+{
+  "format": "synapt-network-index/1",
+  "version": "2026-12-13-network-v1",
+  "deployment": "candidate_not_deployed",
+  "canonical": "https://synaptnode.com/network/",
+  "policy": "source-policy.json",
+  "board_snapshot": "boards-snapshot.json",
+  "public_export": "metadata-export.json",
+  "counts": {
+    "metadata_adapters": 2,
+    "reference_only_catalogs": 7,
+    "normalized_board_records": 127,
+    "source_checked_board_records": 104,
+    "archived_or_unverified_board_records": 23,
+    "historical_mcp_sample": 1000,
+    "new_mcp_live_imports": 0,
+    "partner_integrations_confirmed": 0
+  },
+  "historical_catalog": {
+    "revision": "a3cc700e3f015ba700f6ca32428ffe4aa99e7cec",
+    "blob": "491ec1bcf77c987c756a561056eff373a2bdb66f",
+    "source_url": "https://github.com/dron1111/synaptnode/blob/a3cc700e3f015ba700f6ca32428ffe4aa99e7cec/core/v1/catalog-manifest.json",
+    "counts": {
+      "directory": 9,
+      "knowledge": 25,
+      "proof": 3,
+      "service": 1000,
+      "venue": 127
+    },
+    "scope": "Original Core V1 frozen sample; not a fresh registry query."
+  },
+  "notice": "Local candidate; metadata is not endorsement, service availability, active federation or live site publication."
+}
