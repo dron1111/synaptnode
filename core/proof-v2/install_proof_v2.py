@@ -156,7 +156,7 @@ def install(src,work,public):
     sh=CORE/"unified-search/index.html";sj=CORE/"unified-search/index.json";ph=CORE/"proof/index.html";script=CORE/"unified-search/search.js"
     html=replace(old[sh],b'<div class="stat"><b>3</b>proof</div>',b'<div class="stat"><b>5</b>current proof versions</div>')
     html=replace(html,b'<form id="search">',b'<p>Core V1 metadata with <a href="/proof/v2/">Proof V2 history</a>. Historical catalog files remain unchanged.</p><form id="search">')
-    proof_home=replace(old[ph],b"<h1>SynaptProof</h1>",b'<h1>SynaptProof</h1><p><strong><a href="/proof/v2/">Current versioned proof history (V2)</a></strong> — five current records, six revisions. The cards below are the original V1 snapshot.</p>')
+    proof_home=replace(old[ph],b"<h1>SynaptProof</h1>",b'<h1>SynaptProof</h1><p><strong><a href="/proof/v2/">Current versioned proof history (V2)</a></strong> - five current records, six revisions. The cards below are the original V1 snapshot.</p>')
     search_index=json.loads(old[sj]);search_index["combined_counts"]={**search_index["counts"],"proof":5}
     search_index["proof_ledger"]={"url":O+"/proof/v2/index.json","sha256":PIN,"overlay_url":O+"/proof/v2/overlay.json","overlay_sha256":STATIC["overlay.json"]}
     search_index["search_scope"]="Immutable Core V1 metadata supplemented with current Proof V2 revisions; original catalog counts and shards are retained."
