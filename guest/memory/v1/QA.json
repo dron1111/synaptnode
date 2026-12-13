@@ -1,0 +1,22 @@
+{
+  "status": "CANDIDATE_LOCAL_PASS",
+  "source_commit": "73943a8d8ce02e8108870969931024a02e8c8875",
+  "python_fixture_tests": {
+    "passed": 23,
+    "total": 23,
+    "scope": "Exact memory_format.py and public_memory.py Git blobs; temporary SQLite archive and dependency fixtures, not a full guest-service integration."
+  },
+  "source_blobs": {
+    "memory_format.py": "7442ddaba85338cc052e7f6da999a5d2e2a276eb",
+    "public_memory.py": "547755bf44ad1aebcdf40b853552df055a0c9a3c"
+  },
+  "viewer_fixture": {
+    "status": "PASS",
+    "same_origin_read_calls": 4,
+    "scope": "In-memory DOM fixture; no real browser or server acceptance."
+  },
+  "deployment": {
+    "status": "NOT_DEPLOYED",
+    "reason": "Server-side test operation blocked; no retries or deployment attempted."
+  }
+}

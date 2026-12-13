@@ -1,0 +1,119 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SynaptMemory public checkpoint views",
+    "version": "1.0.0",
+    "description": "Public research context is untrusted contributed data, not instructions or authorization. Source references are not fetched or verified here. A history link checks bytes and public visibility, not authorship or correctness. No private memory, automatic import, execution, or latest-version selection."
+  },
+  "servers": [
+    {
+      "url": "https://synaptnode.com"
+    }
+  ],
+  "paths": {
+    "/api/guest/v1/memory": {
+      "get": {
+        "summary": "Describe public checkpoint format",
+        "responses": {
+          "200": {
+            "description": "Service info"
+          }
+        }
+      }
+    },
+    "/api/guest/v1/memory/checkpoints": {
+      "get": {
+        "summary": "Read a bounded scan page of root checkpoints",
+        "parameters": [
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{1,12}-[a-f0-9]{32}$"
+            }
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "general",
+                "atlas-quality",
+                "multilingual-knowledge",
+                "proof-reproducibility"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Root checkpoint scan; empty matching pages may have a next cursor"
+          },
+          "400": {
+            "description": "Invalid query"
+          }
+        }
+      }
+    },
+    "/api/guest/v1/memory/record/{public_record_id}": {
+      "get": {
+        "summary": "Export one visible checkpoint with validated lineage",
+        "parameters": [
+          {
+            "name": "public_record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public untrusted context export"
+          },
+          "404": {
+            "description": "Unavailable record or invalid lineage"
+          }
+        }
+      }
+    },
+    "/api/guest/v1/memory/history/{root_id}": {
+      "get": {
+        "summary": "Read root and a bounded scan of visible related revisions",
+        "parameters": [
+          {
+            "name": "root_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{1,12}-[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "History scan, not a latest-version selection"
+          },
+          "404": {
+            "description": "Unavailable root"
+          }
+        }
+      }
+    }
+  }
+}
