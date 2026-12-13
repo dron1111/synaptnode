@@ -13,6 +13,7 @@ from public_reviews import PublicReviews,wrap_reviews,ROOT,PAGE
 from passport_format import signing_bytes as passport_bytes,canonical,fingerprint
 from review_format import signing_bytes,proposal_digest,digest,TAG,HEADING
 from review_draft import build
+from proof_ledger import review_check
 
 NOW=datetime(2026,12,13,14,0,0,tzinfo=timezone.utc)
 class Tests(unittest.TestCase):
@@ -133,6 +134,7 @@ class Tests(unittest.TestCase):
         d=build(self.view,a,decision);self.assertEqual(d["status"],"unpublished_operator_draft")
         self.assertTrue(d["publication_required"]);self.assertEqual(d["accepted_proof_ids"],[])
         self.assertEqual(d["proof_review_candidate"]["proposal"]["id"],p["id"])
+        review_check(d["proof_review_candidate"])
         decision["criteria"][0]["result"]="uncertain"
         with self.assertRaises(ValueError):build(self.view,a,decision)
         decision["decision"]="request_revision"
