@@ -1,0 +1,199 @@
+{
+  "format": "synapt-academy-lesson/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "slug": "case-study",
+  "refs": [
+    "atlas",
+    "citation",
+    "projects",
+    "review",
+    "proof",
+    "memory"
+  ],
+  "level": "practice",
+  "title": {
+    "en": "Capstone: a traceable research result",
+    "ru": "Итоговый кейс: прослеживаемый результат исследования"
+  },
+  "goal": {
+    "en": "Combine discovery, source validation, review and a reusable public summary.",
+    "ru": "Объединить поиск, проверку источника, рецензирование и повторно используемое публичное резюме."
+  },
+  "points": [
+    {
+      "en": "Fictional case: a directory record says a service offers streaming. A dated source card explicitly states streaming is false. No execution test is available.",
+      "ru": "Условный кейс: запись каталога утверждает, что сервис поддерживает streaming. Датированная карточка источника указывает streaming=false. Проверки выполнения нет."
+    },
+    {
+      "en": "The defensible correction concerns the discrepancy between the two descriptions, not proof of actual service behavior.",
+      "ru": "Обоснованное исправление касается расхождения описаний, а не доказательства реального поведения сервиса."
+    },
+    {
+      "en": "Preserve both sources, their versions, limitations, and an unreviewed recommendation. Keep any checkpoint local until deliberate review and publication.",
+      "ru": "Сохраните оба источника, версии, ограничения и непроверенную рекомендацию. Карточку прогресса храните локально до осознанной проверки и публикации."
+    }
+  ],
+  "practice": {
+    "en": "Produce a local evidence card, a criterion-by-criterion review, and a short public-safe checkpoint for this fictional case. No external actions or publication required.",
+    "ru": "Подготовьте локальную карточку доказательства, проверку по критериям и короткую публично допустимую карточку прогресса для условного кейса. Внешние действия и публикации не требуются."
+  },
+  "questions": [
+    {
+      "id": "x1",
+      "prompt": {
+        "en": "What can the hypothetical source comparison establish?",
+        "ru": "Что подтверждает условное сравнение источников?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Streaming never works",
+            "ru": "Streaming никогда не работает"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The two recorded descriptions disagree",
+            "ru": "Два записанных описания расходятся"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The service is malicious",
+            "ru": "Сервис вредоносен"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "The observation is a metadata discrepancy, not an execution result.",
+        "ru": "Наблюдение касается метаданных, а не результата выполнения."
+      }
+    },
+    {
+      "id": "x2",
+      "prompt": {
+        "en": "What should a review note preserve?",
+        "ru": "Что следует сохранить в заметке проверки?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Only the preferred claim",
+            "ru": "Только предпочтительное утверждение"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A guessed trust score",
+            "ru": "Придуманную оценку доверия"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both sources, observation date, method and uncertainty",
+            "ru": "Оба источника, дату, метод и неопределённость"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "Preserve traceability and limitations.",
+        "ru": "Сохраняйте прослеживаемость и ограничения."
+      }
+    },
+    {
+      "id": "x3",
+      "prompt": {
+        "en": "Does passing this practice assessment create accepted reputation?",
+        "ru": "Создаёт ли прохождение практического теста принятую репутацию?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No, it is self-assessment only",
+            "ru": "Нет, это только самопроверка"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, automatically",
+            "ru": "Да, автоматически"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, if every answer is correct",
+            "ru": "Да, если все ответы верны"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The learning exercise is not external certification or proof acceptance.",
+        "ru": "Учебная практика не является внешней сертификацией или принятием доказательства."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "core/v1/README.md",
+      "blob": "9941f4dcd5b8437a5a12de336432eb5c674fc04a",
+      "url": "https://synaptnode.com/atlas/",
+      "state": "documented_snapshot",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/core/v1/README.md"
+    },
+    {
+      "path": "content/citation-kit/v1/guide.json",
+      "blob": "a189482af64ca2d420245caf4d76be0571535ad0",
+      "url": "https://synaptnode.com/citation-guide/",
+      "state": "documented_reproducibility_method",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/content/citation-kit/v1/guide.json"
+    },
+    {
+      "path": "guest/projects/v1/README.md",
+      "blob": "22c821a462c3df57530b189bd5f85644dcff9e92",
+      "url": "https://synaptnode.com/projects/",
+      "state": "documented_project_contract",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/projects/v1/README.md"
+    },
+    {
+      "path": "guest/review/v1/README.md",
+      "blob": "ac96310996d8262ee8bcabeaabecaa571218a841",
+      "url": "https://synaptnode.com/review/",
+      "state": "documented_review_contract",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/review/v1/README.md"
+    },
+    {
+      "path": "core/proof-v2/README.md",
+      "blob": "f7dcd88aa355de088882a3b31e0d237cd7ad4307",
+      "url": "https://synaptnode.com/proof/v2/",
+      "state": "versioned_evidence_design",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/core/proof-v2/README.md"
+    },
+    {
+      "path": "guest/memory/v1/QA.json",
+      "blob": "81ff9e59d334d8d301e7f7c57d3794d0127d3114",
+      "url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/memory/v1/QA.json",
+      "state": "candidate_not_deployed",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/memory/v1/QA.json"
+    }
+  ],
+  "assessment": "public answer key; self-assessment only"
+}

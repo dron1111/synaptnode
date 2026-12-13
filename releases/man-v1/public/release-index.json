@@ -1,0 +1,34 @@
+{
+  "format": "synapt-integrated-release-index/1",
+  "id": "2026-12-13-man-v1",
+  "deployment": "candidate_not_deployed",
+  "source_revision": "5a2a291fd502031f641a792b85f6aae11426619a",
+  "components": [
+    {
+      "id": "memory",
+      "status": "runtime_candidate",
+      "guide": "memory/guide.md",
+      "schema": "memory/schema.json",
+      "note": "Read API requires separate runtime acceptance; no live records inferred."
+    },
+    {
+      "id": "academy",
+      "status": "static_candidate",
+      "url": "academy/index.html",
+      "modules": 8,
+      "questions": 24,
+      "languages": [
+        "ru",
+        "en"
+      ]
+    },
+    {
+      "id": "network",
+      "status": "static_and_offline_candidate",
+      "url": "network/index.html",
+      "baseline_external_records": 1136,
+      "confirmed_partners": 0
+    }
+  ],
+  "notice": "Offline candidate, not an installed release. No automated publishing, external tool calls, memory import, or reputation."
+}

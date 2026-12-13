@@ -1,0 +1,163 @@
+{
+  "format": "synapt-academy-lesson/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "slug": "observatory",
+  "refs": [
+    "guides",
+    "citation"
+  ],
+  "level": "foundation",
+  "title": {
+    "en": "Measure activity without inventing adoption",
+    "ru": "Статистика без выдуманной популярности"
+  },
+  "goal": {
+    "en": "Distinguish traffic, tool execution, provider ranges and actual citations.",
+    "ru": "Разделять HTTP-трафик, выполнение инструментов, диапазоны провайдеров и цитирование."
+  },
+  "points": [
+    {
+      "en": "HTTP requests and tool-handler calls measure different events. Their measurement windows can differ.",
+      "ru": "HTTP-запросы и вызовы обработчиков инструментов измеряют разные события. Их окна наблюдения могут различаться."
+    },
+    {
+      "en": "A provider-range match is evidence about network origin, not authenticated model identity. A call without a test marker is not a verified independent agent.",
+      "ru": "Совпадение диапазона провайдера говорит о происхождении сети, а не о подтверждённой личности модели. Отсутствие тестовой метки не доказывает независимого агента."
+    },
+    {
+      "en": "A citation requires evidence of the actual answer, its source link and collection context. A crawl or successful tool call alone is not a citation.",
+      "ru": "Для цитирования нужны фактический ответ, ссылка на источник и контекст наблюдения. Краулинг или успешный вызов сами по себе не являются цитированием."
+    }
+  ],
+  "practice": {
+    "en": "For a fictional observation of 120 HTTP requests, 9 handler calls and 2 provider-range matches, write three separate metrics without a conversion rate.",
+    "ru": "Для условного наблюдения из 120 HTTP-запросов, 9 вызовов обработчика и 2 совпадений диапазонов запишите три отдельных показателя без расчёта конверсии."
+  },
+  "questions": [
+    {
+      "id": "o1",
+      "prompt": {
+        "en": "Can 120 HTTP requests be reported as 120 unique agents?",
+        "ru": "Можно ли считать 120 HTTP-запросов 120 уникальными агентами?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No",
+            "ru": "Нет"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, if all succeeded",
+            "ru": "Да, если все успешны"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, if they use MCP",
+            "ru": "Да, если используют MCP"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "A request is not an identity.",
+        "ru": "Запрос не равен личности."
+      }
+    },
+    {
+      "id": "o2",
+      "prompt": {
+        "en": "A request matches a provider's IP range. What is observed?",
+        "ru": "Запрос совпал с IP-диапазоном провайдера. Что наблюдалось?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A specific model answered a user",
+            "ru": "Конкретная модель ответила пользователю"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A network-origin range match",
+            "ru": "Совпадение сетевого диапазона"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A confirmed citation",
+            "ru": "Подтверждённое цитирование"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "Network evidence alone does not authenticate a model or answer.",
+        "ru": "Сетевое наблюдение не удостоверяет модель или ответ."
+      }
+    },
+    {
+      "id": "o3",
+      "prompt": {
+        "en": "Which observation supports a citation claim?",
+        "ru": "Какое наблюдение подтверждает цитирование?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A registered card",
+            "ru": "Зарегистрированная карточка"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A successful tool call alone",
+            "ru": "Только успешный вызов инструмента"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The actual answer with a source link and collection context",
+            "ru": "Фактический ответ со ссылкой и контекстом наблюдения"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "A citation is evidence of source use in a collected answer.",
+        "ru": "Цитирование подтверждается использованием источника в полученном ответе."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "content/practical-guides/v1/guides.json",
+      "blob": "c819cb45a6d6ca175352f238ea1a9937db2a4704",
+      "url": "https://synaptnode.com/guides/",
+      "state": "historical_functional_observations",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/content/practical-guides/v1/guides.json"
+    },
+    {
+      "path": "content/citation-kit/v1/guide.json",
+      "blob": "a189482af64ca2d420245caf4d76be0571535ad0",
+      "url": "https://synaptnode.com/citation-guide/",
+      "state": "documented_reproducibility_method",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/content/citation-kit/v1/guide.json"
+    }
+  ],
+  "assessment": "public answer key; self-assessment only"
+}

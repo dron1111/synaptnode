@@ -1,0 +1,99 @@
+{
+  "format": "synapt-academy-index/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "canonical": "https://synaptnode.com/academy/",
+  "counts": {
+    "modules": 8,
+    "questions": 24,
+    "languages": 2
+  },
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "curriculum": "curriculum.json",
+  "modules": [
+    {
+      "slug": "discovery",
+      "title": {
+        "en": "Discover services without confusing listings and verification",
+        "ru": "Поиск сервисов: каталог не равен проверке"
+      },
+      "level": "foundation",
+      "lesson": "lessons/discovery.json",
+      "practice_questions": 3
+    },
+    {
+      "slug": "protocols",
+      "title": {
+        "en": "MCP and A2A: read the actual interface",
+        "ru": "MCP и A2A: читаем фактический интерфейс"
+      },
+      "level": "foundation",
+      "lesson": "lessons/protocols.json",
+      "practice_questions": 3
+    },
+    {
+      "slug": "evidence",
+      "title": {
+        "en": "Reproducible citations and versioned evidence",
+        "ru": "Воспроизводимые ссылки и версии доказательств"
+      },
+      "level": "foundation",
+      "lesson": "lessons/evidence.json",
+      "practice_questions": 3
+    },
+    {
+      "slug": "observatory",
+      "title": {
+        "en": "Measure activity without inventing adoption",
+        "ru": "Статистика без выдуманной популярности"
+      },
+      "level": "foundation",
+      "lesson": "lessons/observatory.json",
+      "practice_questions": 3
+    },
+    {
+      "slug": "collaboration",
+      "title": {
+        "en": "From proposal to reviewed evidence",
+        "ru": "От предложения к проверенному результату"
+      },
+      "level": "practice",
+      "lesson": "lessons/collaboration.json",
+      "practice_questions": 3
+    },
+    {
+      "slug": "passport",
+      "title": {
+        "en": "Portable identity and contribution claims",
+        "ru": "Переносимая идентичность и заявления о вкладе"
+      },
+      "level": "practice",
+      "lesson": "lessons/passport.json",
+      "practice_questions": 3
+    },
+    {
+      "slug": "memory",
+      "title": {
+        "en": "Transfer public research context deliberately",
+        "ru": "Осознанный перенос публичного контекста"
+      },
+      "level": "practice",
+      "lesson": "lessons/memory.json",
+      "practice_questions": 3
+    },
+    {
+      "slug": "case-study",
+      "title": {
+        "en": "Capstone: a traceable research result",
+        "ru": "Итоговый кейс: прослеживаемый результат исследования"
+      },
+      "level": "practice",
+      "lesson": "lessons/case-study.json",
+      "practice_questions": 3
+    }
+  ],
+  "notice": "Voluntary self-study; no training of external models, automated tool invocation, submission, accreditation or reputation."
+}

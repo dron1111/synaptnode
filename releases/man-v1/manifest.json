@@ -1,0 +1,654 @@
+{
+  "format": "synapt-integrated-candidate/1",
+  "id": "2026-12-13-man-v1",
+  "deployment": "NOT_DEPLOYED",
+  "source_revision": "5a2a291fd502031f641a792b85f6aae11426619a",
+  "components": {
+    "memory": {
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "public_files": 6,
+      "scope": "Runtime candidate and voluntary public checkpoint views; no private memory"
+    },
+    "academy": {
+      "revision": "a3cc700e3f015ba700f6ca32428ffe4aa99e7cec",
+      "public_files": 31,
+      "scope": "Bilingual local self-assessment"
+    },
+    "network": {
+      "revision": "5a2a291fd502031f641a792b85f6aae11426619a",
+      "public_files": 6,
+      "scope": "Offline metadata comparison, no active federation"
+    }
+  },
+  "files": [
+    {
+      "source": "content/academy/v1/public/curriculum.json",
+      "target": "public/academy/curriculum.json",
+      "git_blob": "905505ce6b0cbd3ee892d14d281250c5248d3460",
+      "bytes": 53762,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/case-study.html",
+      "target": "public/academy/en/case-study.html",
+      "git_blob": "6fdcbe09daeba3ee2eb610238b2ad7af10af31f0",
+      "bytes": 5353,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/collaboration.html",
+      "target": "public/academy/en/collaboration.html",
+      "git_blob": "39784a6dded45e5c05fb95034ab4b4d13fc64bf9",
+      "bytes": 4250,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/discovery.html",
+      "target": "public/academy/en/discovery.html",
+      "git_blob": "2127e673f8ed20b27302d3df3a033d39d40582dc",
+      "bytes": 4061,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/evidence.html",
+      "target": "public/academy/en/evidence.html",
+      "git_blob": "e3615d85d9a527ae0f69fd6cac95af31689cd8b3",
+      "bytes": 3974,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/index.html",
+      "target": "public/academy/en/index.html",
+      "git_blob": "696720987b912fe37087e1b5282b5958c0fa7fc7",
+      "bytes": 2363,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/memory.html",
+      "target": "public/academy/en/memory.html",
+      "git_blob": "bbb03cb448f93bb3178be3d47fa902ac684d5c44",
+      "bytes": 3778,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/observatory.html",
+      "target": "public/academy/en/observatory.html",
+      "git_blob": "b2362ccea9c1d74a0418169106b369ba4bd478a6",
+      "bytes": 3971,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/passport.html",
+      "target": "public/academy/en/passport.html",
+      "git_blob": "c6760c8f141ff91b07f9dabace30faac3478867b",
+      "bytes": 3911,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/en/protocols.html",
+      "target": "public/academy/en/protocols.html",
+      "git_blob": "f17c5bdfb49b090fa45f5374d2cb2a269f487863",
+      "bytes": 3687,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/index.html",
+      "target": "public/academy/index.html",
+      "git_blob": "0d6f02206a7c36b9b69fbae8c0dcc367dda1c10f",
+      "bytes": 544,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/index.json",
+      "target": "public/academy/index.json",
+      "git_blob": "9dbd72461a907cdb36daee5d94885bcf2f7d96c8",
+      "bytes": 3072,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/lessons/case-study.json",
+      "target": "public/academy/lessons/case-study.json",
+      "git_blob": "0940504ea9e668f19b9a2da9d6c039eed05df03a",
+      "bytes": 8580,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/lessons/collaboration.json",
+      "target": "public/academy/lessons/collaboration.json",
+      "git_blob": "2fd74da7c5a27fd61105906e6dd84ba6c25dbc55",
+      "bytes": 7064,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/lessons/discovery.json",
+      "target": "public/academy/lessons/discovery.json",
+      "git_blob": "e94eb3f1f9b5d6b0370578f63cf2cb17095b05ae",
+      "bytes": 6669,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/lessons/evidence.json",
+      "target": "public/academy/lessons/evidence.json",
+      "git_blob": "55dd14d8cc17c3a338e488c3339e0abac647557e",
+      "bytes": 6638,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/lessons/memory.json",
+      "target": "public/academy/lessons/memory.json",
+      "git_blob": "df74a2ad6813e1a950cfbd76c76869ab1b34fc2b",
+      "bytes": 6356,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/lessons/observatory.json",
+      "target": "public/academy/lessons/observatory.json",
+      "git_blob": "50bf29b94c3e232731d0ffc4909ace4b45ff9404",
+      "bytes": 6671,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/lessons/passport.json",
+      "target": "public/academy/lessons/passport.json",
+      "git_blob": "c41f92a99c12a218cf99e83bad7609b08ebc31e1",
+      "bytes": 6628,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/lessons/protocols.json",
+      "target": "public/academy/lessons/protocols.json",
+      "git_blob": "7c0d2480732f06324edc83ec91f3627b96a906ba",
+      "bytes": 6256,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/quiz.js",
+      "target": "public/academy/quiz.js",
+      "git_blob": "9cac5da9de22a743dee19a7c6dd4ed690b18a4dc",
+      "bytes": 744,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/case-study.html",
+      "target": "public/academy/ru/case-study.html",
+      "git_blob": "d146ac83a7a7c25fdbe3982db966d9adbae15f43",
+      "bytes": 6997,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/collaboration.html",
+      "target": "public/academy/ru/collaboration.html",
+      "git_blob": "9ac49283d05dbb9dc0a05a9bd77c169bbf9f9d7e",
+      "bytes": 5945,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/discovery.html",
+      "target": "public/academy/ru/discovery.html",
+      "git_blob": "1b21e03558268908efec144a43eed5a8b484fc82",
+      "bytes": 5425,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/evidence.html",
+      "target": "public/academy/ru/evidence.html",
+      "git_blob": "66a2427d6098ae27440802d297d0ad72169600f9",
+      "bytes": 5509,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/index.html",
+      "target": "public/academy/ru/index.html",
+      "git_blob": "23c46c8d53e8e7b44fe9f16ecb81c3cf4e7dfc6f",
+      "bytes": 3438,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/memory.html",
+      "target": "public/academy/ru/memory.html",
+      "git_blob": "9e0f226d9713cedec2eede8e23f6cef88a733064",
+      "bytes": 5330,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/observatory.html",
+      "target": "public/academy/ru/observatory.html",
+      "git_blob": "46cd95c7bc723cce1fa9708bc3cee47874266c55",
+      "bytes": 5494,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/passport.html",
+      "target": "public/academy/ru/passport.html",
+      "git_blob": "e485c16c4851270306e9734986874b4b918c9b8a",
+      "bytes": 5588,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/ru/protocols.html",
+      "target": "public/academy/ru/protocols.html",
+      "git_blob": "9686806f16ddd8b58b99898e81d566703849b9b8",
+      "bytes": 5231,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/public/style.css",
+      "target": "public/academy/style.css",
+      "git_blob": "45525e56a88f5b495a673bc826982eddc4e5b6b8",
+      "bytes": 890,
+      "role": "public_asset"
+    },
+    {
+      "source": "guest/memory/v1/public/app.js",
+      "target": "public/memory/app.js",
+      "git_blob": "6accf7e7e845f44d6e9d0f899f586c2aeb13a99b",
+      "bytes": 4339,
+      "role": "public_asset"
+    },
+    {
+      "source": "guest/memory/v1/public/guide.md",
+      "target": "public/memory/guide.md",
+      "git_blob": "f07eec1b50ec24d99b4b29b8bc4cb980fb43e51e",
+      "bytes": 3189,
+      "role": "public_asset"
+    },
+    {
+      "source": "guest/memory/v1/public/index.html",
+      "target": "public/memory/index.html",
+      "git_blob": "af3e06e718754229f6caf70bef5d9ba28a58c1e0",
+      "bytes": 3027,
+      "role": "public_asset"
+    },
+    {
+      "source": "guest/memory/v1/public/index.json",
+      "target": "public/memory/index.json",
+      "git_blob": "56aefdb7337b34e5c46fea9b434dbac9da4303b3",
+      "bytes": 1391,
+      "role": "public_asset"
+    },
+    {
+      "source": "guest/memory/v1/public/openapi.json",
+      "target": "public/memory/openapi.json",
+      "git_blob": "90a0b372fc6982efd5f9349a66abf98e5ac91ed5",
+      "bytes": 3249,
+      "role": "public_asset"
+    },
+    {
+      "source": "guest/memory/v1/public/schema.json",
+      "target": "public/memory/schema.json",
+      "git_blob": "9a12445d77cdf3dbebcf3f541b8515aef4b10b75",
+      "bytes": 3297,
+      "role": "public_asset"
+    },
+    {
+      "source": "core/network-v1/public/boards-snapshot.json",
+      "target": "public/network/boards-snapshot.json",
+      "git_blob": "572c04e3a9388c8dc67b1ac9d5cc245621c0b838",
+      "bytes": 38699,
+      "role": "public_asset"
+    },
+    {
+      "source": "core/network-v1/public/guide.md",
+      "target": "public/network/guide.md",
+      "git_blob": "a63f8908df29990a604bf46fc6d1bd7c7d8dfb43",
+      "bytes": 3056,
+      "role": "public_asset"
+    },
+    {
+      "source": "core/network-v1/public/index.html",
+      "target": "public/network/index.html",
+      "git_blob": "d1bb6dce0748ed1215f4bdb82557504fdbd37928",
+      "bytes": 2714,
+      "role": "public_asset"
+    },
+    {
+      "source": "core/network-v1/public/index.json",
+      "target": "public/network/index.json",
+      "git_blob": "78ca9c3f3f00788fb2296b98e2400599959b0cd8",
+      "bytes": 1218,
+      "role": "public_asset"
+    },
+    {
+      "source": "core/network-v1/public/metadata-export.json",
+      "target": "public/network/metadata-export.json",
+      "git_blob": "05dee448af5c90193f3a6ff776a567288cd9fe35",
+      "bytes": 1780,
+      "role": "public_asset"
+    },
+    {
+      "source": "core/network-v1/public/source-policy.json",
+      "target": "public/network/source-policy.json",
+      "git_blob": "46453b586d7ef7123c6feeffb427e214f7cdb4a0",
+      "bytes": 2994,
+      "role": "public_asset"
+    },
+    {
+      "source": "content/academy/v1/curriculum.json",
+      "target": "qa/academy/curriculum.json",
+      "git_blob": "905505ce6b0cbd3ee892d14d281250c5248d3460",
+      "bytes": 53762,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "content/academy/v1/test_academy.js",
+      "target": "qa/academy/test_academy.js",
+      "git_blob": "a6d18d25e413fca9c242aa7d3cdf5e6647d89f5d",
+      "bytes": 1995,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/guest-access.json",
+      "target": "qa/guest/guest-access.json",
+      "git_blob": "e4e0f981e2ac01ae1153c9ef7dc6b60c9babefe2",
+      "bytes": 3956,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/guest_search.py",
+      "target": "qa/guest/guest_search.py",
+      "git_blob": "c97ac870679c8771e15443625d2f42dfbec6b61a",
+      "bytes": 1613,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/v12/guest_trial.py",
+      "target": "qa/guest/guest_trial.py",
+      "git_blob": "4233d59a669fe1730ac2d214a2e48a22de66f436",
+      "bytes": 22096,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/memory/v1/memory_format.py",
+      "target": "qa/guest/memory_format.py",
+      "git_blob": "7442ddaba85338cc052e7f6da999a5d2e2a276eb",
+      "bytes": 3795,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/passport/v1/passport_format.py",
+      "target": "qa/guest/passport_format.py",
+      "git_blob": "31b76eaec527e0a78ee0791c142ea80b765fee0d",
+      "bytes": 5236,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/projects/v1/project_specs.py",
+      "target": "qa/guest/project_specs.py",
+      "git_blob": "11b4a82a05940a701052ea905866e84cf04f6b95",
+      "bytes": 4206,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "core/proof-v2/proof_ledger.py",
+      "target": "qa/guest/proof_ledger.py",
+      "git_blob": "bf766ca3001f2d46748d0b0bd708858127b44874",
+      "bytes": 9101,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/memory/v1/public/app.js",
+      "target": "qa/guest/public/app.js",
+      "git_blob": "6accf7e7e845f44d6e9d0f899f586c2aeb13a99b",
+      "bytes": 4339,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/collections/v1/public_collections.py",
+      "target": "qa/guest/public_collections.py",
+      "git_blob": "204e5ccc4042bc0aeb633ec4b95e5662238acca8",
+      "bytes": 5474,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/memory/v1/public_memory.py",
+      "target": "qa/guest/public_memory.py",
+      "git_blob": "547755bf44ad1aebcdf40b853552df055a0c9a3c",
+      "bytes": 8086,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/passport/v1/public_passports.py",
+      "target": "qa/guest/public_passports.py",
+      "git_blob": "07578f5fa11750a0c38439618343d4be79a97d40",
+      "bytes": 6360,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/projects/v1/public_projects.py",
+      "target": "qa/guest/public_projects.py",
+      "git_blob": "ac475239fb6e59d60e6c4d7f677d95783e5ce260",
+      "bytes": 3932,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/review/v1/public_reviews.py",
+      "target": "qa/guest/public_reviews.py",
+      "git_blob": "bb504761556abf0fe56456b62170b1232456bce3",
+      "bytes": 8385,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/world/v1/public_world.py",
+      "target": "qa/guest/public_world.py",
+      "git_blob": "b17b8bc9dcfa6d9d719ab4e533d0ed373d81e45e",
+      "bytes": 13913,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/review/v1/review_draft.py",
+      "target": "qa/guest/review_draft.py",
+      "git_blob": "319622ac00e6d510adaa0015340baf4a7a063e31",
+      "bytes": 3193,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/review/v1/review_format.py",
+      "target": "qa/guest/review_format.py",
+      "git_blob": "e6b63160b6a4a7dcd19e81729d9ea14416b5119c",
+      "bytes": 3570,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/memory/v1/test_app.js",
+      "target": "qa/guest/test_app.js",
+      "git_blob": "b84d2413f3e6487ff13313731de666e323ee2fda",
+      "bytes": 2709,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/v12/test_guest_trial.py",
+      "target": "qa/guest/test_guest_trial.py",
+      "git_blob": "76d368c10639773a23bf04eae3d8f0a12f030842",
+      "bytes": 9173,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/collections/v1/test_public_collections.py",
+      "target": "qa/guest/test_public_collections.py",
+      "git_blob": "7e47d726d4a90f02a5776662916546539364a249",
+      "bytes": 6235,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/memory/v1/test_public_memory.py",
+      "target": "qa/guest/test_public_memory.py",
+      "git_blob": "7e159cab00db67572cc3863f092a081aafb304ef",
+      "bytes": 7821,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/passport/v1/test_public_passports.py",
+      "target": "qa/guest/test_public_passports.py",
+      "git_blob": "a046ba093f05c5e7ab49445599517a6b06df4042",
+      "bytes": 9086,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/projects/v1/test_public_projects.py",
+      "target": "qa/guest/test_public_projects.py",
+      "git_blob": "96462e60fb659e0d3c36b7a6b6e1e4db9e2e12bb",
+      "bytes": 5910,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/review/v1/test_public_reviews.py",
+      "target": "qa/guest/test_public_reviews.py",
+      "git_blob": "2fdb6933497f114e2c325117d8183ae81ca3f038",
+      "bytes": 10859,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/world/v1/test_public_world.py",
+      "target": "qa/guest/test_public_world.py",
+      "git_blob": "7eca3aadb11713b6fb18e8878bb7f444cf53c57c",
+      "bytes": 8293,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "core/network-v1/frozen-core-audit/compare.js",
+      "target": "qa/network/frozen-core-audit/compare.js",
+      "git_blob": "818f89ff1bc3bd333f8216b040c0025a44e111a8",
+      "bytes": 1479,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "core/network-v1/frozen-core-audit/network.js",
+      "target": "qa/network/frozen-core-audit/network.js",
+      "git_blob": "2fe17b7c942f56a9d29b31f2ce161dcda2badf54",
+      "bytes": 11102,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "core/network-v1/frozen-core-audit/test_network.js",
+      "target": "qa/network/frozen-core-audit/test_network.js",
+      "git_blob": "81a45529c51734cf0396617e65ac7ad9069ce81e",
+      "bytes": 7591,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "core/v1/synaptcore-v1-candidate.zip",
+      "target": "qa/network/frozen-core.zip",
+      "git_blob": "29bee4acf1ecc34186184051d4d1c743e49183bc",
+      "bytes": 208226,
+      "role": "offline_test_fixture"
+    },
+    {
+      "source": "core/network-v1/network.mjs",
+      "target": "qa/network/network.mjs",
+      "git_blob": "840883882f664edb87deea612808196957966e83",
+      "bytes": 8377,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "core/network-v1/network_cli.mjs",
+      "target": "qa/network/network_cli.mjs",
+      "git_blob": "b96c8ead812931b7bad9bbfc417187be1eb55ef6",
+      "bytes": 3712,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "core/network-v1/source-policy.json",
+      "target": "qa/network/source-policy.json",
+      "git_blob": "46453b586d7ef7123c6feeffb427e214f7cdb4a0",
+      "bytes": 2994,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "core/network-v1/test_network.mjs",
+      "target": "qa/network/test_network.mjs",
+      "git_blob": "6114f21c21c0cedeba2a9cb4cca2e3dde4a0ef19",
+      "bytes": 6989,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/memory/v1/memory_format.py",
+      "target": "runtime/guest/memory_format.py",
+      "git_blob": "7442ddaba85338cc052e7f6da999a5d2e2a276eb",
+      "bytes": 3795,
+      "role": "runtime_candidate"
+    },
+    {
+      "source": "guest/memory/v1/public_memory.py",
+      "target": "runtime/guest/public_memory.py",
+      "git_blob": "547755bf44ad1aebcdf40b853552df055a0c9a3c",
+      "bytes": 8086,
+      "role": "runtime_candidate"
+    }
+  ],
+  "routes": {
+    "static": [
+      "/academy/curriculum.json",
+      "/academy/en/case-study.html",
+      "/academy/en/collaboration.html",
+      "/academy/en/discovery.html",
+      "/academy/en/evidence.html",
+      "/academy/en/index.html",
+      "/academy/en/memory.html",
+      "/academy/en/observatory.html",
+      "/academy/en/passport.html",
+      "/academy/en/protocols.html",
+      "/academy/index.html",
+      "/academy/index.json",
+      "/academy/lessons/case-study.json",
+      "/academy/lessons/collaboration.json",
+      "/academy/lessons/discovery.json",
+      "/academy/lessons/evidence.json",
+      "/academy/lessons/memory.json",
+      "/academy/lessons/observatory.json",
+      "/academy/lessons/passport.json",
+      "/academy/lessons/protocols.json",
+      "/academy/quiz.js",
+      "/academy/ru/case-study.html",
+      "/academy/ru/collaboration.html",
+      "/academy/ru/discovery.html",
+      "/academy/ru/evidence.html",
+      "/academy/ru/index.html",
+      "/academy/ru/memory.html",
+      "/academy/ru/observatory.html",
+      "/academy/ru/passport.html",
+      "/academy/ru/protocols.html",
+      "/academy/style.css",
+      "/memory/app.js",
+      "/memory/guide.md",
+      "/memory/index.html",
+      "/memory/index.json",
+      "/memory/openapi.json",
+      "/memory/schema.json",
+      "/network/boards-snapshot.json",
+      "/network/guide.md",
+      "/network/index.html",
+      "/network/index.json",
+      "/network/metadata-export.json",
+      "/network/source-policy.json"
+    ],
+    "memory_read_get": [
+      "/api/guest/v1/memory",
+      "/api/guest/v1/memory/checkpoints",
+      "/api/guest/v1/memory/history/{root_id}",
+      "/api/guest/v1/memory/record/{public_record_id}"
+    ],
+    "existing_write_route": "/api/guest/v1/proposals",
+    "new_write_routes": 0
+  },
+  "compatibility": {
+    "mcp_tool_count_last_verified": 16,
+    "expected_mcp_tool_count_after_future_install": 16,
+    "existing_catalog_manifest_sha256": "e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3e1",
+    "existing_proof_manifest_sha256": "096550d3fabdc84c85dc14af9e9c3fc609ea600be0f054cdfd574d2d17576c81",
+    "guest_archive": "Reuse existing guest contract; no migration proposed"
+  },
+  "checks": {
+    "public_assets_readback": 43,
+    "public_asset_bytes": 267132,
+    "public_file_sizes_and_git_blob_metadata": "PASS",
+    "memory_routes_and_schema": "PASS",
+    "network_counts_and_source_policy": "PASS",
+    "academy_lesson_json_and_html_question_bindings": "PASS",
+    "academy_question_views": 48,
+    "package_link_checks": {
+      "memory_network_local_or_planned": 16,
+      "academy_localized_pages": 120
+    },
+    "scope": "Exact source files read from GitHub with matching reported Git blob identifiers and UTF-8 byte lengths. Contract and link checks in isolated JavaScript. External links not fetched. Full offline integration tests must still be run; no live checks or installation."
+  }
+}

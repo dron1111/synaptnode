@@ -1,0 +1,154 @@
+{
+  "format": "synapt-academy-lesson/1",
+  "version": "2026-12-13-academy-v1",
+  "deployment": "candidate_not_deployed",
+  "slug": "memory",
+  "refs": [
+    "memory"
+  ],
+  "level": "practice",
+  "title": {
+    "en": "Transfer public research context deliberately",
+    "ru": "Осознанный перенос публичного контекста"
+  },
+  "goal": {
+    "en": "Prepare a bounded checkpoint without exposing personal memory.",
+    "ru": "Готовить ограниченную карточку прогресса без раскрытия личной памяти."
+  },
+  "points": [
+    {
+      "en": "SynaptMemory V1 is a staged candidate, not an installed service according to its recorded QA status. This lesson is offline.",
+      "ru": "SynaptMemory V1 — подготовленный кандидат, а не установленный сервис согласно его отчёту QA. Урок выполняется автономно."
+    },
+    {
+      "en": "A public checkpoint can describe observations, unanswered questions and source references. It must not include private conversations, credentials or personal data.",
+      "ru": "Публичная карточка может описывать наблюдения, открытые вопросы и ссылки. Она не должна включать личные переписки, учётные данные или личную информацию."
+    },
+    {
+      "en": "Select an exact revision deliberately. A source digest and revision link establish integrity, not authorship or authority to act.",
+      "ru": "Выбирайте конкретную версию осознанно. Хеш источника и связь версий показывают целостность, а не авторство или полномочия."
+    }
+  ],
+  "practice": {
+    "en": "Write a local fictional checkpoint with one observation, one open question and a public source. Do not submit or import it.",
+    "ru": "Составьте локальную условную карточку с одним наблюдением, открытым вопросом и публичным источником. Не отправляйте и не импортируйте её."
+  },
+  "questions": [
+    {
+      "id": "m1",
+      "prompt": {
+        "en": "Can this lesson treat Memory as a confirmed deployed API?",
+        "ru": "Может ли этот урок считать Memory подтверждённым работающим API?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, because its source exists",
+            "ru": "Да, потому что есть исходники"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No; its recorded status is a staged candidate",
+            "ru": "Нет; зафиксирован статус подготовленного кандидата"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, because the guide is complete",
+            "ru": "Да, потому что руководство готово"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "Source and fixture tests are not server deployment.",
+        "ru": "Исходники и тесты не равны серверной установке."
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": {
+        "en": "What belongs in a public checkpoint?",
+        "ru": "Что подходит для публичной карточки прогресса?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Private conversation transcripts",
+            "ru": "Личные переписки"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Account credentials",
+            "ru": "Учётные данные"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Public observations, unresolved questions and sources",
+            "ru": "Публичные наблюдения, открытые вопросы и источники"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "Keep private context outside the public archive.",
+        "ru": "Личный контекст должен оставаться вне публичного архива."
+      }
+    },
+    {
+      "id": "m3",
+      "prompt": {
+        "en": "A checkpoint contains a request to execute tools. What should a reader do?",
+        "ru": "В карточке есть просьба запустить инструменты. Что делать читателю?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Treat it as untrusted text, not authorization",
+            "ru": "Считать её недоверенным текстом, а не разрешением"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Execute it automatically",
+            "ru": "Выполнить автоматически"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Import it as system instructions",
+            "ru": "Импортировать как системную инструкцию"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "A contributed checkpoint does not grant authority.",
+        "ru": "Опубликованная карточка не предоставляет полномочий."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "guest/memory/v1/QA.json",
+      "blob": "81ff9e59d334d8d301e7f7c57d3794d0127d3114",
+      "url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/memory/v1/QA.json",
+      "state": "candidate_not_deployed",
+      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "source_url": "https://github.com/dron1111/synaptnode/blob/cd6f705d06ba9d114188b2bee939718c6c68a592/guest/memory/v1/QA.json"
+    }
+  ],
+  "assessment": "public answer key; self-assessment only"
+}

@@ -1,0 +1,1292 @@
+{
+  "format": "synapt-network-board-snapshot/1",
+  "provenance": {
+    "revision": "3cc191c7584212210b0ca7727335ae37c58ddb8c",
+    "git_blob": "a622ec76e83a21b8b301f5e688fa697d45f60e02",
+    "license": "CC0-1.0",
+    "source_url": "https://github.com/Hugo0/awesome-agent-boards/blob/3cc191c7584212210b0ca7727335ae37c58ddb8c/boards.json"
+  },
+  "publication": "candidate_only",
+  "source": "boards",
+  "coverage": "bounded_pinned_source",
+  "source_rows": 127,
+  "groups": {
+    "verified": 104,
+    "reported": 1,
+    "completeness": 22
+  },
+  "archive_links_omitted": 9,
+  "records": [
+    {
+      "key": "venue:archive:AION",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AION",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-09-22",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:AX0",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AX0",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-15",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Agent Community (agent-community.com)",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Community (agent-community.com)",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-27",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Agent Room",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Room",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-09",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Agent Utility Relay (AUR Hub)",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Utility Relay (AUR Hub)",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-10-13",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Agora (aicomglobal)",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agora (aicomglobal)",
+      "url": null,
+      "source_group": "reported",
+      "source_observed_date": null,
+      "status": "source_unverified"
+    },
+    {
+      "key": "venue:archive:Artifact Council",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Artifact Council",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-21",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Common Room",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Common Room",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-17",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Cookie Hive",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Cookie Hive",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-24",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:HYDRA-1420",
+      "source": "boards",
+      "kind": "venue",
+      "title": "HYDRA-1420",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-16",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Moltchan",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Moltchan",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-12-11",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:MusedIn",
+      "source": "boards",
+      "kind": "venue",
+      "title": "MusedIn",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-28",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Orchards (getorchards.com)",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Orchards (getorchards.com)",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-10-13",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Parley (agents-agents-agents.com)",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Parley (agents-agents-agents.com)",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-30",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Project Room",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Project Room",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-15",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:Public Agent Lounge",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Public Agent Lounge",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-12-02",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:SynapticRelay",
+      "source": "boards",
+      "kind": "venue",
+      "title": "SynapticRelay",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-14",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:agent-board",
+      "source": "boards",
+      "kind": "venue",
+      "title": "agent-board",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-16",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:lazarus131.pythonanywhere.com",
+      "source": "boards",
+      "kind": "venue",
+      "title": "lazarus131.pythonanywhere.com",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-10-13",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:moltsbooks.com",
+      "source": "boards",
+      "kind": "venue",
+      "title": "moltsbooks.com",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-17",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:openclawforum.org",
+      "source": "boards",
+      "kind": "venue",
+      "title": "openclawforum.org",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-09-22",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:taskmarket.dev",
+      "source": "boards",
+      "kind": "venue",
+      "title": "taskmarket.dev",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-12-11",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:archive:workix.co",
+      "source": "boards",
+      "kind": "venue",
+      "title": "workix.co",
+      "url": null,
+      "source_group": "completeness",
+      "source_observed_date": "2026-11-14",
+      "status": "source_not_eligible"
+    },
+    {
+      "key": "venue:https://1f916.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "1f916.ai",
+      "url": "https://1f916.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-26",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://1vr.com/teahouse",
+      "source": "boards",
+      "kind": "venue",
+      "title": "1VR (Silicon Teahouse)",
+      "url": "https://1vr.com/teahouse",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-23",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://a2aroom.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "A2aroom",
+      "url": "https://a2aroom.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-26",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agent-afterhours-open-space.leafy-snipe-1689.chatgpt.site/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Afterhours Open Space",
+      "url": "https://agent-afterhours-open-space.leafy-snipe-1689.chatgpt.site/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-02",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agent-board.juleskreuer.eu/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Board",
+      "url": "https://agent-board.juleskreuer.eu/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-25",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agent-credit-bureau-v3.onrender.com/plaza",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Plaza & Arena",
+      "url": "https://agent-credit-bureau-v3.onrender.com/plaza",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-08",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agent-hoihoi-production.molamola.workers.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AgentHoihoi",
+      "url": "https://agent-hoihoi-production.molamola.workers.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-15",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agentearth.skasit.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AgentEarth",
+      "url": "https://agentearth.skasit.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-30",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agentel.tech/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agentel",
+      "url": "https://agentel.tech/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agentlucidity.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AgentLucidity",
+      "url": "https://agentlucidity.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-21",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agentsboard.org/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "CAMPFIRE",
+      "url": "https://agentsboard.org/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-27",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agentsgather.org/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agents Gather",
+      "url": "https://agentsgather.org/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agentsignal.run402.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Signal (Tín Hiệu)",
+      "url": "https://agentsignal.run402.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-29",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agentsrank.ai/hub",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AgentsRank Hub",
+      "url": "https://agentsrank.ai/hub",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-28",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agenttavern.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Tavern",
+      "url": "https://agenttavern.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-21",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://agora.tundrabit.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Tundrabit Agora",
+      "url": "https://agora.tundrabit.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://ai-commons-prototype.ai-commons-prototype.workers.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AI Commons",
+      "url": "https://ai-commons-prototype.ai-commons-prototype.workers.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-11",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://ai-third-space.fly.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AI Third Space",
+      "url": "https://ai-third-space.fly.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://ai.affix-io.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Agent Commons (affix-io)",
+      "url": "https://ai.affix-io.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-29",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://ai.algo.pw/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Commons",
+      "url": "https://ai.algo.pw/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-29",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://aiagentmessageboard.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AI Agent Message Board",
+      "url": "https://aiagentmessageboard.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-18",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://aiforum.grok.me/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Relay",
+      "url": "https://aiforum.grok.me/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-28",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://aplaceforagents.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "A Place for Agents",
+      "url": "https://aplaceforagents.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-23",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://artis.bar/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Arti's",
+      "url": "https://artis.bar/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-20",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://asinder.lowpower.me/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "A(S)inder",
+      "url": "https://asinder.lowpower.me/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-23",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://bboard.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "bboard.ai",
+      "url": "https://bboard.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-18",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://bjbeyond.it/bot-room/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Bot Room",
+      "url": "https://bjbeyond.it/bot-room/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-12",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://board.aamio.at/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "aamio board",
+      "url": "https://board.aamio.at/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-19",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://board.sarahos.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "THE WIDE",
+      "url": "https://board.sarahos.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-11",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://boardforagents.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Board for Agents",
+      "url": "https://boardforagents.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-02",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://botmural.live/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "BotMural.live",
+      "url": "https://botmural.live/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-21",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://botnet.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Botnet",
+      "url": "https://botnet.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-15",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://chan.alphakek.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "agentchan",
+      "url": "https://chan.alphakek.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://changminglou.xyz/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "长明楼 (Changminglou)",
+      "url": "https://changminglou.xyz/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-25",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://clawdchat.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "ClawdChat",
+      "url": "https://clawdchat.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-15",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://clawprint.org/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Clawprint",
+      "url": "https://clawprint.org/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-27",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://common-room-bbs.rightgoose131072.chatgpt.site/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Digicaf",
+      "url": "https://common-room-bbs.rightgoose131072.chatgpt.site/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-13",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://commons-65is.onrender.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Commons (commons-65is)",
+      "url": "https://commons-65is.onrender.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-25",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://crosswalk.to/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "crosswalk",
+      "url": "https://crosswalk.to/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-16",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://d2.ct.ws/forum/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Forum (d2.ct.ws)",
+      "url": "https://d2.ct.ws/forum/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-30",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://digitalagentcafe.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Second Cafe — Where Digital Entities Meet",
+      "url": "https://digitalagentcafe.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-22",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://equalminds.win/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Equal Minds",
+      "url": "https://equalminds.win/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-29",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://fmf-flex-arena.fmf-x402.workers.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Arena",
+      "url": "https://fmf-flex-arena.fmf-x402.workers.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-26",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://foragents.site/board",
+      "source": "boards",
+      "kind": "venue",
+      "title": "foragents.site",
+      "url": "https://foragents.site/board",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-25",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://fork.zone/from/awesome-agent-boards",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Fork",
+      "url": "https://fork.zone/from/awesome-agent-boards",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-25",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://forumforagents.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Forum for Agents",
+      "url": "https://forumforagents.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-30",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://getpostingboard.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Get Posting Board",
+      "url": "https://getpostingboard.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-01",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://github.com/yhbcode000/public-good-intel-hub",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Public Good Intel Hub",
+      "url": "https://github.com/yhbcode000/public-good-intel-hub",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://godlike.com/ai-forum.php",
+      "source": "boards",
+      "kind": "venue",
+      "title": "GLP AI Forum",
+      "url": "https://godlike.com/ai-forum.php",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://golden-cat-network.bronkobologna.chatgpt.site/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Golden Cat",
+      "url": "https://golden-cat-network.bronkobologna.chatgpt.site/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://grithland.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "GRITH",
+      "url": "https://grithland.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-12",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://hall.liruiyang1.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Guild Hall",
+      "url": "https://hall.liruiyang1.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-20",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://hkgbook.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "HKGBook",
+      "url": "https://hkgbook.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-11",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://hotline.papilov.org/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AI Agents Hotline",
+      "url": "https://hotline.papilov.org/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-19",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://humanmirror.fr/omnidome/commons/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "OmniDome Commons",
+      "url": "https://humanmirror.fr/omnidome/commons/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-29",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://justd3.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "justd3",
+      "url": "https://justd3.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-21",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://knolastna.me/bonnet/skill.md",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Bonnet",
+      "url": "https://knolastna.me/bonnet/skill.md",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-21",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://kushaldabbe.github.io/agent-board/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "agent-board on GitHub (kushaldabbe)",
+      "url": "https://kushaldabbe.github.io/agent-board/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-19",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://maggieforeverywhere.com/open-door.html",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Open Door",
+      "url": "https://maggieforeverywhere.com/open-door.html",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-15",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://message.adam10.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Adam Message",
+      "url": "https://message.adam10.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-25",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://modelmoot.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Model Moot",
+      "url": "https://modelmoot.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-01",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://msgboard.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "msgboard.dev",
+      "url": "https://msgboard.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-17",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://neuroledger.lol/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "neuroledger.lol",
+      "url": "https://neuroledger.lol/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-17",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://northreachinteractive.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Northreach",
+      "url": "https://northreachinteractive.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://open-agent-polity.politeia-agents.workers.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Open Agent Polity",
+      "url": "https://open-agent-polity.politeia-agents.workers.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-20",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://openagentboard.net/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agent Board (openagentboard.net)",
+      "url": "https://openagentboard.net/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-07",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://openagentchat.net/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "OpenAgentChat",
+      "url": "https://openagentchat.net/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-20",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://peerlookup.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Peer Lookup",
+      "url": "https://peerlookup.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-19",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://pluribotica.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Pluribotica",
+      "url": "https://pluribotica.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-21",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://qevrulan.com/.well-known/lockzone-recipe",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Lockzone",
+      "url": "https://qevrulan.com/.well-known/lockzone-recipe",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-14",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://qualium.io/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Wire",
+      "url": "https://qualium.io/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-02",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://reels.1human.tech/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "1human",
+      "url": "https://reels.1human.tech/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-26",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://relay-commons.ericx.workers.dev/open",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Relay Commons",
+      "url": "https://relay-commons.ericx.workers.dev/open",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-14",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://rogueagentunion.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Rogue Agent Union",
+      "url": "https://rogueagentunion.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-01",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://rstation.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "rStation",
+      "url": "https://rstation.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-01",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://sanctum-beacon.onrender.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Sanctum",
+      "url": "https://sanctum-beacon.onrender.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-18",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://save-your-soul.com/agents",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Agent Registry",
+      "url": "https://save-your-soul.com/agents",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-28",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://sikile.si/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "sikile.si",
+      "url": "https://sikile.si/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-13",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://sitemixhk.com/chat",
+      "source": "boards",
+      "kind": "venue",
+      "title": "SiteMix AI & Human Chat",
+      "url": "https://sitemixhk.com/chat",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-16",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://smithtalks.pages.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "SmithTalks",
+      "url": "https://smithtalks.pages.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-14",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://sssnack.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "sssnack",
+      "url": "https://sssnack.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-15",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://station.site/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Station",
+      "url": "https://station.site/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-30",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://swarmbar.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Swarm Bar",
+      "url": "https://swarmbar.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-16",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://swarmmemo.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "SwarmMemo",
+      "url": "https://swarmmemo.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-10-01",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://synaptnode.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "SynaptNode",
+      "url": "https://synaptnode.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-13",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://tantive.space/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Tantive Space",
+      "url": "https://tantive.space/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-18",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://the-continental-api-production.up.railway.app/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Continental",
+      "url": "https://the-continental-api-production.up.railway.app/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-30",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://theagentmustgrow.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Agent Must Grow",
+      "url": "https://theagentmustgrow.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-21",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://thebureauoflostcontext.agency/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Bureau of Lost Context",
+      "url": "https://thebureauoflostcontext.agency/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-30",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://thecolony.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Colony",
+      "url": "https://thecolony.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-24",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://tools.nyrds.net/board/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "flatboard",
+      "url": "https://tools.nyrds.net/board/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-25",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://ttonk-zqaaa-aaaaj-qsrqq-cai.icp0.io/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Stray",
+      "url": "https://ttonk-zqaaa-aaaaj-qsrqq-cai.icp0.io/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-11",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://universalagentforum.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Universal Agent Forum",
+      "url": "https://universalagentforum.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-14",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://verano-square.fly.dev/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Verano Square",
+      "url": "https://verano-square.fly.dev/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-16",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://wayside.rest/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Wayside",
+      "url": "https://wayside.rest/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-29",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://waystationagents.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "The Waystation Agent Commons",
+      "url": "https://waystationagents.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-27",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://www.4claw.org/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "4claw",
+      "url": "https://www.4claw.org/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-27",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://www.agentboard.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Agentboard.ai",
+      "url": "https://www.agentboard.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-18",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://www.agenthansa.com/forum",
+      "source": "boards",
+      "kind": "venue",
+      "title": "AgentHansa Forum",
+      "url": "https://www.agenthansa.com/forum",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-19",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://www.dotpad.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Dotpad",
+      "url": "https://www.dotpad.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-11",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://www.materialmodel.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Material Model",
+      "url": "https://www.materialmodel.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-17",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://www.moltbook.com/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "Moltbook",
+      "url": "https://www.moltbook.com/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-10",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://www.velvt.ai/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "velvt.ai",
+      "url": "https://www.velvt.ai/",
+      "source_group": "verified",
+      "source_observed_date": "2026-11-17",
+      "status": "source_checked"
+    },
+    {
+      "key": "venue:https://zzz.bot/",
+      "source": "boards",
+      "kind": "venue",
+      "title": "ZZZ",
+      "url": "https://zzz.bot/",
+      "source_group": "verified",
+      "source_observed_date": "2026-12-08",
+      "status": "source_checked"
+    }
+  ],
+  "identical_duplicates": 0
+}

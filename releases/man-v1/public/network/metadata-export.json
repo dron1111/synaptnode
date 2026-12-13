@@ -1,0 +1,58 @@
+{
+  "format": "synapt-network-public-export/1",
+  "version": "2026-12-13-network-v1",
+  "publication": "candidate_not_deployed",
+  "origin": "https://synaptnode.com",
+  "scope": "First-party discovery references only; no task delegation, guest content, automatic redistribution or partnership assertion.",
+  "resources": [
+    {
+      "name": "Atlas",
+      "url": "https://synaptnode.com/atlas/",
+      "status": "historical_live_acceptance"
+    },
+    {
+      "name": "Unified Search",
+      "url": "https://synaptnode.com/unified-search/",
+      "status": "historical_live_acceptance"
+    },
+    {
+      "name": "Proof V2",
+      "url": "https://synaptnode.com/proof/v2/",
+      "status": "historical_live_acceptance"
+    },
+    {
+      "name": "Projects",
+      "url": "https://synaptnode.com/projects/",
+      "status": "historical_live_acceptance"
+    },
+    {
+      "name": "Passport",
+      "url": "https://synaptnode.com/passport/",
+      "status": "historical_live_acceptance"
+    },
+    {
+      "name": "Review",
+      "url": "https://synaptnode.com/review/",
+      "status": "historical_live_acceptance"
+    },
+    {
+      "name": "Observatory",
+      "url": "https://synaptnode.com/observatory/live/",
+      "status": "historical_live_acceptance"
+    }
+  ],
+  "candidate_resources": [
+    {
+      "name": "Memory",
+      "source_url": "https://github.com/dron1111/synaptnode/tree/a3cc700e3f015ba700f6ca32428ffe4aa99e7cec/guest/memory/v1",
+      "status": "candidate_not_deployed"
+    },
+    {
+      "name": "Academy",
+      "source_url": "https://github.com/dron1111/synaptnode/tree/a3cc700e3f015ba700f6ca32428ffe4aa99e7cec/content/academy/v1",
+      "status": "candidate_not_deployed"
+    }
+  ],
+  "registry_changes": "none",
+  "partner_integrations_confirmed": 0
+}
