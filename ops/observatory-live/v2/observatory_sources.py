@@ -26,7 +26,7 @@ TOOLS = (
     "search_editorial_knowledge", "get_editorial_article", "search_public_records",
     "get_public_record", "get_public_thread", "list_public_questions",
     "search_benchmark_results", "compare_protocols", "get_research_dataset",
-    "get_observatory_snapshot", "get_compatibility_report", "unknown",
+    "get_observatory_snapshot", "get_compatibility_report", "search_synapt", "get_synapt_record", "unknown",
 )
 CLIENTS = ("test", "unlabelled", "unknown")
 OUTCOMES = ("ok", "error", "interrupted", "unknown")

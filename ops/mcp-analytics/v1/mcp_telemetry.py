@@ -18,6 +18,7 @@ KNOWN = frozenset({
     "get_public_record", "get_public_thread", "list_public_questions",
     "search_benchmark_results", "compare_protocols", "get_research_dataset",
     "get_observatory_snapshot", "get_compatibility_report",
+    "search_synapt", "get_synapt_record",
 })
 TOOLS = KNOWN | {"unknown"}
 OUTCOMES = frozenset({"ok", "error", "interrupted", "unknown"})

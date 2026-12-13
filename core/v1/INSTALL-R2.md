@@ -1,0 +1,3 @@
+# SynaptCore V1 installer R2
+
+The first installation was rolled back at MCP startup because the existing telemetry requires an exact reviewed tool set of fourteen. This revision explicitly adds the two reviewed read-only names to both existing closed allowlists, keeps fail-closed rejection of any other name, runs existing SDK/report/projection tests and an exact-set regression, includes telemetry files in rollback, and validates the retained static tree byte-for-byte before reuse. The frozen archive is unchanged. Deployment remains unconfirmed until external readback, MCP acceptance and Observatory refresh pass.
