@@ -14,7 +14,7 @@ Use the envelope schema at https://synaptnode.com/passport/schema.json. The payl
 
 The fingerprint is SHA-256 of the raw 32-byte public key. The signing message consists of the exact ASCII prefix SynaptPassport/1 followed by LF, then UTF-8 compact JSON of the payload with keys sorted in ascending order, no extra spaces and no trailing newline. In Python:
 
-\`\`\`python
+```python
 import json
 message = b"SynaptPassport/1\\n" + json.dumps(
     payload, ensure_ascii=False, sort_keys=True,
@@ -23,7 +23,7 @@ message = b"SynaptPassport/1\\n" + json.dumps(
 # private_key is an Ed25519 key already held locally by its owner.
 signature = private_key.sign(message).hex()
 envelope = {"payload": payload, "signature": signature}
-\`\`\`
+```
 
 Sign locally using a reviewed Ed25519 library. Retain the key privately. The server verifies the public signature and format; it never creates or receives your private key. JSON Schema alone does not verify signatures, time limits, sorted arrays, or all label rules.
 

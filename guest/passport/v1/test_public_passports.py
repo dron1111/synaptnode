@@ -21,7 +21,7 @@ class Tests(unittest.TestCase):
         self.trial=GuestTrial(self.path,lambda:self.t)
         self.view=PublicPassports(self.path,lambda:NOW)
         self.fallback=wrap_projects(self.trial,wrap_collections(self.trial,wrap_guest(self.trial)))
-        self.app=wrap_passports(self.trial,self.fallback)
+        self.real_app=wrap_passports(self.trial,self.fallback)
         # Freeze the read view clock for deterministic validity tests.
         self.app=self.view_application
     def view_application(self,e,respond):
@@ -125,6 +125,13 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.req(PREFIX+"/entry/"+a)[0],200)
         self.assertEqual(self.req(PREFIX+"/projects")[0],200)
         self.assertEqual(self.req(PREFIX+"/collections")[0],200)
+    def test_actual_wrapper_dispatch(self):
+        self.app=self.real_app
+        self.assertEqual(self.req(ROOT)[0],200)
+        self.assertEqual(self.req(ROOT+"/claims")[1]["items"],[])
+        self.assertEqual(self.req(PREFIX+"/projects")[0],200)
+        self.assertEqual(self.req(PREFIX+"/collections")[0],200)
+        self.assertEqual(self.req(PREFIX+"/info")[0],200)
     def test_database_boundary(self):
         with self.assertRaises(ValueError):PublicPassports(Path(self.tmp.name)/"community.sqlite3")
 if __name__=="__main__":unittest.main(verbosity=2)
