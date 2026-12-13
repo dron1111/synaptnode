@@ -97,7 +97,7 @@ def main():
                      "        limit_except GET { deny all; }",
                      '        add_header Strict-Transport-Security "max-age=86400" always;',
                      "        add_header X-Content-Type-Options nosniff always;"])
-        if canonical:rows.append("        add_header Link '<"+CANONICAL+'>; rel=\"canonical\"';")
+        if canonical:rows.append(f"""        add_header Link '<{CANONICAL}>; rel="canonical"';""")
         rows.append("    }")
         return "\n".join(rows)
     block="\n".join([
