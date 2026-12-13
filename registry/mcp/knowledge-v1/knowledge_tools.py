@@ -247,3 +247,6 @@ def register_knowledge_tools(server, annotations, release):
     def list_public_questions(unanswered_only: bool = True, before: str | None = None) -> dict:
         """List explicitly tagged public questions, optionally restricted to zero visible replies."""
         return guest.questions(unanswered_only,before)
+
+    from synapt_core import register_core_tools
+    register_core_tools(server, annotations)

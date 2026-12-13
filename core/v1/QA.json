@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "counts": {
+    "directory": 9,
+    "knowledge": 25,
+    "proof": 3,
+    "service": 1000,
+    "venue": 127
+  },
+  "core_tests": 21,
+  "citation_tests": 7,
+  "browser_script_test": true,
+  "local_http_files": 32,
+  "mcp_expected_tools": 16,
+  "live_installation": false,
+  "archive_sha256": "3c15105bb02d64034e76f939ae835027751ce6b27ddef2e17e4de42f856f4f5f",
+  "archive_bytes": 208226,
+  "package_manifest_sha256": "23a721d4e249277cf1d519e2c297fcaed35034037cbcd9edc1d2ea6084f6789c"
+}

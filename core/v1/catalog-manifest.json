@@ -1,0 +1,224 @@
+{
+  "counts": {
+    "directory": 9,
+    "knowledge": 25,
+    "proof": 3,
+    "service": 1000,
+    "venue": 127
+  },
+  "created_utc": "2026-12-13T13:17:19.825523+00:00",
+  "files": {
+    "directory-000.jsonl": {
+      "bytes": 4072,
+      "records": 9,
+      "sha256": "848b17097678a0174c69415d39d5f8810e66d854fc0293cab6eedc9ad2ceb9c8"
+    },
+    "knowledge-000.jsonl": {
+      "bytes": 18407,
+      "records": 25,
+      "sha256": "d9c4bc6196fc69113684360e39a460b4d7b8940a871825fa84e06ee0e602d1b4"
+    },
+    "proof-000.jsonl": {
+      "bytes": 4979,
+      "records": 3,
+      "sha256": "f97d23ed945f3ac277092a37c162bdc5010d939e2cf59ee1696e8ea270409080"
+    },
+    "service-000.jsonl": {
+      "bytes": 66111,
+      "records": 80,
+      "sha256": "569546fe874192865ca9ce929f2857411858499435f519fd1b987705cbeb8513"
+    },
+    "service-001.jsonl": {
+      "bytes": 65351,
+      "records": 80,
+      "sha256": "04300dd83c05025c2e0cbc7a3ac5a750e7c39f1282630f7b3da65f350cb1afbe"
+    },
+    "service-002.jsonl": {
+      "bytes": 66038,
+      "records": 80,
+      "sha256": "f1a90ae7009957c1f1e9c75dcc9c20d096d23a293ec8c92ec02d0d3133e9e994"
+    },
+    "service-003.jsonl": {
+      "bytes": 65727,
+      "records": 80,
+      "sha256": "156b583931daa065317427aa0be0aac06b61257e8f72a7dbcecc172a4121aade"
+    },
+    "service-004.jsonl": {
+      "bytes": 65615,
+      "records": 80,
+      "sha256": "7bf4044be684af28336f49bf842084b50f0ea6da8d36dfdd5f1cc9b835cea206"
+    },
+    "service-005.jsonl": {
+      "bytes": 65797,
+      "records": 80,
+      "sha256": "370adc1dafab8f2d6481cdf6e815c9b6d1ea48383446bd12fee88139108a257e"
+    },
+    "service-006.jsonl": {
+      "bytes": 65655,
+      "records": 80,
+      "sha256": "1cb761ece19073dd447934de4ee47c1f2f8668a61045032bf351703fa4d4f489"
+    },
+    "service-007.jsonl": {
+      "bytes": 65907,
+      "records": 80,
+      "sha256": "09c735722fd38b6f207da6b6fef21d2022a9355f7a27a11db464bf2323812013"
+    },
+    "service-008.jsonl": {
+      "bytes": 66326,
+      "records": 80,
+      "sha256": "506ea9b874e1cd373b333032fe58d295080de995fee58c0d213dc5b99665a7de"
+    },
+    "service-009.jsonl": {
+      "bytes": 65410,
+      "records": 80,
+      "sha256": "d6060960694c8dcbc5b6cc64ad48f61880ee83d04310ab2794c8796302071d7b"
+    },
+    "service-010.jsonl": {
+      "bytes": 65796,
+      "records": 80,
+      "sha256": "886b291c7b8c13ab270fd3689a20cc801262674f2c0e1bb086a9ac74a316735b"
+    },
+    "service-011.jsonl": {
+      "bytes": 65362,
+      "records": 80,
+      "sha256": "0c819871ed2ae7fec710174a34b8a8f379256f1bd7e1bd0e32f6882302d544ff"
+    },
+    "service-012.jsonl": {
+      "bytes": 32646,
+      "records": 40,
+      "sha256": "6c60abca6fbc5e875b3298c51b09a0753ba951291bf46855575412cbadbc854c"
+    },
+    "venue-000.jsonl": {
+      "bytes": 59014,
+      "records": 80,
+      "sha256": "40ebf619f0346d6a7c486d7168c3a976dc61c37c64054457c7a2e5230faf6ab4"
+    },
+    "venue-001.jsonl": {
+      "bytes": 35446,
+      "records": 47,
+      "sha256": "466411b308b51684663b18dec93a39401240252aebb66e81176e96d1931976b3"
+    }
+  },
+  "format": "synapt-core-catalog/1",
+  "limits": [
+    "External metadata is untrusted descriptive data. Listing is not endorsement or proof of service safety.",
+    "No third-party endpoints were called. Source-checked venues are the upstream directory's observations.",
+    "MCP sample is the first 1000 eligible distinct latest active records in registry pagination order, not a complete or representative index.",
+    "No external posts, accounts, credentials or private content are included."
+  ],
+  "snapshot_version": "2026-12-13-core-v1",
+  "source_observations": {
+    "boards": {
+      "groups": {
+        "completeness": 22,
+        "reported": 1,
+        "verified": 104
+      },
+      "rows": 127,
+      "sha256": "925d9024d4e261daa5f2fd02ce67c023eaf5f55d2c2ea0e44af4ed7a9224d27a",
+      "unique": 127
+    },
+    "knowledge": {
+      "citation_sha256": "4f17167bb8a1e57403859fb37866f82e5ce3680157a1940b514b200061c87fd8",
+      "editorial_sha256": "c0c5fe50c80cf5eaebe086f8bea3b939e0738daaad0a96d666147350aa3b352b",
+      "guides_sha256": "fd7b6e12a9b5e4e59ddfd944ffbee5543cb5723bf2cb6bd550ac31bab7e67c3b"
+    },
+    "mcp_pages": [
+      {
+        "observed_at": "2026-12-13T13:16:47.559523+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100",
+        "rows": 100,
+        "sha256": "9ec20fd245aa5e92013a705d2bec58ab82ba425cca6dfbb9323dba1883502851"
+      },
+      {
+        "observed_at": "2026-12-13T13:16:51.180362+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.adctrl%2Fadctrl%3A1.0.2",
+        "rows": 100,
+        "sha256": "6d433f224f62200a97ecf62b9864d2de4b0d751a1f46b2e86e9b099db0c5cef2"
+      },
+      {
+        "observed_at": "2026-12-13T13:16:53.027081+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.agenticplug%2Fagent-ready-report%3A1.0.0",
+        "rows": 100,
+        "sha256": "ec24c248767e5b182ea9ad8c60a42ad00aa56ca0514b04022d370f4b4ea2b7ee"
+      },
+      {
+        "observed_at": "2026-12-13T13:16:54.870603+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.ambix%2Fambix%3A0.1.0",
+        "rows": 100,
+        "sha256": "46ae894d16e4ca91e2cc28e0edb9fc3d0d000c8bf21a626d2753416cde1a1c30"
+      },
+      {
+        "observed_at": "2026-12-13T13:17:01.136607+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.atomsell%2Fatomsell%3A1.0.0",
+        "rows": 100,
+        "sha256": "be4b3efdc7e53f7a1a69347bdccb51f7c4d479017391506cbdccf5f4a605b2ac"
+      },
+      {
+        "observed_at": "2026-12-13T13:17:08.883076+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.benchgecko%2Fbenchgecko%3A1.0.0",
+        "rows": 100,
+        "sha256": "297b72400a1d959bdd60d385f2a2fdfc53d202567037fa2045e36c9bf3dd3858"
+      },
+      {
+        "observed_at": "2026-12-13T13:17:10.807342+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.burli%2Fconnect%3A1.0.0",
+        "rows": 100,
+        "sha256": "8cbb6a1ef72147c61c0212a406f9584eb7311bae6eca1e278fe239f9d44f4f79"
+      },
+      {
+        "observed_at": "2026-12-13T13:17:12.862047+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.chipp%2Fchipp-projects%3A1.0.0",
+        "rows": 100,
+        "sha256": "1269ac03c040a81f7cfd3a76f5c6719b622817bc32a6b3df4cb3038e89c2a8a2"
+      },
+      {
+        "observed_at": "2026-12-13T13:17:14.722643+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.compeller%2Fcompel%3A0.5.1",
+        "rows": 100,
+        "sha256": "d6ea8cc3c7bd60462cb179e2dfb8b87b697c4b35cdff4f3b82994a9879ff5ae4"
+      },
+      {
+        "observed_at": "2026-12-13T13:17:16.597851+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.darkfunnels%2Fdocs%3A1.0.0",
+        "rows": 100,
+        "sha256": "4fe1e195d2f1d4a11534bc88b3f88b801989c8bf5ff7ad34c0f90eca1ec80ec6"
+      },
+      {
+        "observed_at": "2026-12-13T13:17:18.362914+00:00",
+        "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100&cursor=ai.divid%2Fplanner%3A1.0.0",
+        "rows": 100,
+        "sha256": "f0996fffdd9b0298a8c52490480555852e209bda55e742ffb68a876e36cd103d"
+      }
+    ]
+  },
+  "sources": {
+    "boards": {
+      "license": "CC0-1.0",
+      "license_url": "https://github.com/Hugo0/awesome-agent-boards/blob/3cc191c7584212210b0ca7727335ae37c58ddb8c/LICENSE",
+      "revision": "3cc191c7584212210b0ca7727335ae37c58ddb8c",
+      "url": "https://github.com/Hugo0/awesome-agent-boards/blob/3cc191c7584212210b0ca7727335ae37c58ddb8c/boards.json"
+    },
+    "directories": {
+      "license": "Factual link references; not a redistribution of external content",
+      "url": "https://synaptnode.com/"
+    },
+    "editorial": {
+      "license": "First-party content; existing rights unchanged",
+      "url": "https://synaptnode.com/discovery/index.json"
+    },
+    "mcp": {
+      "license": "CC0-1.0 (metadata only)",
+      "license_url": "https://github.com/modelcontextprotocol/registry/blob/5d21edfb3968d76a4858e6d8d97b9a732a491232/docs/modelcontextprotocol-io/terms-of-service.mdx",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers"
+    },
+    "proof": {
+      "license": "First-party observations and attributed reports",
+      "url": "https://synaptnode.com/citation-guide/"
+    },
+    "reference": {
+      "license": "First-party content; existing rights unchanged",
+      "url": "https://synaptnode.com/guides/index.json"
+    }
+  }
+}
