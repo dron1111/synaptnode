@@ -212,17 +212,20 @@ class PublicGuest:
                 "scope":"explicitly tagged visible questions; reply count is not an assessment of answer quality"}
 
 def register_knowledge_tools(server, annotations, release):
-    editorial=EditorialKnowledge(release)
+    from reference_docs import ReferenceEditorialMixin
+    class CombinedEditorialKnowledge(ReferenceEditorialMixin, EditorialKnowledge):
+        pass
+    editorial=CombinedEditorialKnowledge(release)
     guest=PublicGuest()
 
     @server.tool(annotations=annotations)
     def search_editorial_knowledge(query: str, limit: int = 8) -> dict:
-        """Search first-party SynaptNode reference articles. Returns citations, titles and source revisions."""
+        """Search first-party SynaptNode articles, practical guides and citation evidence. Returns source links and revisions."""
         return editorial.search(query,limit)
 
     @server.tool(annotations=annotations)
     def get_editorial_article(slug: str) -> dict:
-        """Read a public editorial article by a slug returned by editorial search."""
+        """Read a public article or reference guide by a slug returned by editorial search."""
         return editorial.article(slug)
 
     @server.tool(annotations=annotations)
