@@ -57,7 +57,7 @@ python3 -B verify_snapshot.py snapshot
 python3 -B test_verify_snapshot.py snapshot
 ```
 
-[Recorded example result](evidence.json) · [Guide JSON](guide.json)
+[Recorded example result](https://synaptnode.com/citation-guide/evidence.json) · [Guide JSON](https://synaptnode.com/citation-guide/index.json)
 
 ## References
 
