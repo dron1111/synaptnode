@@ -155,7 +155,7 @@ def main():
     new=old.replace(marker,newloc+marker).replace(alias,"        alias "+str(ROOT/"llms.txt")+";")
     newmap=oldmap.replace(anchor,"    /_synapt_observatory_live_v1/index.html observatory;\n    /observatory/live.json observatory;\n    /observatory/live/ observatory;\n"+anchor)
     post={C:new.encode(),MAP:newmap.encode(),SITEMAP:ET.tostring(sitemap,encoding="utf-8",xml_declaration=True)+b"\n"}
-    llms=original_llms.rstrip()+b"\n\n## Periodic aggregate measurements\n- [SynaptObservatory Live](https://synaptnode.com/observatory/live/) — refreshed every 15 minutes, with UTC timestamps and attribution limits.\n- [Aggregate JSON](https://synaptnode.com/observatory/live.json)\nThe historical snapshot remains at https://synaptnode.com/observatory/. Request counts are not verified identities or model adoption.\n"
+    llms=original_llms.rstrip()+b"\n\n## Periodic aggregate measurements\n- [SynaptObservatory Live](https://synaptnode.com/observatory/live/) - refreshed every 15 minutes, with UTC timestamps and attribution limits.\n- [Aggregate JSON](https://synaptnode.com/observatory/live.json)\nThe historical snapshot remains at https://synaptnode.com/observatory/. Request counts are not verified identities or model adoption.\n"
     files={}
     with tempfile.TemporaryDirectory(prefix="synapt-observatory-") as directory:
         stage=Path(directory)
