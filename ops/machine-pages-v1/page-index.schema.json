@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synaptnode.com/page-index.schema.json",
+  "title": "SynaptNode page directory",
+  "type": "object",
+  "required": [
+    "format",
+    "protocol",
+    "origin",
+    "interface",
+    "pages",
+    "counts"
+  ],
+  "properties": {
+    "format": {
+      "const": "synapt-machine-page-index/1"
+    },
+    "protocol": {
+      "const": "synapt/3.1"
+    },
+    "origin": {
+      "const": "https://synaptnode.com"
+    },
+    "interface": {
+      "const": "application/json"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "url",
+          "media_type",
+          "representation",
+          "data_url",
+          "data_format"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "media_type": {
+            "const": "application/json"
+          },
+          "representation": {
+            "enum": [
+              "existing_json",
+              "native_json",
+              "descriptor"
+            ]
+          },
+          "data_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "data_format": {
+            "type": "string"
+          },
+          "human_view": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "pages",
+        "converted_html_routes",
+        "existing_json_pages"
+      ]
+    }
+  }
+}
