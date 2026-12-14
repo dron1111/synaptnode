@@ -77,6 +77,15 @@ class DeploymentWorkspaceTests(unittest.TestCase):
         self.assertIn("frame-ancestors 'none'", DEPLOY.SNIPPET)
         self.assertIn("form-action 'none'", DEPLOY.SNIPPET)
 
+
+    def test_external_mcp_acceptance_uses_official_session_client(self):
+        source = MODULE.read_text(encoding="utf-8")
+        self.assertIn("from mcp import ClientSession", source)
+        self.assertIn("streamablehttp_client", source)
+        self.assertIn('value.get("research_exchange_workspace") == "https://synaptnode.com/research-exchange/workspace/"', source)
+        self.assertNotIn("mcp_request(", source)
+        self.assertIn('"mcp_tools": len(tools)', source)
+
     def test_patch_json_file_writes_valid_json_without_touching_source(self):
         with TemporaryDirectory() as temp:
             path = Path(temp) / "manifest.json"

@@ -277,10 +277,6 @@ def external_acceptance():
         a2a = json.loads(response.read())
     links = a2a["result"]["message"]["parts"][0]["data"]
     need(links["research_exchange_workspace"] == WORKSPACE_URL, "A2A_WORKSPACE_LINK_FAILED")
-    initialized = mcp_request({"jsonrpc": "2.0", "id": 1, "method": "initialize",
-        "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "workspace-acceptance", "version": "1.0"}}})
-    need(initialized and initialized.get("result", {}).get("serverInfo", {}).get("name") == "SynaptNode Discovery", "MCP_INITIALIZE_FAILED")
-    mcp_request({"jsonrpc": "2.0", "method": "notifications/initialized"})
     sdk_check = r'''
 import asyncio, json, sys
 from mcp import ClientSession
@@ -321,7 +317,7 @@ asyncio.run(main())
     return {"https_page_assets": "PASS", "csp": "PASS", "post_denied": "PASS",
         "exchange_manifest": "PASS", "beacon": "PASS", "agent_card": "PASS",
         "llms": "PASS", "sitemap": "PASS", "a2a_discovery": "PASS",
-        "mcp_tools": len(names), "mcp_workspace_link": "PASS"}
+        "mcp_tools": len(tools), "mcp_workspace_link": "PASS"}
 
 def main(apply):
     need(os.geteuid() == 0, "ROOT_REQUIRED")
