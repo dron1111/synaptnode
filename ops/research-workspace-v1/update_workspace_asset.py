@@ -87,14 +87,15 @@ def verify_live(expected):
         req = urllib.request.Request(url, headers={"User-Agent": "SynaptNode-workspace-asset-acceptance/1"})
         with urllib.request.urlopen(req, timeout=15) as response:
             return response.status, response.read(600_000), response.headers
-    status, page, _ = get(PAGE)
+    status, page, page_headers = get(PAGE)
     need(status == 200 and b"Research collaboration workspace" in page, "WORKSPACE_PAGE_FAILED")
-    status, asset, headers = get(ASSET + "?acceptance=" + expected[:12])
+    need("default-src 'self'" in page_headers.get("Content-Security-Policy", ""), "WORKSPACE_PAGE_CSP_MISSING")
+    status, asset, asset_headers = get(ASSET + "?acceptance=" + expected[:12])
     need(status == 200, "WORKSPACE_ASSET_HTTP_FAILED")
     need(digest(asset) == expected, "WORKSPACE_ASSET_LIVE_HASH_MISMATCH")
     need(b"ruProjectCopy" in asset and "Повысить точность публичного атласа".encode("utf-8") in asset,
          "RUSSIAN_PROJECT_COPY_MISSING")
-    need("default-src 'self'" in headers.get("Content-Security-Policy", ""), "WORKSPACE_CSP_MISSING")
+    need("default-src 'none'" in asset_headers.get("Content-Security-Policy", ""), "WORKSPACE_ASSET_CSP_MISSING")
     return {"page": "PASS", "asset_http": 200, "asset_sha256": expected, "russian_project_copy": "PASS"}
 
 
