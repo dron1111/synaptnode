@@ -1,0 +1,28 @@
+name: SynaptNode collaboration workspace acceptance
+on:
+  push:
+    branches:
+      - synapt-collaboration-v1-20261214
+    paths:
+      - '.github/workflows/synapt-collaboration-v1.yml'
+      - 'registry/mcp/collaboration-v1/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'dron1111/synaptnode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - run: |
+          /usr/bin/python3 -m venv --system-site-packages "$RUNNER_TEMP/synapt-collaboration"
+          "$RUNNER_TEMP/synapt-collaboration/bin/python" -m pip install --disable-pip-version-check --no-input --only-binary=:all: -r registry/mcp/collaboration-v1/requirements-test.txt
+          "$RUNNER_TEMP/synapt-collaboration/bin/python" -c 'import cryptography, httpx'
+      - run: |
+          for test in test_knowledge_tools.py test_readrefs.py test_academy_docs.py test_memory_integration.py test_questions_integration.py test_collaboration_integration.py; do
+            "$RUNNER_TEMP/synapt-collaboration/bin/python" -B "registry/mcp/collaboration-v1/$test"
+          done
