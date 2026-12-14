@@ -1,0 +1,42 @@
+{
+  "format": "synapt-publication-review-acceptance/1",
+  "status": "PUBLICATION_REVIEW_PASS",
+  "tested_candidate_commit": "4af1ac7114ad4111ba18e8c5b27324c6234c33df",
+  "tested_packaging_commit": "3cf529f839c76306d289161c3a0f286468d37fa2",
+  "prior_offline_acceptance": "1f04c8dd0fba0fa3ebeea25d374e850771913211",
+  "workflow_run_id": 49225938107,
+  "workflow_job_id": 151438242749,
+  "workflow_url": "https://github.com/dron1111/synaptnode/actions/runs/49225938107",
+  "observed_package_utc": "2026-12-14T06:18:33.0190099Z",
+  "results": {
+    "source_pins": 79,
+    "loopback_test_cases": 6,
+    "failures": 0,
+    "static_files": 43,
+    "static_get_routes": 48,
+    "static_head_routes": 48,
+    "directory_redirects": 5,
+    "memory_get_routes": 4,
+    "existing_guest_read_routes": 7,
+    "canonical_html_candidates": 21,
+    "deterministic_zip": true
+  },
+  "zip": {
+    "filename": "synaptnode-man-publication-review.zip",
+    "bytes": 100271,
+    "files": 50,
+    "sha256": "507059f3bdc7798929560d86e1e6e0fdf1ad02fb284214f44afbac94beaab9a8"
+  },
+  "artifact": {
+    "id": 16722971382,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49225938107/artifacts/16722971382",
+    "outer_archive_bytes": 100735,
+    "outer_archive_sha256": "58b8bc244332117a28405ef2b7d8c0e699564536ff5c5901ad9215fe75c655f4",
+    "expires_at": "2026-12-21T06:18:33Z"
+  },
+  "scope": "Exact candidate ZIP, loopback-only WSGI HTTP harness, temporary SQLite fixture. No Nginx or production server acceptance. Candidate labels and noindex preserved. No production guest records, deployment scripts, credentials or QA databases included.",
+  "warning": "Pinned checkout and artifact upload actions target deprecated Node.js 20; GitHub executed them under Node.js 24 and the job succeeded.",
+  "deployment": "NOT_DEPLOYED",
+  "production_data_modified": false,
+  "production_test_submissions": 0
+}
