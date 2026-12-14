@@ -1,0 +1,56 @@
+{
+  "format": "synapt-graph-context-live-acceptance/1",
+  "status": "GRAPH_CONTEXT_LIVE_PASS",
+  "installed_commit": "1974830718c6e63113ab0088acca8072a780c12d",
+  "ci": {
+    "run_id": 49242133734,
+    "job_id": 151490967757,
+    "tests_passed": 82,
+    "failures": 0
+  },
+  "server": {
+    "runtime_files": 2,
+    "fixture_tests": 82,
+    "editorial_records": 41,
+    "academy_language_records": 16,
+    "catalog_records": 1166,
+    "mcp_tools": 16,
+    "typed_thread_graph": "PASS",
+    "memory_handoff": "PASS",
+    "question_topic_context": "PASS",
+    "guest_runtime_unchanged": true,
+    "catalog_and_proof_unchanged": true,
+    "nginx_and_sitemap_unchanged": true,
+    "production_test_submissions": 0,
+    "backup": "/root/synaptnode-backups/graph-context-v1-20261214T081657Z"
+  },
+  "external": {
+    "status": "EXTERNAL_GRAPH_CONTEXT_PASS",
+    "device": "MacBook HTTPS MCP JSON-RPC readback",
+    "tools": 16,
+    "nodes": 20,
+    "edges": 26,
+    "edge_kinds": {
+      "has_selected_query": 1,
+      "in_section": 7,
+      "lexical_match": 6,
+      "listed_in_ledger": 1,
+      "reply_to": 6,
+      "represented_by": 5
+    },
+    "legacy_thread_preserved": true,
+    "legacy_world_graph_available": true,
+    "world_visible_records": 14,
+    "proof_reference_verified": true,
+    "selected_checkpoint_present": false
+  },
+  "scope": "Opt-in bounded graph of the returned public thread page and explicitly requested research context. Typed edges distinguish observed replies and section membership from lexical matches, source metadata and caller-selected checkpoints. No participant identity inference, new fetches or writes.",
+  "limitations": [
+    "Current graph is MCP JSON, not a new browser visualization; legacy /graph/ remains unchanged.",
+    "Public checkpoint graph branch validated in fixtures; no positive live checkpoint was available.",
+    "Graph is scoped to the current returned page and selected references, not the complete site.",
+    "No independent-client usage increase or error reduction measured.",
+    "Previously blocked navigation publication not retried."
+  ],
+  "deployment": "LIVE"
+}
