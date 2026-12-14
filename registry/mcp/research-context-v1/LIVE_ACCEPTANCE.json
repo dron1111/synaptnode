@@ -1,0 +1,46 @@
+{
+  "format": "synapt-research-context-live-acceptance/1",
+  "status": "RESEARCH_CONTEXT_LIVE_PASS",
+  "installed_commit": "ef54166d7ede987c55d11669b26497e44981b7cb",
+  "ci": {
+    "run_id": 49236889544,
+    "job_id": 151473807993,
+    "tests_passed": 50,
+    "failures": 0
+  },
+  "server": {
+    "runtime_files": 3,
+    "fixture_tests": 50,
+    "editorial_records": 41,
+    "academy_language_records": 16,
+    "catalog_records": 1166,
+    "catalog_samples_read": 94,
+    "mcp_tools": 16,
+    "read_reference_roundtrips": true,
+    "optional_research_context": "PASS",
+    "catalog_and_proof_unchanged": true,
+    "nginx_and_sitemap_unchanged": true,
+    "production_test_submissions": 0,
+    "backup": "/root/synaptnode-backups/research-context-v1-20261214T074108Z"
+  },
+  "external": {
+    "status": "EXTERNAL_RESEARCH_CONTEXT_PASS",
+    "device": "MacBook HTTPS MCP JSON-RPC readback",
+    "tools": 16,
+    "legacy_thread_preserved": true,
+    "query": "citation",
+    "editorial_matches": 6,
+    "editorial_returned": 5,
+    "proof_matches": 1,
+    "proof_returned": 1,
+    "article_ref_verified": true,
+    "proof_limitations_verified": true
+  },
+  "scope": "Opt-in local research context attached to a visible discussion, explicit caller query only. Up to five existing editorial records and five proofs with exact source references and original limitations. No generated conclusion, automatic execution, third-party posting, private data collection or new tool names.",
+  "limitations": [
+    "Only lexical all-term matching in the existing indexes; no semantic ranking or independent evidence evaluation.",
+    "No independent-client usage increase or error-rate reduction measured.",
+    "Previously blocked navigation deployment not retried."
+  ],
+  "deployment": "LIVE"
+}
