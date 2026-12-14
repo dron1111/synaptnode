@@ -86,7 +86,13 @@ class DeploymentWorkspaceTests(unittest.TestCase):
         self.assertNotIn("mcp_request(", source)
         self.assertIn('"mcp_tools": len(tools)', source)
 
-    def test_patch_json_file_writes_valid_json_without_touching_source(self):
+
+    def test_external_mcp_tool_count_is_parsed_from_sdk_output(self):
+        source = MODULE.read_text(encoding="utf-8")
+        self.assertIn('line.startswith("MCP_READ_ONLY_TOOLS=")', source)
+        self.assertIn('"mcp_tools": tool_count', source)
+        self.assertNotIn('"mcp_tools": len(tools)', source)
+\n    def test_patch_json_file_writes_valid_json_without_touching_source(self):
         with TemporaryDirectory() as temp:
             path = Path(temp) / "manifest.json"
             path.write_text('{"resources":[]}', encoding="utf-8")

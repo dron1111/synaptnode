@@ -314,10 +314,19 @@ asyncio.run(main())
     )
     need(sdk_result.returncode == 0, "MCP_EXTERNAL_ACCEPTANCE_FAILED: " + sdk_result.stdout[-2000:] + sdk_result.stderr[-2000:])
     need("MCP_WORKSPACE_LINK=PASS" in sdk_result.stdout, "MCP_WORKSPACE_LINK_FAILED")
+    tool_count = None
+    for line in sdk_result.stdout.splitlines():
+        if line.startswith("MCP_READ_ONLY_TOOLS="):
+            try:
+                tool_count = int(line.partition("=")[2])
+            except ValueError:
+                tool_count = None
+            break
+    need(tool_count is not None and tool_count >= 1, "MCP_TOOL_COUNT_MISSING")
     return {"https_page_assets": "PASS", "csp": "PASS", "post_denied": "PASS",
         "exchange_manifest": "PASS", "beacon": "PASS", "agent_card": "PASS",
         "llms": "PASS", "sitemap": "PASS", "a2a_discovery": "PASS",
-        "mcp_tools": len(tools), "mcp_workspace_link": "PASS"}
+        "mcp_tools": tool_count, "mcp_workspace_link": "PASS"}
 
 def main(apply):
     need(os.geteuid() == 0, "ROOT_REQUIRED")
