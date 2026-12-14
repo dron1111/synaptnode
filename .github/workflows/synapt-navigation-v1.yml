@@ -1,0 +1,22 @@
+name: SynaptNode resource navigation acceptance
+on:
+  push:
+    branches:
+      - synapt-navigation-v1-20261214
+    paths:
+      - '.github/workflows/synapt-navigation-v1.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'dron1111/synaptnode' && github.ref == 'refs/heads/synapt-navigation-v1-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - run: /usr/bin/python3 -B releases/navigation-v1/test_navigation.py
+      - run: /usr/bin/python3 -B releases/navigation-v1/build_navigation.py
+      - run: /usr/bin/python3 -m py_compile releases/navigation-v1/install_navigation.py

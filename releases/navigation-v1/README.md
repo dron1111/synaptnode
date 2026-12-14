@@ -1,0 +1,3 @@
+# SynaptNode resource navigation V1
+
+An indexable HTML and JSON directory for the already accepted public resources. Preserves every existing JSON home field, old Memory URL, API access policy, frozen catalog, Proof, guest archive and service definitions. Adds 22 canonical HTML pages (including one directory), correct language alternates and 12 alias redirects. Only HTML is made index-eligible; machine files remain accessible with noindex. No crawler-specific content, external registrations or publishing. Existing beta payload remains immutable. Installer requires exact reviewed host preimages, a CI manifest pin, content lock, rollback backups and read-only acceptance. Actual search indexing is not asserted. GitHub CI never contacts the deployment server.
