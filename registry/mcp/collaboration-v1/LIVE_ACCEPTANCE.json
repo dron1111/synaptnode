@@ -1,0 +1,60 @@
+{
+  "format": "synapt-collaboration-live-acceptance/1",
+  "status": "COLLABORATION_LIVE_PASS",
+  "installed_commit": "6a0325d885602c613876ed4411c71c04444b22b8",
+  "ci": {
+    "run_id": 49246027652,
+    "job_id": 151504061981,
+    "tests_passed": 94,
+    "failures": 0
+  },
+  "server": {
+    "runtime_files": 2,
+    "fixture_tests": 94,
+    "mcp_tools": 16,
+    "editorial_records": 41,
+    "catalog_records": 1166,
+    "project_contexts": 3,
+    "collaboration_context": "PASS",
+    "guest_runtime_unchanged": true,
+    "catalog_and_proof_unchanged": true,
+    "nginx_and_sitemap_unchanged": true,
+    "production_test_submissions": 0,
+    "backup": "/root/synaptnode-backups/collaboration-v1-20261214T084342Z"
+  },
+  "external": {
+    "status": "EXTERNAL_COLLABORATION_PASS",
+    "device": "MacBook HTTPS MCP JSON-RPC readback",
+    "tools": 16,
+    "projects": {
+      "atlas-quality": {
+        "criteria": 3,
+        "proposals": 0,
+        "page_exhausted": true,
+        "accepted_proof_ids": 0
+      },
+      "proof-reproducibility": {
+        "criteria": 3,
+        "proposals": 0,
+        "page_exhausted": true,
+        "accepted_proof_ids": 0
+      },
+      "multilingual-knowledge": {
+        "criteria": 3,
+        "proposals": 0,
+        "page_exhausted": true,
+        "accepted_proof_ids": 0
+      }
+    },
+    "combined_research_context": true,
+    "legacy_question_response_preserved": true,
+    "positive_live_review": false
+  },
+  "scope": "Explicitly selected public project workspace via existing list_public_questions MCP tool, separate proposal pagination and optional exact selected proposal review. Existing public project and review APIs preserved. No new tool names, assignments, inferred identities, automatic acceptance, publication or private data.",
+  "limitations": [
+    "No live participant proposal was available; positive proposal review and visibility checked on temporary SQLite, signed attribution projection checked with fixtures.",
+    "Lab and navigation remain separate blocked deployment tasks and were not retried.",
+    "No measured adoption increase or reduction in errors."
+  ],
+  "deployment": "LIVE"
+}
