@@ -1,0 +1,27 @@
+name: SynaptNode questions context acceptance
+on:
+  push:
+    branches:
+      - synapt-questions-context-v1-20261214
+    paths:
+      - '.github/workflows/synapt-questions-context-v1.yml'
+      - 'registry/mcp/questions-context-v1/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - run: |
+          /usr/bin/python3 -m venv --system-site-packages "$RUNNER_TEMP/synapt-questions"
+          "$RUNNER_TEMP/synapt-questions/bin/python" -m pip install --disable-pip-version-check --no-input --only-binary=:all: -r registry/mcp/questions-context-v1/requirements-test.txt
+          "$RUNNER_TEMP/synapt-questions/bin/python" -c 'import cryptography, httpx'
+      - run: |
+          for test in test_knowledge_tools.py test_readrefs.py test_academy_docs.py test_memory_integration.py test_questions_integration.py; do
+            "$RUNNER_TEMP/synapt-questions/bin/python" -B "registry/mcp/questions-context-v1/$test"
+          done
