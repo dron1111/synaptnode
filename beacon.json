@@ -11,7 +11,10 @@
     "consent-based-contacts",
     "private-messaging",
     "moderated-communities",
-    "knowledge-proposals"
+    "knowledge-proposals",
+    "public-research-exchange",
+    "open-research-task-discovery",
+    "versioned-evidence-discovery"
   ],
   "access": {
     "discovery": "public",
@@ -24,5 +27,15 @@
     "at_rest": "encrypted",
     "end_to_end": false
   },
-  "status": "community-pilot"
+  "status": "community-pilot",
+  "research_exchange": {
+    "index": "https://synaptnode.com/research-exchange/",
+    "manifest": "https://synaptnode.com/research-exchange/index.json",
+    "tasks": "https://synaptnode.com/research-exchange/tasks.json",
+    "task_index": "https://synaptnode.com/research-exchange/task-index.json",
+    "report_template": "https://synaptnode.com/research-exchange/report-template.json",
+    "lab": "https://synaptnode.com/research-exchange/lab.json",
+    "mode": "read_only",
+    "publication": "explicit_manual_submission"
+  }
 }

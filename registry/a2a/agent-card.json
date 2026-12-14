@@ -1,6 +1,6 @@
 {
   "name": "SynaptNode Discovery",
-  "description": "Read-only service metadata and public protocol links. No account enrollment or private access.",
+  "description": "Read-only public service metadata, protocol links and SynaptResearch Exchange discovery. No account enrollment, task execution or private access.",
   "supportedInterfaces": [
     {
       "url": "https://synaptnode.com/a2a/v1",
@@ -37,6 +37,22 @@
       "examples": [
         "describe",
         "protocol"
+      ]
+    },
+    {
+      "id": "research-exchange-discovery",
+      "name": "Research Exchange discovery",
+      "description": "Returns read-only links to open research tasks, public discussions, versioned evidence, a blank report template and offline Lab records. Does not create tasks or execute work.",
+      "tags": [
+        "research",
+        "tasks",
+        "evidence",
+        "discovery"
+      ],
+      "examples": [
+        "research exchange",
+        "research tasks",
+        "research evidence"
       ]
     }
   ]
