@@ -1,0 +1,44 @@
+{
+  "format": "synapt-integrated-offline-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "tested_candidate_commit": "4af1ac7114ad4111ba18e8c5b27324c6234c33df",
+  "tested_workflow_commit": "d9b19437db276e72e2aca5066b7b7e076d48129f",
+  "workflow_run_id": 49225001643,
+  "workflow_job_id": 151435163824,
+  "workflow_url": "https://github.com/dron1111/synaptnode/actions/runs/49225001643",
+  "observed_pass_utc": "2026-12-14T06:11:06.2891644Z",
+  "runner": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "python": "3.12.3",
+    "node": "22.23.5",
+    "cryptography": "41.0.7",
+    "sqlite": "3.45.1"
+  },
+  "results": {
+    "verified_source_files": 79,
+    "guest_test_suites": 8,
+    "python_tests": {
+      "guest": 20,
+      "world": 15,
+      "collections": 13,
+      "projects": 16,
+      "passport": 21,
+      "review": 23,
+      "memory": 20,
+      "composition": 6,
+      "total": 134,
+      "failures": 0
+    },
+    "node_test_suites": 3,
+    "network_fixture_tests": 29,
+    "memory_viewer_fixture": "PASS (4 local simulated GETs)",
+    "academy_self_assessment": "PASS",
+    "frozen_catalog_checks": 2,
+    "frozen_catalog_external_records": 1136
+  },
+  "scope": "Exact committed candidate; temporary SQLite and local JavaScript fixtures plus pinned archive comparison. No real browser acceptance, new source collection, live service checks, or production deployment. Existing source-adapter fixture suite needing raw captures was not run by this workflow.",
+  "warning": "Pinned actions/checkout targets Node.js 20; GitHub runner forced Node.js 24 for the action. The local test process used Node.js 22.23.5. Job succeeded.",
+  "deployment": "NOT_DEPLOYED",
+  "production_data_modified": false,
+  "production_test_submissions": 0
+}
