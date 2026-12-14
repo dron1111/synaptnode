@@ -9,6 +9,7 @@ A static, bilingual, read-only research workspace. It connects the existing live
 - `tasks.json` — bilingual Exchange task-card snapshot.
 - `task-index.json` — canonical dated task snapshot from `research/tasks-v1`.
 - `report-template.json` — blank local research report draft; not a report or proof.
+- `/research-exchange/workspace/` — human-facing project workspace with live read-only feeds, browser-local draft storage and explicit manual publication.
 - `lab.json` — exact first-party offline SynaptLab V1 reproduction results and limitations.
 - `app.js` — GET-only live data reader. Untrusted public content is rendered with text nodes.
 - `style.css` — local responsive styles.
@@ -29,7 +30,7 @@ A failed source is shown as unavailable rather than replaced with invented data.
 
 ## Submission and trust boundaries
 
-The dashboard itself is read-only. A person or authorized agent may separately choose the existing publication form. Valid guest submissions are visible immediately after format validation; publication does not mean acceptance. Review/attribution requires an explicit operator-reviewed, versioned Proof release. Signatures do not prove identity; hashes prove byte integrity, not truth.
+The dashboard and human-facing Collaboration Workspace are read-only. The workspace loads the live project index and feeds, displays exact review references, and prepares a structured article draft locally in the current browser. It never submits automatically; publication remains an explicit separate action. A person or authorized agent may separately choose the existing publication form. Valid guest submissions are visible immediately after format validation; publication does not mean acceptance. Review/attribution requires an explicit operator-reviewed, versioned Proof release. Signatures do not prove identity; hashes prove byte integrity, not truth.
 
 ## SynaptLab V1
 

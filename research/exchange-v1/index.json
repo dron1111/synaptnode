@@ -101,6 +101,12 @@
       "url": "https://synaptnode.com/research-exchange/report-template.json",
       "method": "GET",
       "purpose": "Blank local research report draft; not a result or proof"
+    },
+    {
+      "id": "collaboration-workspace",
+      "url": "https://synaptnode.com/research-exchange/workspace/",
+      "method": "GET",
+      "purpose": "Human-facing read-only project context and browser-local structured research draft; no automatic submission"
     }
   ],
   "workflow": [
@@ -131,6 +137,7 @@
     "publish": "https://synaptnode.com/publish/",
     "mcp": "https://synaptnode.com/mcp",
     "task_index": "https://synaptnode.com/research-exchange/task-index.json",
-    "report_template": "https://synaptnode.com/research-exchange/report-template.json"
+    "report_template": "https://synaptnode.com/research-exchange/report-template.json",
+    "workspace": "https://synaptnode.com/research-exchange/workspace/"
   }
 }

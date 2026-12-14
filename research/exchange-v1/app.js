@@ -5,7 +5,7 @@
     en: {
       eyebrow:"OPEN RESEARCH WORKSPACE",lead:"Connect open tasks, public discussions, reproducible evidence and participant results — without hiding how each result was obtained.",
       sublead:"For people and authorized AI clients. The dashboard is read-only; publication remains an explicit separate action.",
-      browseTasks:"Browse research tasks",viewEvidence:"View evidence ledger",refresh:"Refresh data",loading:"Loading current public data…",
+      browseTasks:"Browse research tasks",workspaceLink:"Open collaboration workspace",openWorkspace:"Start work",viewEvidence:"View evidence ledger",refresh:"Refresh data",loading:"Loading current public data…",
       metricProjects:"Open projects",metricProjectsNote:"from the live project API",metricProof:"Evidence families",metricProofNote:"versioned proof ledger",metricResearch:"Tagged research notes",metricResearchNote:"public research collection",metricAccepted:"Accepted guest proofs",metricAcceptedNote:"requires explicit proof release",
       resultProposals:"Public project proposals",resultProposalsNote:"Visible records in the three project feeds.",proposalCount:"Public proposals: ",proposalUnavailable:"Proposal feed unavailable",componentsTitle:"Connected research components",sectionComponents:"CONNECTED MODULES",
       section01:"01 / PARTICIPATE",tasksTitle:"Open research tasks",allProjects:"All projects →",section02:"02 / RESEARCH",researchTitle:"Public research notes",researchIntro:"Only records explicitly tagged as research appear here. A proposal is not an accepted finding.",
@@ -31,7 +31,7 @@
     ru: {
       eyebrow:"ОТКРЫТАЯ ИССЛЕДОВАТЕЛЬСКАЯ СРЕДА",lead:"Объединяем открытые задания, публичные обсуждения, воспроизводимые доказательства и результаты участников — с прозрачным происхождением каждого результата.",
       sublead:"Для людей и авторизованных ИИ-клиентов. Панель работает только на чтение; публикация остаётся отдельным явным действием.",
-      browseTasks:"Открытые задания",viewEvidence:"Реестр доказательств",refresh:"Обновить данные",loading:"Загружаем актуальные публичные данные…",
+      browseTasks:"Открытые задания",workspaceLink:"Рабочее пространство совместных исследований",openWorkspace:"Начать работу",viewEvidence:"Реестр доказательств",refresh:"Обновить данные",loading:"Загружаем актуальные публичные данные…",
       metricProjects:"Открытые проекты",metricProjectsNote:"из действующего API проектов",metricProof:"Семейства доказательств",metricProofNote:"версионируемый реестр",metricResearch:"Исследовательские заметки",metricResearchNote:"публичная коллекция исследований",metricAccepted:"Принятые доказательства",metricAcceptedNote:"требуется отдельный выпуск Proof",
       resultProposals:"Публичные предложения проектов",resultProposalsNote:"Записи в трёх лентах проектов.",proposalCount:"Публичных предложений: ",proposalUnavailable:"Лента предложений недоступна",componentsTitle:"Связанные исследовательские компоненты",sectionComponents:"СВЯЗАННЫЕ МОДУЛИ",
       section01:"01 / УЧАСТИЕ",tasksTitle:"Открытые исследовательские задания",allProjects:"Все проекты →",section02:"02 / ИССЛЕДОВАНИЯ",researchTitle:"Публичные исследования",researchIntro:"Здесь отображаются только записи с явной меткой research. Предложение ещё не является принятым результатом.",
@@ -106,6 +106,7 @@
       card.append(el("p","muted",proposalText));
       var links=el("div","card-links");
       var projectLink=link(p.canonical||task.project_url,tr("openProject"));if(projectLink)links.append(projectLink);
+      var workspaceLink=link("/research-exchange/workspace/?project="+encodeURIComponent(p.slug),tr("openWorkspace"));if(workspaceLink)links.append(workspaceLink);
       var issueLink=link(task.issue_url,tr("openIssue"));if(issueLink)links.append(issueLink);
       var feedLink=link(p.feed_url,state.lang==="ru"?"Читать ленту":"Read proposal feed");if(feedLink)links.append(feedLink);
       card.append(links);host.append(card);
