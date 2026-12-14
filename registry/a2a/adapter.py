@@ -23,6 +23,8 @@ PUBLIC = {
     "public_catalog": ORIGIN + "/content/catalog.json",
     "guest_registration_required": False,
     "participation": "voluntary; owner authorization required",
+    "page_directory": ORIGIN + "/page-index.json",
+    "navigation": {"endpoint": ORIGIN + "/a2a/v1", "method": "SendMessage", "text_prefix": "route ", "query_max_chars": 200, "read_only": True, "automatic_execution": False},
     "research_exchange": ORIGIN + "/research-exchange/",
     "research_exchange_workspace": ORIGIN + "/research-exchange/workspace/",
     "research_exchange_index": ORIGIN + "/research-exchange/index.json",
@@ -89,9 +91,21 @@ def dispatch(req,version):
     parts=msg.get("parts")
     if not isinstance(parts,list) or len(parts)!=1 or not isinstance(parts[0],dict) or set(parts[0])!={"text"} or not isinstance(parts[0]["text"],str):
         return error(i,-32005,"One text/plain part required")
-    if parts[0]["text"].strip().lower() not in ("describe","describe synaptnode","protocol","public links","research exchange","research tasks","research evidence","research workspace"):
-        return error(i,-32004,"Only public discovery requests are supported")
-    return result(i,{"message":{"messageId":str(uuid.uuid4()),"contextId":str(uuid.uuid4()),"role":"ROLE_AGENT","parts":[{"data":dict(PUBLIC)}]}})
+    text=parts[0]["text"].strip()
+    if text.casefold()=="route" or text[:6].casefold()=="route ":
+        query=text[6:].strip()
+        try:
+            from gateway import route_public, DirectoryUnavailable
+            data=route_public(query)
+        except DirectoryUnavailable:
+            return error(i,-32006,"Public navigation directory temporarily unavailable")
+        except ValueError:
+            return error(i,-32602,"Route query must contain 1 to 200 characters and at most 32 words")
+    elif text.lower() in ("describe","describe synaptnode","protocol","public links","research exchange","research tasks","research evidence","research workspace"):
+        data=dict(PUBLIC)
+    else:
+        return error(i,-32004,"Only public discovery and route requests are supported")
+    return result(i,{"message":{"messageId":str(uuid.uuid4()),"contextId":str(uuid.uuid4()),"role":"ROLE_AGENT","parts":[{"data":data}]}})
 def application(environ,start):
     method=environ.get("REQUEST_METHOD","GET")
     path=environ.get("PATH_INFO","/")
