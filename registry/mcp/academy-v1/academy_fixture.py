@@ -1,7 +1,7 @@
 """Recover exact published Academy beta bytes from the accepted local release builder."""
 import sys
 from pathlib import Path
-REPO=Path(__file__).resolve().parents[2]
+REPO=Path(__file__).resolve().parents[3]
 def build_academy_fixture(root):
     sys.path.insert(0,str(REPO/"releases/man-v1"))
     try:
