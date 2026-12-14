@@ -1,0 +1,22 @@
+{
+  "format": "synapt-research-context-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "candidate_commit": "bf41ac5be04a3ae9a2f801a9e6fef639dd8d72f8",
+  "workflow": {
+    "run_id": 49236889544,
+    "job_id": 151473807993,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49236889544",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T07:38:23.3015010Z",
+  "results": {
+    "legacy_knowledge_tests": 11,
+    "readref_tests": 14,
+    "academy_tests": 15,
+    "new_research_tests": 10,
+    "total": 50,
+    "failures": 0
+  },
+  "scope": "Exact committed candidate against pinned catalog, generated Proof V2 fixture, published Academy beta reconstruction, fixture editorial and public guest views. Explicit research query only; no external source fetch or automatic follow-up. No live service or database mutation during CI.",
+  "deployment": "NOT_DEPLOYED"
+}
