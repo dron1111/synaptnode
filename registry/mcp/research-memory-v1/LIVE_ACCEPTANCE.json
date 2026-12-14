@@ -1,0 +1,46 @@
+{
+  "format": "synapt-research-memory-live-acceptance/1",
+  "status": "RESEARCH_MEMORY_LIVE_PASS",
+  "installed_commit": "9e299c4a352cb4425b3e4de271fe1ea1e314f79a",
+  "ci": {
+    "run_id": 49238619790,
+    "job_id": 151479447392,
+    "tests_passed": 63,
+    "failures": 0
+  },
+  "server": {
+    "runtime_files": 2,
+    "fixture_tests": 63,
+    "editorial_records": 41,
+    "academy_language_records": 16,
+    "catalog_records": 1166,
+    "mcp_tools": 16,
+    "memory_handoff": "PASS",
+    "optional_research_context": "PASS",
+    "guest_runtime_unchanged": true,
+    "catalog_and_proof_unchanged": true,
+    "nginx_and_sitemap_unchanged": true,
+    "production_test_submissions": 0,
+    "backup": "/root/synaptnode-backups/research-memory-v1-20261214T075427Z"
+  },
+  "external": {
+    "status": "EXTERNAL_RESEARCH_MEMORY_PASS",
+    "device": "MacBook HTTPS MCP JSON-RPC readback",
+    "tools": 16,
+    "source_candidates": 6,
+    "proof_candidates": 1,
+    "legacy_thread_preserved": true,
+    "memory_feed_records_on_first_page": 0,
+    "memory_feed_complete": true,
+    "positive_live_checkpoint_read": false,
+    "publication": "not_submitted"
+  },
+  "scope": "Opt-in exact public checkpoint selection, canonical capsule digest validation, and unpublished research source handoff. No automatic import, publication, external resource execution, or additional tool names. Real guest Memory integration checked on temporary SQLite fixtures. Positive live checkpoint read was not exercised because no public checkpoints exist in the completed feed. No synthetic production submissions.",
+  "limitations": [
+    "No live participant checkpoint available for positive readback.",
+    "Handoff provides source candidates and predecessor metadata, not research conclusions or an automatically publishable article.",
+    "No independent-client usage increase or error-rate reduction measured.",
+    "Previously blocked navigation publication not retried."
+  ],
+  "deployment": "LIVE"
+}
