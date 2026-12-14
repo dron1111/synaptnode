@@ -76,3 +76,24 @@ class MachinePagesTests(unittest.TestCase):
         self.assertIn("limit_except GET { deny all; }",s)
         self.assertIn("rewrite ^ $synapt_machine_v1_target last;",s)
         self.assertNotIn("proxy_pass",s)
+
+    def test_reload_readiness_waits_for_old_worker_to_finish(self):
+        index = {"format":"new-generation"}
+        attempts = []
+        def response(path):
+            if path == d.INDEX:
+                attempts.append(path)
+                if len(attempts) == 1:
+                    raise RuntimeError("HTTP 404: old worker")
+                return "application/json", d.encode(index)
+            if path.endswith("?view=html"):
+                return "text/html", b"<html>original</html>"
+            return "application/json", d.encode({"format":"native"})
+        with patch.object(d, "get", side_effect=response), patch.object(d.time, "sleep"):
+            d.wait_for_generation(index)
+        self.assertEqual(len(attempts), 3)
+
+    def test_reload_readiness_rejects_wrong_representation(self):
+        with patch.object(d, "get", return_value=("text/html", b"<html>old</html>")):
+            with self.assertRaisesRegex(RuntimeError, "NEW_NGINX_GENERATION_NOT_READY"):
+                d.wait_for_generation({}, timeout=0)

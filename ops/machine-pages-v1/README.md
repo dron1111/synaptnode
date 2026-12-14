@@ -7,3 +7,5 @@ The common discovery directory is `/page-index.json` (schema `/page-index.schema
 Deployment: `python3 deploy.py` performs read-only production preflight. `python3 deploy.py --apply` requires the exact audited host and route inventory, locks the content deployment, backs up the files it changes, verifies all native JSON and original HTML, installs an isolated allowlisted Nginx rewrite map, runs nginx configuration validation, reloads Nginx, and checks every page and preserved representation. Rollback restores preimages if acceptance fails. The code never submits guest records, changes databases, restarts application services, or modifies pinned content sources.
 
 Local tests: `python3 -B -m unittest discover -s ops/machine-pages-v1 -p 'test_*.py' -v`.
+
+Nginx reload is asynchronous: the installer waits for two consecutive successful generation checks (new directory, Academy, Exchange, publication manifest and preserved HTML) before the exhaustive acceptance. A readiness failure triggers rollback, not a bypass.

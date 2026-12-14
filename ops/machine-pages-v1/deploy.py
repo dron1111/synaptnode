@@ -12,6 +12,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -291,6 +292,30 @@ def run(*args, timeout=30):
     return p.stdout+p.stderr
 
 
+def wait_for_generation(index, timeout=30):
+    """Wait for the asynchronous nginx reload to serve the new generation.
+    Do not start the parallel full acceptance while old workers may still respond.
+    """
+    deadline = time.monotonic() + timeout
+    consecutive = 0
+    last_error = "not yet observed"
+    while True:
+        try:
+            need(json_doc(get(INDEX), INDEX) == index, "DIRECTORY_GENERATION_MISMATCH")
+            for path in ("/academy/", "/research-exchange/", "/publish/"):
+                json_doc(get(path), path)
+            need(get("/academy/?view=html")[0] == "text/html", "LEGACY_REPRESENTATION_NOT_READY")
+            consecutive += 1
+            if consecutive >= 2:
+                return
+        except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as error:
+            consecutive = 0
+            last_error = str(error)
+        if time.monotonic() >= deadline:
+            raise RuntimeError("NEW_NGINX_GENERATION_NOT_READY: " + last_error)
+        time.sleep(0.5)
+
+
 def accept(c, before, docs, index):
     rs=c["routes"]
     paths={r["path"] for r in rs}
@@ -320,7 +345,8 @@ def accept(c, before, docs, index):
             "native_source_routes_verified":index["counts"]["native_json_routes"],
             "existing_json_pages_verified":len(c["existing_json_pages"]),
             "descriptor_routes_verified":index["counts"]["descriptor_routes"],
-            "head_and_original_query":"PASS","home_and_wellknown":"PASS","page_index":"PASS"}
+            "head_and_original_query":"PASS","home_and_wellknown":"PASS","page_index":"PASS",
+            "nginx_generation_readiness":"PASS"}
 
 
 def main(apply):
@@ -363,6 +389,8 @@ def main(apply):
             print(run("nginx","-t"),flush=True)
             reload_attempted=True
             print(run("systemctl","reload","nginx"),flush=True)
+            wait_for_generation(index)
+            print("NGINX_NEW_GENERATION_READY", flush=True)
             result=accept(c,before,docs,index)
             receipt={"format":"synapt-machine-pages-deployment/1","status":"LIVE_ACCEPTANCE_PASS",
                      "updated_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"backup":str(backup),
