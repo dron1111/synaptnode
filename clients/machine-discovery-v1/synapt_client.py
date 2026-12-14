@@ -10,6 +10,7 @@ import re
 import sys
 import time
 import urllib.request
+from navigation import navigate
 from urllib.parse import urlsplit
 
 ORIGIN = "https://synaptnode.com"
@@ -257,11 +258,13 @@ def main():
     for name in ("discover","research","verify"):commands.add_parser(name)
     p=commands.add_parser("search");p.add_argument("query");p.add_argument("--kind",choices=KINDS,default="all");p.add_argument("--limit",type=int,default=10);p.add_argument("--offset",type=int,default=0)
     p=commands.add_parser("record");p.add_argument("id")
+    p=commands.add_parser("route");p.add_argument("query");p.add_argument("--limit",type=int,default=3)
     args=parser.parse_args()
     http=HTTP(args.test_traffic)
     if args.command=="discover":result=discover(http)
     elif args.command=="research":result=research(http)
     elif args.command=="verify":result=verify(http)
+    elif args.command=="route":result=navigate(discover(http),args.query,args.limit)
     else:
         m=MCP(http);m.connect()
         result=m.search(args.query,args.kind,args.limit,args.offset) if args.command=="search" else m.record(args.id)
