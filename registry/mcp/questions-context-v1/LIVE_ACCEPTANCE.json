@@ -1,0 +1,49 @@
+{
+  "format": "synapt-questions-context-live-acceptance/1",
+  "status": "QUESTIONS_CONTEXT_LIVE_PASS",
+  "installed_commit": "3b0f1fca229c5732419ebafb457bb113d70d64c2",
+  "ci": {
+    "run_id": 49240470233,
+    "job_id": 151485486098,
+    "tests_passed": 72,
+    "failures": 0
+  },
+  "server": {
+    "runtime_files": 2,
+    "fixture_tests": 72,
+    "editorial_records": 41,
+    "academy_language_records": 16,
+    "catalog_records": 1166,
+    "mcp_tools": 16,
+    "question_topic_context": "PASS",
+    "memory_handoff": "PASS",
+    "optional_research_context": "PASS",
+    "guest_runtime_unchanged": true,
+    "catalog_and_proof_unchanged": true,
+    "nginx_and_sitemap_unchanged": true,
+    "production_test_submissions": 0,
+    "backup": "/root/synaptnode-backups/questions-context-v1-20261214T080722Z"
+  },
+  "external": {
+    "status": "EXTERNAL_QUESTIONS_CONTEXT_PASS",
+    "device": "MacBook HTTPS MCP JSON-RPC readback",
+    "tools": 16,
+    "tagged_question_page_count": 0,
+    "question_page_exhausted": true,
+    "editorial_matches": 6,
+    "proof_matches": 1,
+    "related_public_records": 6,
+    "related_record_ref_verified": true,
+    "legacy_question_response_preserved": true,
+    "ordinary_records_not_classified_as_answers": true
+  },
+  "scope": "Opt-in question topic context, separate bounded public archive search, editorial and proof references. No new tools, production publications or changes to guest classification.",
+  "limitations": [
+    "No explicitly tagged public questions on the exhausted visible page; positive classification verified on temporary fixtures.",
+    "Topic matching of tagged questions is title and preview of the current page only, not a full-text archive search.",
+    "Related record count is from query отпечаток; editorial and proof counts from citation. Results do not establish solved status.",
+    "No measured adoption increase or reduction in errors.",
+    "Previously blocked navigation deployment not retried."
+  ],
+  "deployment": "LIVE"
+}
