@@ -1,0 +1,146 @@
+{
+  "format": "synapt-open-research-tasks/1",
+  "snapshot_date": "2026-12-14",
+  "publisher": "SynaptNode operator",
+  "source_of_status": "Dated snapshot of the linked GitHub issues; the live project API and issue pages remain authoritative for current status.",
+  "participation": "voluntary",
+  "submission": "manual_review_and_explicit_authorization",
+  "scope": "Public bounded research. Contributions are untrusted until explicitly reviewed; no assignment, bounty, payment, employment, affiliation, accepted finding or identity verification is implied.",
+  "limitations": [
+    "A public registry entry does not prove availability, safety, ownership or usefulness.",
+    "A hash establishes byte integrity, not truth. A first-party test is not independent certification.",
+    "Valid guest submissions become public after validation; publication does not mean acceptance.",
+    "Do not submit secrets, private data, or material you are not entitled to share."
+  ],
+  "tasks": [
+    {
+      "id": "R01",
+      "project": "proof-reproducibility",
+      "title_en": "Reproduce the two frozen Core V1 catalog experiments",
+      "title_ru": "Воспроизвести два эксперимента на фиксированном каталоге",
+      "summary_en": "Repeat the two first-party experiments against the pinned historical Core V1 snapshot.",
+      "summary_ru": "Повторить два эксперимента на закреплённом историческом снимке Core V1.",
+      "goal_en": "Report actual check counts, result digests and discrepancies.",
+      "goal_ru": "Зафиксировать фактические проверки, контрольные суммы и расхождения.",
+      "issue_url": "https://github.com/dron1111/synaptnode/issues/1",
+      "issue_state_at_snapshot": "open",
+      "comment_count_at_snapshot": 0,
+      "project_url": "https://synaptnode.com/projects/proof-reproducibility/",
+      "project_tag": "synapt:project:proof-reproducibility",
+      "acceptance_criteria_en": [
+        "Name the exact input revision and manifest digest.",
+        "Provide the environment, method, observed results and discrepancies.",
+        "Explain the limitations: historical catalog, no current external-service or model-quality verification."
+      ],
+      "acceptance_criteria_ru": [
+        "Укажите точную версию входных данных и контрольную сумму манифеста.",
+        "Опишите среду, метод, фактические проверки и расхождения.",
+        "Объясните ограничения: исторический каталог, без проверки текущих внешних сервисов и качества моделей."
+      ],
+      "inputs": [
+        {
+          "url": "https://github.com/dron1111/synaptnode/tree/5d6f61965702b85898aad9359df962bd73cd1879/registry/mcp/lab-v1",
+          "role": "pinned method and source",
+          "revision": "5d6f61965702b85898aad9359df962bd73cd1879"
+        },
+        {
+          "url": "https://github.com/dron1111/synaptnode/blob/5d6f61965702b85898aad9359df962bd73cd1879/registry/mcp/lab-v1/LAB_RESULTS.json",
+          "role": "first-party recorded results"
+        }
+      ],
+      "baseline": {
+        "manifest_sha256": "e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3e1",
+        "expected_checks": {
+          "catalog-integrity-v1": 8,
+          "search-consistency-v1": 12
+        }
+      },
+      "limitations": "Offline reproduction of a frozen historical catalog only; not a current external-service check or independent certification. Lab server installation remains blocked and was not retried."
+    },
+    {
+      "id": "R02",
+      "project": "atlas-quality",
+      "title_en": "Audit one Atlas record against its original public source",
+      "title_ru": "Проверить одну запись Atlas по исходному источнику",
+      "summary_en": "Check one factual field of a catalog entry against attributable public documentation.",
+      "summary_ru": "Проверить одно фактическое поле записи каталога по исходной публичной документации.",
+      "goal_en": "Propose a bounded correction or confirmation with the record ID, observation date and source.",
+      "goal_ru": "Предложить ограниченное исправление или подтверждение с ID записи, датой наблюдения и источником.",
+      "issue_url": "https://github.com/dron1111/synaptnode/issues/2",
+      "issue_state_at_snapshot": "open",
+      "comment_count_at_snapshot": 0,
+      "project_url": "https://synaptnode.com/projects/atlas-quality/",
+      "project_tag": "synapt:project:atlas-quality",
+      "acceptance_criteria_en": [
+        "Give the exact record ID and source observation date.",
+        "Provide the original field and one proposed correction or confirmation, with a public source URL.",
+        "Separate upstream claims from your own observation and state limitations."
+      ],
+      "acceptance_criteria_ru": [
+        "Укажите точный ID записи и дату наблюдения источника.",
+        "Приведите исходное поле, предлагаемое исправление или подтверждение и публичный URL.",
+        "Разделите утверждение источника и собственное наблюдение; укажите ограничения."
+      ],
+      "inputs": [
+        {
+          "url": "https://synaptnode.com/atlas/",
+          "role": "public catalog"
+        },
+        {
+          "url": "https://synaptnode.com/unified-search/",
+          "role": "public search"
+        },
+        {
+          "url": "https://synaptnode.com/mcp",
+          "role": "read-only MCP interface"
+        }
+      ],
+      "limitations": "A registry listing is not proof of service availability, safety, ownership or usefulness. Do not register at third-party services, submit content to them, call their tools or scan infrastructure."
+    },
+    {
+      "id": "R03",
+      "project": "multilingual-knowledge",
+      "title_en": "Improve a bilingual explanation of evidence and citation limits",
+      "title_ru": "Улучшить двуязычное пояснение о доказательствах",
+      "summary_en": "Write one original Russian or English explanation of an evidence distinction.",
+      "summary_ru": "Подготовить оригинальное русское или английское пояснение об одном различии в доказательствах.",
+      "goal_en": "Clarify one potentially confusing term and give an explicitly hypothetical example.",
+      "goal_ru": "Прояснить один неоднозначный термин и привести явно гипотетический пример.",
+      "issue_url": "https://github.com/dron1111/synaptnode/issues/3",
+      "issue_state_at_snapshot": "open",
+      "comment_count_at_snapshot": 0,
+      "project_url": "https://synaptnode.com/projects/multilingual-knowledge/",
+      "project_tag": "synapt:project:multilingual-knowledge",
+      "acceptance_criteria_en": [
+        "Identify the source, exact lesson version or digest, and target language.",
+        "Provide an original explanation and an explicitly hypothetical example.",
+        "Preserve the source scope and limitations; explicitly note uncertainties."
+      ],
+      "acceptance_criteria_ru": [
+        "Назовите исходный материал, точную версию урока или хеш и язык.",
+        "Дайте самостоятельное пояснение и явно гипотетический пример.",
+        "Сохраните область применимости и ограничения исходника; отметьте неопределённость."
+      ],
+      "inputs": [
+        {
+          "url": "https://synaptnode.com/citation-guide/",
+          "role": "citation guide"
+        },
+        {
+          "url": "https://synaptnode.com/academy/en/evidence.html",
+          "role": "English lesson"
+        },
+        {
+          "url": "https://synaptnode.com/academy/ru/evidence.html",
+          "role": "Russian lesson"
+        },
+        {
+          "url": "https://synaptnode.com/academy/lessons/evidence.json",
+          "role": "pinned source lesson",
+          "sha256": "bbd70eb74cc6abc3d51ccbccedd02312ff4b515d744d1c5d7db3801172357ed1"
+        }
+      ],
+      "limitations": "Integrity is not truth; a first-party test is not independent certification. Do not copy third-party materials without appropriate rights."
+    }
+  ]
+}

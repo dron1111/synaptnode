@@ -1,0 +1,75 @@
+{
+  "format": "synapt-lab-offline-summary/1",
+  "version": "2026-12-14-v1",
+  "name": "SynaptLab V1",
+  "status": "OFFLINE_REPRODUCTION_AND_HISTORICAL_COMPATIBILITY_PASS",
+  "deployment": "NOT_DEPLOYED",
+  "server_preflight": "PREVIOUSLY_BLOCKED_NOT_RETRIED",
+  "scope": "Two reproducible offline experiments against the immutable historical Core V1 catalog. This is not a live Lab service and does not establish current external-service availability, safety, ownership, usefulness or independent certification.",
+  "source": {
+    "repository": "https://github.com/dron1111/synaptnode",
+    "pinned_revision": "5d6f61965702b85898aad9359df962bd73cd1879",
+    "original_experiment_commit": "ea54beb33a4b7bf9256ba7ec7901196ff4c39827",
+    "directory": "registry/mcp/lab-v1",
+    "reproducibility_guide": "https://github.com/dron1111/synaptnode/blob/5d6f61965702b85898aad9359df962bd73cd1879/registry/mcp/lab-v1/REPRODUCIBILITY.md",
+    "results": "https://github.com/dron1111/synaptnode/blob/5d6f61965702b85898aad9359df962bd73cd1879/registry/mcp/lab-v1/LAB_RESULTS.json"
+  },
+  "dataset": {
+    "records": 1164,
+    "active_records": 1141,
+    "archived_records": 23,
+    "manifest_sha256": "e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3e1",
+    "original_archive_sha256": "3c15105bb02d64034e76f939ae835027751ce6b27ddef2e17e4de42f856f4f5f"
+  },
+  "experiments": [
+    {
+      "id": "catalog-integrity-v1",
+      "checks_passed": 8,
+      "checks_total": 8,
+      "result_sha256": "745b2168f5e3b3810e40f68687618b452fbc37b75ab3ad1698c0b0d3209db1dd"
+    },
+    {
+      "id": "search-consistency-v1",
+      "checks_passed": 12,
+      "checks_total": 12,
+      "result_sha256": "3525222e3aead021735e1f7f8a58666cb43dc35f3bd99938a8680067138801a4"
+    }
+  ],
+  "acceptance": {
+    "workflow_run_id": 49245107609,
+    "workflow_job_id": 151500948006,
+    "workflow_url": "https://github.com/dron1111/synaptnode/actions/runs/49245107609",
+    "observed_utc": "2026-12-14T08:32:53.8942009Z",
+    "lab_unit_tests": 10,
+    "historical_unit_tests": 14,
+    "experiment_checks": 20,
+    "exact_experiment_results_reproduced": 2,
+    "historical_public_source_pins": 7,
+    "historical_registered_tools": 5,
+    "historical_response_variants": 16,
+    "original_fields_preserved": true,
+    "deterministic_zip": true,
+    "isolated_extracted_kit_execution": "PASS"
+  },
+  "kit": {
+    "filename": "synaptlab-reproduction-v1.zip",
+    "files": 8,
+    "bytes": 214478,
+    "sha256": "7787017a8d2585ff01bdf30aa790e797f088d386a6dde50f5717336222b74d8a",
+    "artifact_id": 16730723655,
+    "artifact_url": "https://github.com/dron1111/synaptnode/actions/runs/49245107609/artifacts/16730723655",
+    "expires_at": "2026-12-21T08:32:51Z",
+    "note": "Temporary CI download. The pinned source and recorded results remain available permanently in GitHub."
+  },
+  "reproduction_commands": [
+    "python3 -B registry/mcp/lab-v1/run_lab.py catalog-integrity-v1",
+    "python3 -B registry/mcp/lab-v1/run_lab.py search-consistency-v1"
+  ],
+  "limitations": [
+    "The sample is a frozen historical catalog and differs from the current Core plus Proof V2 overlay.",
+    "No current Lab installation or live Lab MCP acceptance is claimed.",
+    "The CI run is first-party evidence, not independent certification.",
+    "The kit does not contain server installers, activation scripts, production configuration or guest records.",
+    "The historical source archive grants no additional third-party redistribution rights."
+  ]
+}
