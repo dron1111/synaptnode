@@ -1,0 +1,23 @@
+{
+  "format": "synapt-graph-context-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "candidate_commit": "04c7aefcf5970280918fe4959d1e0668bc5dbd16",
+  "workflow": {
+    "run_id": 49242133734,
+    "job_id": 151490967757,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49242133734",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T08:14:01.5587764Z",
+  "results": {
+    "legacy_knowledge_tests": 11,
+    "readref_research_memory_question_graph_tests": 51,
+    "academy_tests": 15,
+    "actual_guest_memory_fixture_tests": 3,
+    "actual_guest_question_fixture_tests": 2,
+    "total": 82,
+    "failures": 0
+  },
+  "scope": "Exact committed candidate; graph describes the returned visible thread page, lexical matches, pinned representations and explicitly selected memory context. No participant identity inference, extra fetch or writes.",
+  "deployment": "NOT_DEPLOYED"
+}
