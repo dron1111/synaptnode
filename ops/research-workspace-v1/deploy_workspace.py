@@ -236,6 +236,7 @@ def update_mcp_source(data):
     needle = '"research_exchange_report_template":ORIGIN+"/research-exchange/report-template.json"'
     replacement = needle + ',"research_exchange_workspace":ORIGIN+"/research-exchange/workspace/"'
     need(text.count(needle) == 1, "MCP_PUBLIC_LINKS_PREIMAGE_MISMATCH")
+    need('"research_exchange_workspace"' not in text, "MCP_WORKSPACE_LINK_ALREADY_PRESENT")
     return text.replace(needle, replacement, 1).encode("utf-8")
 
 def mcp_request(payload):
