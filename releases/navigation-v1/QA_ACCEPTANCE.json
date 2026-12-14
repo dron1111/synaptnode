@@ -1,0 +1,44 @@
+{
+  "format": "synapt-navigation-acceptance/1",
+  "status": "PREFLIGHT_PASS_PUBLICATION_BLOCKED",
+  "candidate_commit": "d0f4c73ea78a4864b520ad15d521aee4235b6c85",
+  "manifest_sha256": "9f28d8cb646c00e03da98499f93663445f8e95fe75a37ad699434792cb941ba2",
+  "route_contract_sha256": "cdf58e9e89f3949bbaf84fa6973cc6c8066fa385a75fbec011ceaf1dc398a7eb",
+  "ci": {
+    "workflow_run_id": 49229539253,
+    "job_id": 151449954008,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49229539253",
+    "status": "success",
+    "tests_passed": 7,
+    "tests_total": 7
+  },
+  "server_preflight": {
+    "status": "PASS",
+    "exact_candidate_tests_passed": 7,
+    "files": 45,
+    "canonical_html_candidates": 22,
+    "redirects": 12,
+    "planned_changed_existing_files": 6,
+    "nginx_syntax": "PASS",
+    "scope": "Read-only preflight of exact installed preimages, route generation and tested payload."
+  },
+  "planned_changes": {
+    "resource_directory_entries": 13,
+    "canonical_html_pages": 22,
+    "language_alternate_links": 41,
+    "sitemap_previous_urls": 101,
+    "sitemap_proposed_urls": 123,
+    "new_mcp_tools": 0,
+    "guest_runtime_changes": 0
+  },
+  "deployment": {
+    "status": "NOT_CONFIRMED",
+    "reason": "The requested publication operation was blocked by the tool safety system before a deployment result was returned. It was not retried. No live acceptance or indexing claim.",
+    "previous_confirmed_release": "MAN_PUBLIC_BETA_PASS"
+  },
+  "warnings": [
+    "First checkout attempt failed due to shell quoting; corrected checkout and server preflight succeeded.",
+    "Existing nonfatal Nginx variables_hash warning. Configuration syntax check passed.",
+    "GitHub checkout action runtime deprecation warning; CI succeeded."
+  ]
+}
