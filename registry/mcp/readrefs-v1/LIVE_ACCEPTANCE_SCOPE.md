@@ -1,0 +1,3 @@
+# ReadRefs live acceptance candidate
+
+The three changed modules are pinned to the exact 25-test accepted source. A separate local preflight verifies actual public editorial and Proof V2 files and registers the eight knowledge tools under the installed MCP SDK. The narrow transaction affects only three MCP Python modules, uses existing content lock, explicit preimages, rollback backup and the existing Python environment, and repeats all sixteen read-only tool checks. It does not update Nginx, sitemap, navigation, guest runtime, databases, historical catalog, Proof, registry, or dependencies. The previous navigation publication was blocked and is not included here. No actual deployment or reduction of errors is claimed by this commit.
