@@ -81,7 +81,7 @@ def main():
         diff=json.loads(output);need(diff["identity_group_counts"]["unchanged"]==1136 and not diff["changes"],"Frozen self-comparison differs")
     print("OFFLINE_NODE_AND_CATALOG_PASS",flush=True)
     need(importlib.util.find_spec("cryptography"),"cryptography required for local guest regression checks; no automatic installation")
-    pytests=("test_guest_trial.py","test_public_world.py","test_public_collections.py","test_public_projects.py","test_public_passports.py","test_public_reviews.py","test_public_memory.py","test_integration.py")
+    pytests=("test_guest_trial.py","test_public_world.py","test_public_collections.py","test_public_projects.py","test_public_passports.py","test_public_reviews.py","test_public_memory.py","test_integration.py","test_memory_lineage.py")
     for name in pytests:run([sys.executable,"-B",name],guest)
     print(json.dumps({"status":"OFFLINE_TESTS_PASS","verified_source_files":verified,"guest_test_suites":len(pytests),"node_test_suites":3,"frozen_catalog_checks":2,"deployment":"NOT_DEPLOYED"}))
 if __name__=="__main__":main()

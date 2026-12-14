@@ -2,10 +2,10 @@
   "format": "synapt-integrated-candidate/1",
   "id": "2026-12-13-man-v1",
   "deployment": "NOT_DEPLOYED",
-  "source_revision": "5a2a291fd502031f641a792b85f6aae11426619a",
+  "source_revision": "644384173047ed43108749272eba44850394b2dd",
   "components": {
     "memory": {
-      "revision": "cd6f705d06ba9d114188b2bee939718c6c68a592",
+      "revision": "644384173047ed43108749272eba44850394b2dd",
       "public_files": 6,
       "scope": "Runtime candidate and voluntary public checkpoint views; no private memory"
     },
@@ -402,8 +402,8 @@
     {
       "source": "guest/memory/v1/public_memory.py",
       "target": "qa/guest/public_memory.py",
-      "git_blob": "547755bf44ad1aebcdf40b853552df055a0c9a3c",
-      "bytes": 8086,
+      "git_blob": "1b1bf36b04bdfce4c74a0232e131ef274077f85b",
+      "bytes": 8446,
       "role": "offline_test_source"
     },
     {
@@ -460,6 +460,13 @@
       "target": "qa/guest/test_guest_trial.py",
       "git_blob": "76d368c10639773a23bf04eae3d8f0a12f030842",
       "bytes": 9173,
+      "role": "offline_test_source"
+    },
+    {
+      "source": "guest/memory/v1/test_memory_lineage.py",
+      "target": "qa/guest/test_memory_lineage.py",
+      "git_blob": "bcf4b9ef46916e2abf6ad822116b097670e40c8c",
+      "bytes": 2800,
       "role": "offline_test_source"
     },
     {
@@ -570,8 +577,8 @@
     {
       "source": "guest/memory/v1/public_memory.py",
       "target": "runtime/guest/public_memory.py",
-      "git_blob": "547755bf44ad1aebcdf40b853552df055a0c9a3c",
-      "bytes": 8086,
+      "git_blob": "1b1bf36b04bdfce4c74a0232e131ef274077f85b",
+      "bytes": 8446,
       "role": "runtime_candidate"
     }
   ],
@@ -649,6 +656,16 @@
       "memory_network_local_or_planned": 16,
       "academy_localized_pages": 120
     },
-    "scope": "Exact source files read from GitHub with matching reported Git blob identifiers and UTF-8 byte lengths. Contract and link checks in isolated JavaScript. External links not fetched. Full offline integration tests must still be run; no live checks or installation."
-  }
+    "scope": "Exact source files read from GitHub with matching reported Git blob identifiers and UTF-8 byte lengths. Contract and link checks in isolated JavaScript. External links not fetched. Full offline integration tests must still be run; no live checks or installation.",
+    "memory_local_integration": {
+      "status": "PASS",
+      "memory_tests": 20,
+      "integration_tests": 6,
+      "lineage_regressions": 4,
+      "total": 30,
+      "receipt": "QA-memory-r2.json",
+      "scope": "Actual modules with temporary SQLite database; no server or full bundle runner acceptance."
+    }
+  },
+  "candidate_revision": 2
 }

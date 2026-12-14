@@ -1,0 +1,59 @@
+{
+  "format": "synapt-local-acceptance/1",
+  "status": "MEMORY_LOCAL_INTEGRATION_PASS",
+  "tested_parent": "4af1ac7114ad4111ba18e8c5b27324c6234c33df",
+  "scope": "Exact source files, actual GuestTrial/PublicWorld/Collections/Projects/Passport/Review/Memory composition, temporary SQLite fixtures only. No live server access or production submissions.",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "cryptography": "46.0.4"
+  },
+  "before_fix": {
+    "original_memory_suite": {
+      "pass": 20,
+      "total": 20
+    },
+    "integration_suite": {
+      "pass": 6,
+      "total": 6
+    },
+    "new_lineage_tests": {
+      "pass": 2,
+      "fail": 2,
+      "total": 4
+    }
+  },
+  "after_fix": {
+    "original_memory_suite": {
+      "pass": 20,
+      "total": 20
+    },
+    "integration_suite": {
+      "pass": 6,
+      "total": 6
+    },
+    "new_lineage_tests": {
+      "pass": 4,
+      "total": 4
+    },
+    "total_pass": 30
+  },
+  "defect": "Malformed predecessor chains could cause depth-limited recursion to cache None for valid ancestors in a history response. Direct record reads remained valid.",
+  "fix": "Validate predecessor's root, project, revision, digest and chronological order before recursion; invalid edge cannot poison valid ancestor cache.",
+  "files": {
+    "public_memory.py": {
+      "git_blob": "1b1bf36b04bdfce4c74a0232e131ef274077f85b",
+      "sha256": "301902a4f5dacb336d220ec13356aeb1dcc480d885575811016708aa36d595b2",
+      "bytes": 8446
+    },
+    "test_memory_lineage.py": {
+      "git_blob": "bcf4b9ef46916e2abf6ad822116b097670e40c8c",
+      "sha256": "28272dea3112f4bcad2dd4bd9b3017318f7ff5154b4709e9a6d74e69e116ca14",
+      "bytes": 2800
+    }
+  },
+  "local_inputs_verified_by_git_blob": 18,
+  "full_legacy_regression_reexecuted": false,
+  "full_integrated_runner_executed": false,
+  "deployment": "NOT_DEPLOYED"
+}
