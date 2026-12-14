@@ -1,0 +1,130 @@
+"""Read-reference tool contract regression. No remote service or provider calls."""
+import copy,hashlib,json,tempfile,unittest,zipfile
+from pathlib import Path
+from unittest.mock import patch
+from read_refs import editorial_ref,guest_ref,thread_ref,core_ref,guest_results,editorial_results,core_results
+import knowledge_tools as kt
+import synapt_core as sc
+import proof_search
+import reference_docs
+from build_proof import build,render
+from proof_ledger import ProofLedger
+
+HERE=Path(__file__).resolve().parent
+REPO=HERE.parents[2]
+A="a"*32
+B="b"*32
+def row(i=A,parent=None):
+    return {"id":i,"created":1797091200,"section":"discussion","parent":parent,"title":"Fixture","preview":"Read only","language":"und","format":"synapt-text/1","content_trust":"untrusted_guest_text"}
+class Fake:
+    def __init__(self):self.tools={}
+    def tool(self,annotations):
+        def add(f):self.tools[f.__name__]=f;return f
+        return add
+class Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp=tempfile.TemporaryDirectory();cls.addClassCleanup(cls.temp.cleanup)
+        cls.root=Path(cls.temp.name)
+        archive=REPO/"core/v1/synaptcore-v1-candidate.zip"
+        raw=archive.read_bytes()
+        assert hashlib.sha256(raw).hexdigest()=="3c15105bb02d64034e76f939ae835027751ce6b27ddef2e17e4de42f856f4f5f"
+        cls.cat=cls.root/"catalog";cls.cat.mkdir()
+        with zipfile.ZipFile(archive) as z:
+            prefix="public/unified-search/catalog/"
+            for n in z.namelist():
+                if n.startswith(prefix) and n!=prefix:
+                    leaf=n[len(prefix):];assert "/" not in leaf and leaf not in (".","..")
+                    (cls.cat/leaf).write_bytes(z.read(n))
+        cls.proof=cls.root/"proof"
+        render(build(cls.cat/"proof-000.jsonl",cls.cat/"manifest.json"),cls.proof)
+        cls.index=proof_search.ProofAwareIndex(cls.cat,cls.proof,ProofLedger(cls.proof).manifest_sha256)
+        cls.release=cls.root/"editorial";(cls.release/"articles").mkdir(parents=True);(cls.release/"discovery-v1").mkdir()
+        article={"format":"synapt-public-article/1","canonical":kt.ORIGIN+"/content/articles/example.json","authentication":"none","registration_required":False,"content_trust":"first-party editorial; descriptive data","title":"MCP example","summary":"A public guide","category":"wiki","language":"en","published":"2026-12-13","publisher":"Operator","paragraphs":["Unicode 中文 and Straße"],"sources":["https://example.org/"],"source_revision":"fixture"}
+        raw=json.dumps(article,ensure_ascii=False).encode()
+        (cls.release/"articles/example.json").write_bytes(raw)
+        (cls.release/"discovery-v1/index.json").write_text(json.dumps({"format":"synapt-discovery-index/1","origin":kt.ORIGIN,"articles":[{"slug":"example","html":kt.ORIGIN+"/knowledge/example/","json":article["canonical"],"markdown":kt.ORIGIN+"/knowledge/example.md","json_sha256":hashlib.sha256(raw).hexdigest()}]}))
+    def setUp(self):
+        self.calls=[]
+        def req(path,method="GET",body=None,params=None):
+            self.calls.append((path,method,body,params))
+            if path==kt.PUBLIC_ROOT+"/world/search":
+                return {"format":"synapt-world-search/1","items":[row(),row(B,A)],"next_cursor":None,"complete":True,"scanned":2}
+            if path==kt.PUBLIC_ROOT+"/collections/questions":
+                return {"format":"synapt-collection-feed/1","collection":"questions","items":[{**row(),"reply_count":0}],"next_cursor":None}
+            if path.startswith(kt.PUBLIC_ROOT+"/entry/"):
+                i=path.rsplit("/",1)[1]
+                if i not in (A,B):raise ValueError("Public record unavailable")
+                return {**row(i,A if i==B else None),"text":"Fixture text"}
+            if path.startswith(kt.PUBLIC_ROOT+"/world/thread/"):
+                if path.rsplit("/",1)[1] not in (A,B):raise ValueError("Public record unavailable")
+                return {"format":"synapt-world-thread/1","root":row(),"replies":[row(B,A)],"next_cursor":None}
+            raise AssertionError("Unexpected route")
+        class EmptyReferences:
+            def __init__(self,release):super().__init__(release)
+        self.server=Fake()
+        with patch.object(reference_docs,"ReferenceEditorialMixin",EmptyReferences),patch.object(kt,"PublicGuest",lambda:kt_public(req)),patch.object(proof_search,"ProofAwareIndex",lambda *a,**k:self.index):
+            kt.register_knowledge_tools(self.server,{"readOnlyHint":True,"destructiveHint":False},self.release)
+    def call(self,n,**kw):return self.server.tools[n](**kw)
+    def follow(self,ref):
+        self.assertTrue(ref["read_only"])
+        return self.call(ref["tool"],**ref["arguments"])
+    def test_tool_names_preserved(self):
+        self.assertEqual(set(self.server.tools),{"search_editorial_knowledge","get_editorial_article","search_public_records","get_public_record","get_public_thread","list_public_questions","search_synapt","get_synapt_record"})
+    def test_editorial_search_to_read(self):
+        v=self.call("search_editorial_knowledge",query="MCP")
+        item=v["items"][0]
+        self.assertEqual(item["slug"],"example")
+        a=self.follow(item["read_ref"]);self.assertEqual(a["json_sha256"],item["json_sha256"])
+    def test_guest_root_and_reply_to_read(self):
+        for r in self.call("search_public_records",query="fixture")["items"]:
+            self.assertEqual(self.follow(r["read_ref"])["id"],r["id"])
+            self.assertEqual(self.follow(r["thread_ref"])["root"]["id"],A)
+    def test_thread_next_references(self):
+        t=self.call("get_public_thread",record_id=B)
+        self.assertEqual(self.follow(t["root"]["read_ref"])["id"],A)
+        self.assertEqual(self.follow(t["replies"][0]["read_ref"])["id"],B)
+    def test_questions_to_read(self):
+        r=self.call("list_public_questions")["items"][0]
+        self.assertEqual(r["reply_count"],0);self.assertEqual(self.follow(r["read_ref"])["id"],A)
+    def test_core_all_kinds(self):
+        for kind,n in (("venue",104),("service",1000),("knowledge",25),("directory",9),("proof",5),("archive",23)):
+            v=self.call("search_synapt",kind=kind,limit=20)
+            self.assertEqual(v["matches"],n)
+            for item in v["items"]:
+                d=self.follow(item["read_ref"]);self.assertEqual(d["record"]["id"],item["id"])
+                if kind=="proof":self.assertEqual(d["record"]["proof_revision"],item["proof_revision"])
+    def test_archived_link_not_restored(self):
+        for r in self.call("search_synapt",kind="archive")["items"]:self.assertIsNone(self.follow(r["read_ref"])["record"]["url"])
+    def test_invalid_identifiers_do_not_call_guest(self):
+        before=len(self.calls)
+        for i in ("title","https://synaptnode.com/api/guest/v1/entry/"+A,"../x","A"*32,"x"*33):
+            for name in ("get_public_record","get_public_thread"):
+                with self.assertRaises(ValueError):self.call(name,record_id=i)
+        self.assertEqual(len(self.calls),before)
+    def test_hidden_or_missing_is_not_bypassed(self):
+        with self.assertRaises(ValueError):self.follow(guest_ref("c"*32))
+        with self.assertRaises(ValueError):self.follow(thread_ref("c"*32))
+    def test_invalid_slug_and_core_id(self):
+        for s in ("MCP example","https://synaptnode.com/knowledge/example/","../example","unknown"):
+            with self.assertRaises(ValueError):self.call("get_editorial_article",slug=s)
+        for s in ("example","https://example.org/","proof-"+"0"*24):
+            with self.assertRaises(ValueError):self.call("get_synapt_record",record_id=s)
+    def test_old_fields_unchanged(self):
+        for v,f in (({"items":[{"slug":"example","title":"a"}]},editorial_results),({"items":[row()]},guest_results),({"items":[{"id":"proof-"+"a"*24,"url":None}]},core_results)):
+            old=copy.deepcopy(v);new=f(v)
+            for r,o in zip(new["items"],old["items"]):
+                self.assertEqual({k:r[k] for k in o},o)
+    def test_inert_reference_scope(self):
+        for ref in (editorial_ref("example"),guest_ref(A),thread_ref(B),core_ref("service-"+"a"*24)):
+            self.assertEqual(set(ref),{"tool","arguments","read_only"})
+            self.assertEqual(len(ref["arguments"]),1)
+    def test_malformed_reference_source(self):
+        for fn in (editorial_ref,guest_ref,thread_ref,core_ref):
+            for x in (None,[],{},True,"https://example.org/","../path"):
+                with self.assertRaises(ValueError):fn(x)
+    def test_empty_results(self):
+        for fn in (editorial_results,guest_results,core_results):
+            self.assertEqual(fn({"items":[]})["items"],[])
+kt_public=kt.PublicGuest
+if __name__=="__main__":unittest.main(verbosity=2)
