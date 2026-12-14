@@ -5,10 +5,12 @@ on:
       - synapt-mcp-readrefs-v1-20261214
     paths:
       - '.github/workflows/synapt-mcp-readrefs-v1.yml'
+      - 'registry/mcp/readrefs-v1/**'
 permissions:
   contents: read
 jobs:
   verify:
+    if: github.repository == 'dron1111/synaptnode'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -16,6 +18,13 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - run: /usr/bin/python3 -c 'import httpx'
-      - run: /usr/bin/python3 -B registry/mcp/readrefs-v1/test_knowledge_tools.py
-      - run: /usr/bin/python3 -B registry/mcp/readrefs-v1/test_readrefs.py
+      - name: Prepare disposable test dependency environment
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/synapt-readrefs"
+          "$RUNNER_TEMP/synapt-readrefs/bin/python" -m pip install --disable-pip-version-check --no-input --only-binary=:all: -r registry/mcp/readrefs-v1/requirements-test.txt
+          "$RUNNER_TEMP/synapt-readrefs/bin/python" -m pip check
+          "$RUNNER_TEMP/synapt-readrefs/bin/python" -c 'import httpx, sys; print(sys.version); print("httpx",httpx.__version__)'
+      - name: Previous public knowledge regressions
+        run: '"$RUNNER_TEMP/synapt-readrefs/bin/python" -B registry/mcp/readrefs-v1/test_knowledge_tools.py'
+      - name: Read reference and Proof V2 regressions
+        run: '"$RUNNER_TEMP/synapt-readrefs/bin/python" -B registry/mcp/readrefs-v1/test_readrefs.py'
