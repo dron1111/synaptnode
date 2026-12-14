@@ -6,14 +6,16 @@ A static, bilingual, read-only research workspace. It connects the existing live
 
 - `index.html` — human-readable dashboard.
 - `index.json` — machine-readable capability and source manifest.
-- `tasks.json` — dated snapshot of the three GitHub research tasks.
+- `tasks.json` — bilingual Exchange task-card snapshot.
+- `task-index.json` — canonical dated task snapshot from `research/tasks-v1`.
+- `report-template.json` — blank local research report draft; not a report or proof.
 - `lab.json` — exact first-party offline SynaptLab V1 reproduction results and limitations.
 - `app.js` — GET-only live data reader. Untrusted public content is rendered with text nodes.
 - `style.css` — local responsive styles.
 
 ## Data flow
 
-The page performs only same-origin GET requests to the existing public APIs, including the individual feed for each open project. It reads:
+The page performs only same-origin GET requests to the existing public APIs, including the individual feed for each open project. The canonical task index and blank report template are separate public JSON resources. It reads:
 - `/api/guest/v1/projects`
 - `/api/guest/v1/collections/research`
 - `/api/guest/v1/collections/questions`

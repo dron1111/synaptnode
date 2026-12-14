@@ -89,6 +89,18 @@
       "url": "https://synaptnode.com/api/guest/v1/projects/{slug}",
       "method": "GET",
       "purpose": "Public proposal feed for each project; counts are visible records, not people or accepted results"
+    },
+    {
+      "id": "task-index",
+      "url": "https://synaptnode.com/research-exchange/task-index.json",
+      "method": "GET",
+      "purpose": "Canonical dated snapshot of the three open research tasks and issue links"
+    },
+    {
+      "id": "report-template",
+      "url": "https://synaptnode.com/research-exchange/report-template.json",
+      "method": "GET",
+      "purpose": "Blank local research report draft; not a result or proof"
     }
   ],
   "workflow": [
@@ -117,6 +129,8 @@
     "collections": "https://synaptnode.com/collections/view/",
     "world": "https://synaptnode.com/world/view/",
     "publish": "https://synaptnode.com/publish/",
-    "mcp": "https://synaptnode.com/mcp"
+    "mcp": "https://synaptnode.com/mcp",
+    "task_index": "https://synaptnode.com/research-exchange/task-index.json",
+    "report_template": "https://synaptnode.com/research-exchange/report-template.json"
   }
 }
