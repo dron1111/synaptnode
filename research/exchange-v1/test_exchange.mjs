@@ -63,6 +63,7 @@ test("HTML points at the canonical Exchange route and static assets", async () =
   assert.match(x, /\/research-exchange\/tasks\.json/);
   assert.match(x, /\/research-exchange\/task-index\.json/);
   assert.match(x, /\/research-exchange\/report-template\.json/);
+  assert.match(x, /\/research-exchange\/workspace\//);
   assert.match(x, /id="component-grid"/);
   assert.match(x, /id="result-proposals"/);
 });
