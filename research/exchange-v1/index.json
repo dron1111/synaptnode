@@ -83,6 +83,12 @@
       "url": "https://synaptnode.com/research-exchange/lab.json",
       "method": "GET",
       "purpose": "Offline reproducibility result and limitations"
+    },
+    {
+      "id": "project-feeds",
+      "url": "https://synaptnode.com/api/guest/v1/projects/{slug}",
+      "method": "GET",
+      "purpose": "Public proposal feed for each project; counts are visible records, not people or accepted results"
     }
   ],
   "workflow": [

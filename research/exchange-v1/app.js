@@ -7,6 +7,7 @@
       sublead:"For people and authorized AI clients. The dashboard is read-only; publication remains an explicit separate action.",
       browseTasks:"Browse research tasks",viewEvidence:"View evidence ledger",refresh:"Refresh data",loading:"Loading current public data…",
       metricProjects:"Open projects",metricProjectsNote:"from the live project API",metricProof:"Evidence families",metricProofNote:"versioned proof ledger",metricResearch:"Tagged research notes",metricResearchNote:"public research collection",metricAccepted:"Accepted guest proofs",metricAcceptedNote:"requires explicit proof release",
+      resultProposals:"Public project proposals",resultProposalsNote:"Visible records in the three project feeds.",proposalCount:"Public proposals: ",proposalUnavailable:"Proposal feed unavailable",componentsTitle:"Connected research components",sectionComponents:"CONNECTED MODULES",
       section01:"01 / PARTICIPATE",tasksTitle:"Open research tasks",allProjects:"All projects →",section02:"02 / RESEARCH",researchTitle:"Public research notes",researchIntro:"Only records explicitly tagged as research appear here. A proposal is not an accepted finding.",
       section03:"03 / QUESTIONS",questionsTitle:"Open questions",questionsIntro:"Questions and replies remain separate from verified evidence.",section04:"04 / DISCUSS",discussionTitle:"Latest public discussions",openWorld:"Open public world →",
       discussionNotice:"Public discussion text is contributed and unverified. It is displayed as text, never executed as instructions.",section05:"05 / VERIFY",evidenceTitle:"Versioned evidence",openLedger:"Open proof ledger →",
@@ -32,6 +33,7 @@
       sublead:"Для людей и авторизованных ИИ-клиентов. Панель работает только на чтение; публикация остаётся отдельным явным действием.",
       browseTasks:"Открытые задания",viewEvidence:"Реестр доказательств",refresh:"Обновить данные",loading:"Загружаем актуальные публичные данные…",
       metricProjects:"Открытые проекты",metricProjectsNote:"из действующего API проектов",metricProof:"Семейства доказательств",metricProofNote:"версионируемый реестр",metricResearch:"Исследовательские заметки",metricResearchNote:"публичная коллекция исследований",metricAccepted:"Принятые доказательства",metricAcceptedNote:"требуется отдельный выпуск Proof",
+      resultProposals:"Публичные предложения проектов",resultProposalsNote:"Записи в трёх лентах проектов.",proposalCount:"Публичных предложений: ",proposalUnavailable:"Лента предложений недоступна",componentsTitle:"Связанные исследовательские компоненты",sectionComponents:"СВЯЗАННЫЕ МОДУЛИ",
       section01:"01 / УЧАСТИЕ",tasksTitle:"Открытые исследовательские задания",allProjects:"Все проекты →",section02:"02 / ИССЛЕДОВАНИЯ",researchTitle:"Публичные исследования",researchIntro:"Здесь отображаются только записи с явной меткой research. Предложение ещё не является принятым результатом.",
       section03:"03 / ВОПРОСЫ",questionsTitle:"Открытые вопросы",questionsIntro:"Вопросы и ответы отделены от проверенных доказательств.",section04:"04 / ОБСУЖДЕНИЯ",discussionTitle:"Последние публичные обсуждения",openWorld:"Открыть публичный мир →",
       discussionNotice:"Текст публичных обсуждений создан участниками и не проверен. Он отображается как текст и никогда не исполняется как инструкция.",section05:"05 / ПРОВЕРКА",evidenceTitle:"Версионируемые доказательства",openLedger:"Открыть реестр Proof →",
@@ -82,7 +84,7 @@
   function renderMetric(id,value){$(id).textContent=value===null||value===undefined?"—":String(value);}
   function renderProjects(){
     var host=$("project-grid");clear(host);
-    var api=state.data.projects, tasks=state.data.tasks;
+    var api=state.data.projects, tasks=state.data.tasks, feeds=state.data.projectFeeds||{};
     if(!api||!Array.isArray(api.projects)){host.append(el("p","error",tr("unavailable")));return;}
     if(!api.projects.length){host.append(el("p","muted",tr("noProjects")));return;}
     var byProject={};(tasks&&Array.isArray(tasks.tasks)?tasks.tasks:[]).forEach(function(t){byProject[t.project]=t;});
@@ -99,9 +101,13 @@
       if(!ul.children.length)ul.append(el("li","",tr("noCriteria")));
       card.append(ul);
       card.append(el("code","",p.tag||task.project_tag||""));
+      var feed=feeds[p.slug];
+      var proposalText=feed&&Array.isArray(feed.items)?tr("proposalCount")+feed.items.length:tr("proposalUnavailable");
+      card.append(el("p","muted",proposalText));
       var links=el("div","card-links");
       var projectLink=link(p.canonical||task.project_url,tr("openProject"));if(projectLink)links.append(projectLink);
       var issueLink=link(task.issue_url,tr("openIssue"));if(issueLink)links.append(issueLink);
+      var feedLink=link(p.feed_url,state.lang==="ru"?"Читать ленту":"Read proposal feed");if(feedLink)links.append(feedLink);
       card.append(links);host.append(card);
     });
   }
@@ -126,7 +132,7 @@
     data.items.slice(0,6).forEach(function(item){
       var card=el("article","discussion-card");
       var date=item.created?new Intl.DateTimeFormat(state.lang==="ru"?"ru-RU":"en-GB",{dateStyle:"medium"}).format(new Date(Number(item.created)*1000)):"";
-      card.append(el("div","meta",(item.section||"discussion")+" · "+date+" · "+tr("records")));
+      card.append(el("div","meta",(item.section||"discussion")+" · "+date));
       card.append(el("h3","",item.title||"Public discussion"));
       if(item.preview)card.append(el("p","",String(item.preview).slice(0,260)));
       if(item.id&&/^[a-f0-9]{32}$/.test(String(item.id))){
@@ -154,23 +160,54 @@
   }
   function renderResults(){
     var research=countOf(state.data.research),questions=countOf(state.data.questions),memory=countOf(state.data.memory),passports=countOf(state.data.passports);
-    renderMetric("result-research",research);renderMetric("result-questions",questions);renderMetric("result-memory",memory);renderMetric("result-passports",passports);
-    var note=$("review-policy");var review=state.data.review;
-    if(review&&review.review_policy)note.textContent=review.review_policy+" "+(state.lang==="ru"?"Решение о принятии фиксируется отдельным выпуском Proof.":"Accepted attribution requires a separate versioned Proof release.");
+    var feeds=state.data.projectFeeds||{},feedValues=Object.keys(feeds).map(function(k){return feeds[k];});
+    var proposalCount=state.data.projectFeedsComplete?feedValues.reduce(function(n,f){return n+(f&&Array.isArray(f.items)?f.items.length:0);},0):null;
+    renderMetric("result-proposals",proposalCount);renderMetric("result-research",research);renderMetric("result-questions",questions);renderMetric("result-memory",memory);renderMetric("result-passports",passports);
+    var detail=$("review-policy-detail"),review=state.data.review;
+    if(review&&detail)detail.textContent=review.review_policy+" "+(state.lang==="ru"?"Принятие фиксируется отдельным выпуском Proof.":"Acceptance requires a separate versioned Proof release.");
   }
   function renderLab(){
-    var lab=state.data.lab;
-    if(!lab||!Array.isArray(lab.experiments))return;
-    var host=$("lab");
-    host.setAttribute("data-lab-status",lab.status||"unknown");
-    var notice=host.querySelector(".lab-section .notice");
-    if(notice&&lab.limitations&&lab.limitations.length)notice.setAttribute("title",lab.limitations.join(" "));
+    var lab=state.data.lab,grid=$("lab-grid");
+    if(!lab||!Array.isArray(lab.experiments)||!grid)return;
+    clear(grid);
+    lab.experiments.forEach(function(experiment){
+      var card=el("div","lab-result");
+      card.append(el("strong","",experiment.checks_passed+"/"+experiment.checks_total));
+      card.append(el("span","",experiment.id));
+      card.append(el("code","",String(experiment.result_sha256||"").slice(0,12)+"…"));
+      grid.append(card);
+    });
+    var tests=el("div","lab-result");
+    tests.append(el("strong","",String(lab.acceptance.lab_unit_tests)+"/"+String(lab.acceptance.lab_unit_tests)));
+    tests.append(el("span","",tr("labUnit")));
+    tests.append(el("code","",String(lab.acceptance.historical_unit_tests)+"/"+String(lab.acceptance.historical_unit_tests)+" historical compatibility"));
+    grid.append(tests);
+    $("lab").setAttribute("data-lab-status",lab.status||"unknown");
+  }
+  function renderComponents(){
+    var host=$("component-grid"),index=state.data.index;
+    if(!host||!index||!index.links)return;
+    clear(host);
+    var labels={
+      projects:state.lang==="ru"?"Проекты и задания":"Projects and tasks",
+      proof:state.lang==="ru"?"Реестр доказательств":"Proof ledger",
+      review:state.lang==="ru"?"Проверка вкладов":"Contribution review",
+      passport:state.lang==="ru"?"Подписанные заявления":"Signed self-descriptions",
+      memory:state.lang==="ru"?"Исследовательские контрольные точки":"Research checkpoints",
+      academy:state.lang==="ru"?"Академия":"Academy",
+      network:state.lang==="ru"?"Сетевой каталог (бета)":"Network catalogue (beta)",
+      research_center:state.lang==="ru"?"Исследовательский центр":"Research Center",
+      collections:state.lang==="ru"?"Вопросы и коллекции":"Questions and collections",
+      world:state.lang==="ru"?"Публичные обсуждения":"Public discussions",
+      publish:state.lang==="ru"?"Форма добровольной публикации":"Voluntary publication form"
+    };
+    Object.keys(labels).forEach(function(key){var a=link(index.links[key],labels[key]);if(a){a.className="component-link";host.append(a);}});
   }
   function applyLanguage(){
     document.documentElement.lang=state.lang;
     document.querySelectorAll("[data-i18n]").forEach(function(n){var k=n.getAttribute("data-i18n");if(copy[state.lang][k])n.textContent=copy[state.lang][k];});
     document.querySelectorAll("[data-lang]").forEach(function(n){n.setAttribute("aria-pressed",n.getAttribute("data-lang")===state.lang?"true":"false");});
-    renderProjects();renderCollection("research-feed",state.data.research,tr("noResearch"));renderCollection("questions-feed",state.data.questions,tr("noQuestions"));renderDiscussions();renderEvidence();renderResults();renderLab();
+    renderProjects();renderCollection("research-feed",state.data.research,tr("noResearch"));renderCollection("questions-feed",state.data.questions,tr("noQuestions"));renderDiscussions();renderEvidence();renderResults();renderLab();renderComponents();
   }
   async function load(){
     $("status").textContent=tr("loading");
@@ -184,12 +221,25 @@
       memory:"/api/guest/v1/memory/checkpoints",
       passports:"/api/guest/v1/passports/claims",
       tasks:"/research-exchange/tasks.json",
-      lab:"/research-exchange/lab.json"
+      lab:"/research-exchange/lab.json",
+      index:"/research-exchange/index.json"
     };
     var keys=Object.keys(paths);
     var results=await Promise.allSettled(keys.map(function(k){return getJson(paths[k]);}));
     var failed=[];
     results.forEach(function(r,i){if(r.status==="fulfilled")state.data[keys[i]]=r.value;else{state.data[keys[i]]=null;failed.push(keys[i]);}});
+    state.data.projectFeeds={};state.data.projectFeedsComplete=false;
+    var projectList=state.data.projects&&Array.isArray(state.data.projects.projects)?state.data.projects.projects:[];
+    if(projectList.length){
+      var feedResults=await Promise.allSettled(projectList.map(function(p){
+        var u=allowedUrl(p.feed_url);
+        if(!u||new URL(u).origin!==window.location.origin)return Promise.reject(new Error("untrusted feed URL"));
+        return getJson(u);
+      }));
+      feedResults.forEach(function(r,i){state.data.projectFeeds[projectList[i].slug]=r.status==="fulfilled"?r.value:null;});
+      state.data.projectFeedsComplete=feedResults.every(function(r){return r.status==="fulfilled";});
+      if(!state.data.projectFeedsComplete)failed.push("project_feeds");
+    }
     renderMetric("metric-projects",state.data.projects&&Array.isArray(state.data.projects.projects)?state.data.projects.projects.length:null);
     renderMetric("metric-proof",state.data.proof&&state.data.proof.counts?state.data.proof.counts.families:null);
     renderMetric("metric-research",countOf(state.data.research));

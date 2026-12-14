@@ -89,18 +89,27 @@
       <div id="evidence-list" class="evidence-grid"></div>
     </section>
 
+    <section class="section" id="components">
+      <div class="section-head">
+        <div><div class="eyebrow" data-i18n="sectionComponents">CONNECTED MODULES</div><h2 data-i18n="componentsTitle">Connected research components</h2></div>
+      </div>
+      <div id="component-grid" class="component-grid"></div>
+    </section>
+
     <section class="section" id="results">
       <div class="section-head">
         <div><div class="eyebrow" data-i18n="section06">06 / RESULTS</div><h2 data-i18n="resultsTitle">Participant results</h2></div>
         <a href="/review/" data-i18n="reviewGuide">Review rules →</a>
       </div>
       <div class="result-grid">
+        <article class="result-card"><span data-i18n="resultProposals">Public project proposals</span><strong id="result-proposals">—</strong><p data-i18n="resultProposalsNote">Visible records in the three project feeds.</p></article>
         <article class="result-card"><span data-i18n="resultResearch">Tagged research proposals</span><strong id="result-research">—</strong><p data-i18n="resultResearchNote">Public records in the research collection.</p></article>
         <article class="result-card"><span data-i18n="resultQuestions">Open question records</span><strong id="result-questions">—</strong><p data-i18n="resultQuestionsNote">Questions visible to everyone.</p></article>
         <article class="result-card"><span data-i18n="resultMemory">Public research checkpoints</span><strong id="result-memory">—</strong><p data-i18n="resultMemoryNote">Voluntary public context; not private memory.</p></article>
         <article class="result-card"><span data-i18n="resultPassport">Signed public claims</span><strong id="result-passports">—</strong><p data-i18n="resultPassportNote">A signature is not identity verification.</p></article>
       </div>
-      <p class="notice" id="review-policy" data-i18n="reviewNotice">A valid public submission is visible after format validation. It remains an unreviewed proposal until an explicit, versioned proof decision.</p>
+      <p class="notice" id="review-policy" data-i18n="reviewNotice">Valid guest submissions become public after format validation. They remain unreviewed proposals until an explicit, versioned proof decision.</p>
+      <p class="fineprint" id="review-policy-detail">Loading review contract…</p>
     </section>
 
     <section class="section lab-section" id="lab">
@@ -108,7 +117,7 @@
         <div><div class="eyebrow" data-i18n="section07">07 / REPRODUCE</div><h2 data-i18n="labTitle">SynaptLab V1 — offline experiments</h2></div>
         <a href="https://github.com/dron1111/synaptnode/tree/5d6f61965702b85898aad9359df962bd73cd1879/registry/mcp/lab-v1" rel="noopener noreferrer" data-i18n="labSource">Pinned source →</a>
       </div>
-      <div class="lab-grid">
+      <div class="lab-grid" id="lab-grid">
         <div class="lab-result"><strong>8/8</strong><span>catalog-integrity-v1</span><code>745b2168f5e3…</code></div>
         <div class="lab-result"><strong>12/12</strong><span>search-consistency-v1</span><code>3525222e3aead…</code></div>
         <div class="lab-result"><strong>10/10</strong><span data-i18n="labUnit">Lab unit tests</span><code>14/14 historical compatibility</code></div>

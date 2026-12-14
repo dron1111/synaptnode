@@ -13,7 +13,7 @@ A static, bilingual, read-only research workspace. It connects the existing live
 
 ## Data flow
 
-The page performs only same-origin GET requests to the existing public APIs. It reads:
+The page performs only same-origin GET requests to the existing public APIs, including the individual feed for each open project. It reads:
 - `/api/guest/v1/projects`
 - `/api/guest/v1/collections/research`
 - `/api/guest/v1/collections/questions`
