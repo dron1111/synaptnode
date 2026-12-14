@@ -1,0 +1,32 @@
+name: SynaptNode MAN offline candidate acceptance
+
+on:
+  push:
+    branches:
+      - synapt-man-offline-qa-v1-20261214
+    paths:
+      - '.github/workflows/synapt-man-offline-qa-v1.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-fixtures:
+    if: github.repository == 'dron1111/synaptnode' && github.ref == 'refs/heads/synapt-man-offline-qa-v1-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify source bundle
+        run: /usr/bin/python3 -B releases/man-v1/run_offline_checks.py --verify-only
+      - name: Check preinstalled offline dependencies
+        run: |
+          /usr/bin/python3 --version
+          node --version
+          /usr/bin/python3 -c 'import cryptography, sqlite3; print("cryptography", cryptography.__version__); print("SQLite", sqlite3.sqlite_version)'
+      - name: Run local fixture regression
+        run: /usr/bin/python3 -B releases/man-v1/run_offline_checks.py
