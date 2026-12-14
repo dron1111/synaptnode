@@ -14,6 +14,8 @@ test("exchange manifest is read-only and public", async () => {
   assert.equal(x.publication.automatic_acceptance, false);
   assert.ok(x.data_sources.every((s) => s.method === "GET"));
   assert.ok(x.data_sources.some((s) => s.id === "project-feeds"));
+  assert.equal(x.current_live_interfaces.mcp_tool_count_observed, 16);
+  assert.ok(x.links.mcp.endsWith("/mcp"));
 });
 
 test("task snapshot contains three distinct, bounded open tasks", async () => {

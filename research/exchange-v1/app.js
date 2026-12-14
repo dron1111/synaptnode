@@ -190,6 +190,7 @@
     clear(host);
     var labels={
       projects:state.lang==="ru"?"Проекты и задания":"Projects and tasks",
+      mcp:state.lang==="ru"?"MCP — 16 read-only инструментов":"MCP — 16 read-only tools",
       proof:state.lang==="ru"?"Реестр доказательств":"Proof ledger",
       review:state.lang==="ru"?"Проверка вкладов":"Contribution review",
       passport:state.lang==="ru"?"Подписанные заявления":"Signed self-descriptions",

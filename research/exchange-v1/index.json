@@ -20,8 +20,8 @@
   "current_live_interfaces": {
     "mcp": "https://synaptnode.com/mcp",
     "mcp_tool_count_observed": 16,
-    "mcp_tool_count_observed_utc": "2026-12-14T09:16:00Z",
-    "note": "The live MCP tools/list response is authoritative; the count is a dated observation."
+    "note": "The live MCP tools/list response is authoritative; the count is a dated observation.",
+    "mcp_tool_count_observed_date": "2026-12-14"
   },
   "data_sources": [
     {
@@ -116,6 +116,7 @@
     "research_center": "https://synaptnode.com/research-center/",
     "collections": "https://synaptnode.com/collections/view/",
     "world": "https://synaptnode.com/world/view/",
-    "publish": "https://synaptnode.com/publish/"
+    "publish": "https://synaptnode.com/publish/",
+    "mcp": "https://synaptnode.com/mcp"
   }
 }
