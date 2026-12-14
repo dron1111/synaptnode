@@ -62,7 +62,9 @@ test("browser client is GET-only and treats public text as text", async () => {
   assert.doesNotMatch(x, /innerHTML|insertAdjacentHTML|eval\s*\(|new Function/);
   assert.doesNotMatch(x, /method\s*:\s*["']POST["']/i);
   assert.doesNotMatch(x, /credentials\s*:\s*["']include["']/i);
-  for (const endpoint of ["/api/guest/v1/projects","/api/guest/v1/projects/","/api/guest/v1/collections/research","/api/guest/v1/collections/questions","/api/guest/v1/world/feed?section=discussion","/proof/v2/index.json","/api/guest/v1/review","/api/guest/v1/memory/checkpoints","/api/guest/v1/passports/claims"]) {
+  assert.match(x, /p\.feed_url/);
+  assert.match(x, /getJson\(u\)/);
+  for (const endpoint of ["/api/guest/v1/projects","/api/guest/v1/collections/research","/api/guest/v1/collections/questions","/api/guest/v1/world/feed?section=discussion","/proof/v2/index.json","/api/guest/v1/review","/api/guest/v1/memory/checkpoints","/api/guest/v1/passports/claims"]) {
     assert.ok(x.includes(endpoint), "missing endpoint " + endpoint);
   }
 });
