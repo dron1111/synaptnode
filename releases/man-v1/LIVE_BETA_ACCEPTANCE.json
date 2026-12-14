@@ -1,0 +1,49 @@
+{
+  "format": "synapt-man-public-beta-acceptance/1",
+  "status": "LIVE_PUBLIC_BETA_PASS",
+  "installed_commit": "b5222e2a141c523cb78962340b4866b1c9cd6762",
+  "manifest_sha256": "094d4341e74eefc8a4434bfe8f95d69d6d080c40ddd69bf734e51155392ad657",
+  "contract_sha256": "57389abae672120d3d23e638806b25fc1c260567cb6ae78bc0bce2ac84b3caf1",
+  "ci": {
+    "workflow_run_id": 49227314198,
+    "job_id": 151442705324,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49227314198",
+    "status": "success",
+    "python_tests": 32,
+    "source_pins": 79
+  },
+  "server": {
+    "status": "MAN_PUBLIC_BETA_PASS",
+    "backup": "/root/synaptnode-backups/man-beta-v1-20261214T063044Z",
+    "static_files": 43,
+    "static_read_routes": 48,
+    "runtime_files": 3,
+    "mcp_tools": 16,
+    "legacy_memory_preserved": true,
+    "catalog_and_proof_unchanged": true,
+    "production_test_submissions": 0
+  },
+  "external": {
+    "device": "independent MacBook HTTPS readback",
+    "status": "EXTERNAL_MAN_PASS",
+    "static_routes": 48,
+    "legacy_memory": true,
+    "proof_unchanged": true,
+    "catalog_unchanged": true,
+    "memory_api": true,
+    "first_feed_page_records": 0,
+    "scan_complete": true,
+    "llms_links": 3,
+    "sitemap_urls": 101,
+    "noindex": true
+  },
+  "public_urls": {
+    "memory": "https://synaptnode.com/memory/v1/",
+    "academy": "https://synaptnode.com/academy/",
+    "network": "https://synaptnode.com/network/"
+  },
+  "deployment": "PUBLIC_BETA",
+  "indexing": "noindex_until_separate_acceptance",
+  "scope": "Server and external read-only acceptance of exact installed assets; no production fixture submissions or new network partners. Existing guest publication, legacy memory, historical evidence, sitemap and registry preserved. Browser UI logic and full checkpoint lifecycle verified on temporary fixtures, not with live synthetic records.",
+  "warning": "Existing nonfatal Nginx variables_hash warning; syntax test successful."
+}
