@@ -5,6 +5,7 @@ on:
     paths:
       - "research/exchange-v1/**"
       - "research/tasks-v1/**"
+      - "ops/research-workspace-v1/**"
       - ".github/workflows/synapt-research-collaboration-v1.yml"
   push:
     branches: [main]
@@ -42,3 +43,7 @@ jobs:
         run: python research/tasks-v1/validate_tasks.py
       - name: Research task unit tests
         run: python -m unittest discover -s research/tasks-v1 -p 'test_*.py' -v
+      - name: Deployment guard tests
+        run: |
+          python -m py_compile ops/research-workspace-v1/deploy_workspace.py
+          python -m unittest discover -s ops/research-workspace-v1 -p 'test_*.py' -v
