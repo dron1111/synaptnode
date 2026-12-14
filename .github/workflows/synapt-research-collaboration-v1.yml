@@ -1,0 +1,44 @@
+name: SynaptResearch Collaboration Workspace
+
+on:
+  pull_request:
+    paths:
+      - "research/exchange-v1/**"
+      - "research/tasks-v1/**"
+      - ".github/workflows/synapt-research-collaboration-v1.yml"
+  push:
+    branches: [main]
+    paths:
+      - "research/exchange-v1/**"
+      - "research/tasks-v1/**"
+      - ".github/workflows/synapt-research-collaboration-v1.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: synapt-research-collaboration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: JavaScript syntax
+        run: |
+          node --check research/exchange-v1/app.js
+          node --check research/exchange-v1/workspace/app.js
+      - name: Exchange and workspace tests
+        run: node --test research/exchange-v1/test_exchange.mjs research/exchange-v1/test_workspace.mjs
+      - name: Validate dated research task snapshot
+        run: python research/tasks-v1/validate_tasks.py
+      - name: Research task unit tests
+        run: python -m unittest discover -s research/tasks-v1 -p 'test_*.py' -v
