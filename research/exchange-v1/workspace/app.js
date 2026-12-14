@@ -94,7 +94,7 @@
     addLink(links,p.canonical,tr("openProject"));
     if(t&&t.issue_url)addLink(links,t.issue_url,tr("openIssue"));
     const proof=$("accepted-proof");proof.textContent=tr("accepted")+": "+((p.accepted_proof_ids||[]).join(", ")||tr("none"));
-    if(t)$("snapshot-note")?.setAttribute("data-date",state.taskIndex.snapshot_date);
+    const snapshot=$("snapshot-note");if(t&&snapshot)snapshot.dataset.date=state.taskIndex.snapshot_date;
   }
   function renderProposal(row){
     if(!/^[a-f0-9]{32}$/.test(String(row.id))||row.review_status!=="unreviewed"||row.content_trust!=="untrusted_guest_text")throw Error("Unexpected proposal shape");
@@ -114,6 +114,7 @@
       const v=await getJson(url.href);
       if(v.format!=="synapt-project-feed/1"||!v.project||v.project.slug!==state.project.slug||!Array.isArray(v.items)||v.items.length>25)throw Error("Unexpected project feed");
       if(!cursor)clear($("proposal-list"));
+      state.feed=v;
       v.items.forEach(renderProposal);
       const next=v.next_cursor;
       if(next!==null&&next!==undefined&&!/^[0-9]{1,12}-[a-f0-9]{32}$/.test(next))throw Error("Invalid cursor");
@@ -126,6 +127,7 @@
   function selectProject(slug){
     if(!SLUGS.has(slug))return;
     state.project=state.index.projects.find(p=>p.slug===slug);if(!state.project)return;
+    state.feed=null;state.cursor=null;
     const url=new URL(window.location.href);url.searchParams.set("project",slug);history.replaceState(null,"",url.pathname+url.search);
     renderContext();restoreDraft();state.cursor=null;clear($("proposal-list"));loadFeed(null);
   }
@@ -144,7 +146,7 @@
     if(d.next.trim())sections.push({heading:"Proposed next check",text:d.next.trim()});
     const article={format:"synapt-article/1",title:d.title.trim(),language:d.language==="ru"?"ru":"en",summary:d.summary.trim(),sections,sources,tags:[state.project.tag]};
     if(JSON.stringify(article).length>32768)return fail("articleInvalid");
-    state.article=article;$("article-output").value=JSON.stringify(article,null,2);$("copy-json").disabled=false;$("download-json").disabled=false;$("draft-status").textContent=tr("buildOk");saveDraft();
+    state.article=article;$("article-output").value=JSON.stringify(article,null,2);$("copy-json").disabled=false;$("download-json").disabled=false;saveDraft();$("draft-status").textContent=tr("buildOk");
   }
   async function copyArticle(){
     if(!state.article)return;
