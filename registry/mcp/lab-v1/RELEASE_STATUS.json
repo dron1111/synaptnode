@@ -1,0 +1,39 @@
+{
+  "format": "synapt-lab-release-status/1",
+  "status": "OFFLINE_PASS_SERVER_PREFLIGHT_BLOCKED",
+  "candidate_commit": "03c013e095e44a5ed59ed4d887f3146343181edb",
+  "experiment_source_commit": "ea54beb33a4b7bf9256ba7ec7901196ff4c39827",
+  "ci": {
+    "workflow_run_id": 49243897823,
+    "job_id": 151496861100,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49243897823",
+    "unit_tests_passed": 10,
+    "experiment_checks_passed": 20
+  },
+  "experiments": [
+    {
+      "id": "catalog-integrity-v1",
+      "passed": 8,
+      "total": 8,
+      "result_sha256": "745b2168f5e3b3810e40f68687618b452fbc37b75ab3ad1698c0b0d3209db1dd"
+    },
+    {
+      "id": "search-consistency-v1",
+      "passed": 12,
+      "total": 12,
+      "result_sha256": "3525222e3aead021735e1f7f8a58666cb43dc35f3bd99938a8680067138801a4"
+    }
+  ],
+  "server": {
+    "prior_read_only_preflight_observations": "Existing Nginx, guest and MCP services active; research_tools.py matched original source; new lab module absent.",
+    "candidate_preflight": "BLOCKED",
+    "deployment": "NOT_CONFIRMED",
+    "reason": "The server staging and preflight invocation was blocked by the tool safety system. It was not retried. No installation or external Lab MCP acceptance result was returned."
+  },
+  "limitations": [
+    "Experiments cover the frozen historical Core V1 archive, not current live third-party services or the full Proof V2 overlay.",
+    "Ten unit tests passed in CI; twenty experiment checks passed. The separate fourteen-test historical research regression and actual-server experiment checks were not run in this attempt.",
+    "No public browser Lab section, guest submissions, or measured adoption change claimed.",
+    "Earlier blocked navigation operation was not repeated."
+  ]
+}
