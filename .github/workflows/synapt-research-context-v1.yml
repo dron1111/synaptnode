@@ -1,0 +1,27 @@
+name: SynaptNode research context acceptance
+on:
+  push:
+    branches:
+      - synapt-research-context-v1-20261214
+    paths:
+      - '.github/workflows/synapt-research-context-v1.yml'
+      - 'registry/mcp/research-context-v1/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'dron1111/synaptnode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/synapt-research-context"
+          "$RUNNER_TEMP/synapt-research-context/bin/python" -m pip install --disable-pip-version-check --no-input --only-binary=:all: -r registry/mcp/research-context-v1/requirements-test.txt
+          "$RUNNER_TEMP/synapt-research-context/bin/python" -m pip check
+      - run: '"$RUNNER_TEMP/synapt-research-context/bin/python" -B registry/mcp/research-context-v1/test_knowledge_tools.py'
+      - run: '"$RUNNER_TEMP/synapt-research-context/bin/python" -B registry/mcp/research-context-v1/test_readrefs.py'
+      - run: '"$RUNNER_TEMP/synapt-research-context/bin/python" -B registry/mcp/research-context-v1/test_academy_docs.py'
