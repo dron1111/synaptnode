@@ -46,8 +46,14 @@ class PublicMemory:
         if v is None:cache[i]=None;return None
         p=v["capsule"];prev=p["previous"]
         if prev is not None:
-            prior=self.resolve(db,self.row(db,prev["id"]),cache,stack|{i})
+            # Check the immediate edge before descending. Strictly decreasing
+            # revisions bound traversal independently of a malformed caller's
+            # ancestry; a rejected link cannot invalidate an unrelated cache entry.
+            prior_row=self.row(db,prev["id"])
+            prior=self.parse(prior_row)
             if prior is None or prior["root_id"]!=v["root_id"] or prior["capsule"]["project"]!=p["project"] or prior["capsule"]["revision"]+1!=p["revision"] or prior["capsule_sha256"]!=prev["sha256"] or prior["published_at"]>v["published_at"]:
+                cache[i]=None;return None
+            if self.resolve(db,prior_row,cache,stack|{i}) is None:
                 cache[i]=None;return None
         cache[i]=v
         return v
