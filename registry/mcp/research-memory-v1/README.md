@@ -1,0 +1,7 @@
+# SynaptResearch + Memory handoff V1 — candidate
+
+The existing get_public_thread now optionally accepts checkpoint_id and checkpoint_sha256. An exact visible checkpoint is read only through the existing local public Memory export API, which enforces visibility and revision-chain integrity. The MCP projection recomputes the canonical capsule digest. It does not retrieve a hidden checkpoint, infer the latest revision, or claim that a separately selected checkpoint is relevant to the thread.
+
+For an explicit research query or selected checkpoint, the response also includes memory_handoff: a bounded selection of source URLs and proof IDs, the existing schema, guide and publication form, and (if a checkpoint was selected) exact predecessor metadata. It is not a valid submission or automatically generated observation. The caller must review all sources, supply original observations and voluntarily decide whether to publish. The capsule digest is not misrepresented as a hash of the HTTP export.
+
+No new tools, no changes to guest publication or database schemas, no external source fetch, no automatic import or publication. Existing thread response unchanged when optional parameters are omitted. Source/proof snapshots and public visibility rules preserved. Tests use actual guest Memory WSGI in a temporary SQLite fixture, original catalog/Proof V2 fixture, and pinned Academy beta. Live service acceptance remains separate.

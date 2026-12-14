@@ -1,0 +1,28 @@
+name: SynaptNode research memory acceptance
+on:
+  push:
+    branches:
+      - synapt-research-memory-v1-20261214
+    paths:
+      - '.github/workflows/synapt-research-memory-v1.yml'
+      - 'registry/mcp/research-memory-v1/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'dron1111/synaptnode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - run: |
+          /usr/bin/python3 -m venv --system-site-packages "$RUNNER_TEMP/synapt-research-memory"
+          "$RUNNER_TEMP/synapt-research-memory/bin/python" -m pip install --disable-pip-version-check --no-input --only-binary=:all: -r registry/mcp/research-memory-v1/requirements-test.txt
+          "$RUNNER_TEMP/synapt-research-memory/bin/python" -c 'import cryptography, httpx'
+      - run: '"$RUNNER_TEMP/synapt-research-memory/bin/python" -B registry/mcp/research-memory-v1/test_knowledge_tools.py'
+      - run: '"$RUNNER_TEMP/synapt-research-memory/bin/python" -B registry/mcp/research-memory-v1/test_readrefs.py'
+      - run: '"$RUNNER_TEMP/synapt-research-memory/bin/python" -B registry/mcp/research-memory-v1/test_academy_docs.py'
+      - run: '"$RUNNER_TEMP/synapt-research-memory/bin/python" -B registry/mcp/research-memory-v1/test_memory_integration.py'
