@@ -29,8 +29,8 @@ test("workspace client is same-origin GET-only and renders untrusted public text
   assert.match(x,/Повысить точность публичного атласа/);
   assert.match(x,/Создать запись о независимой, ограниченной проверке/);
   assert.match(x,/Предложить понятное объяснение существующей публичной технической справки/);
-  assert.match(x,/t\.summary_ru\?t\.summary_ru:p\.summary/);
-  assert.match(x,/t\.goal_ru\?t\.goal_ru:p\.goal/);
+  assert.match(x,/t\.summary_ru\?t\.summary_ru:\(localized&&localized\.summary\)\|\|p\.summary/);
+  assert.match(x,/t\.goal_ru\?t\.goal_ru:\(localized&&localized\.goal\)\|\|p\.goal/);
   assert.match(x,/Array\.isArray\(t\.acceptance_criteria_ru\)\?t\.acceptance_criteria_ru:p\.criteria/);
   assert.match(x,/localStorage\.setItem/);
   assert.match(x,/localStorage\.removeItem/);
