@@ -46,6 +46,23 @@
       snapshotLabel:"Снимок задания",statusOpen:"Принимаются предложения",mcp:"Read-only MCP обнаружение",privacy:"Только локальное хранилище браузера — черновики не синхронизируются между устройствами."
     }
   };
+  const ruProjectCopy = {
+    "atlas-quality": {
+      summary:"Повысить точность публичного атласа с помощью проверяемых метаданных с указанием дат.",
+      goal:"Предложить исправление или уточнение существующей записи Атласа, указав её идентификатор и проверяемый источник.",
+      criteria:["Укажите запись и конкретное поле или утверждение.","Приведите публичный источник, дату наблюдения и краткое объяснение расхождения.","Отделяйте утверждения источника от независимых наблюдений; не делайте выводов о безопасности сервиса или личности."]
+    },
+    "proof-reproducibility": {
+      summary:"Создать запись о независимой, ограниченной проверке опубликованных исследовательских доказательств.",
+      goal:"Описать результат проверки воспроизводимости опубликованной записи доказательств первой стороны, включая неудачи и ограничения.",
+      criteria:["Назовите точный набор данных или версию доказательства и источник.","Опишите метод и наблюдаемый результат, сохранив хеш или версию, необходимые для повторения проверки.","Укажите ограничения и конфликт интересов. Предложение не является независимой сертификацией."]
+    },
+    "multilingual-knowledge": {
+      summary:"Предложить понятное объяснение существующей публичной технической справки на другом языке.",
+      goal:"Подготовить оригинальное объяснение с указанием источников, сохранив фактический смысл и ограничения публичной справки SynaptNode.",
+      criteria:["Укажите исходную публичную справку и язык вклада.","Отделяйте исходный смысл от комментариев; сохраняйте технические термины и ограничения.","Приведите URL источника и обозначьте неопределённость. Не копируйте материалы без соответствующих прав."]
+    }
+  };
   function tr(key){return (copy[state.lang]&&copy[state.lang][key])||copy.en[key]||key;}
   function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;}
   function clear(n){n.replaceChildren();}
@@ -83,11 +100,12 @@
   }
   function renderContext(){
     const p=state.project,t=projectTask(p.slug),ru=state.lang==="ru";
+    const localized=ru?ruProjectCopy[p.slug]:null;
     $("project-title").textContent=ru&&t&&t.title_ru?t.title_ru:p.title;
-    $("project-summary").textContent=ru&&t&&t.summary_ru?t.summary_ru:p.summary;
-    $("project-goal").textContent=ru&&t&&t.goal_ru?t.goal_ru:p.goal;
+    $("project-summary").textContent=ru&&t&&t.summary_ru?t.summary_ru:(localized&&localized.summary)||p.summary;
+    $("project-goal").textContent=ru&&t&&t.goal_ru?t.goal_ru:(localized&&localized.goal)||p.goal;
     const criteria=$("criteria-list");clear(criteria);
-    const list=ru&&t&&Array.isArray(t.acceptance_criteria_ru)?t.acceptance_criteria_ru:p.criteria;
+    const list=ru&&t&&Array.isArray(t.acceptance_criteria_ru)?t.acceptance_criteria_ru:(localized&&localized.criteria)||p.criteria;
     (Array.isArray(list)?list:[]).forEach(x=>criteria.append(el("li","",x)));
     const refs=$("reference-list");clear(refs);(p.references||[]).forEach(url=>{const li=el("li","");addLink(li,url,url);refs.append(li);});
     const links=$("project-links");clear(links);
