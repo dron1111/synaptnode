@@ -12,6 +12,7 @@ on:
     paths:
       - "research/exchange-v1/**"
       - "research/tasks-v1/**"
+      - "ops/research-workspace-v1/**"
       - ".github/workflows/synapt-research-collaboration-v1.yml"
 
 permissions:
