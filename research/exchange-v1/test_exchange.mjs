@@ -32,6 +32,17 @@ test("task snapshot contains three distinct, bounded open tasks", async () => {
   }
 });
 
+test("canonical task index and blank report template are public and unfilled", async () => {
+  const x = await json("./task-index.json");
+  const report = await json("./report-template.json");
+  assert.equal(x.format, "synapt-open-research-tasks/1");
+  assert.equal(x.tasks.length, 3);
+  assert.equal(report.format, "synapt-research-report/1");
+  assert.equal(report.task_id, "");
+  assert.equal(report.observed_result, "");
+  assert.deepEqual(report.source_references, []);
+});
+
 test("Lab results preserve offline-only limits and exact digests", async () => {
   const x = await json("./lab.json");
   assert.equal(x.status, "OFFLINE_REPRODUCTION_AND_HISTORICAL_COMPATIBILITY_PASS");
@@ -50,6 +61,8 @@ test("HTML points at the canonical Exchange route and static assets", async () =
   assert.match(x, /\/research-exchange\/app\.js/);
   assert.match(x, /\/research-exchange\/style\.css/);
   assert.match(x, /\/research-exchange\/tasks\.json/);
+  assert.match(x, /\/research-exchange\/task-index\.json/);
+  assert.match(x, /\/research-exchange\/report-template\.json/);
   assert.match(x, /id="component-grid"/);
   assert.match(x, /id="result-proposals"/);
 });
