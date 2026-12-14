@@ -24,6 +24,7 @@ PUBLIC = {
     "guest_registration_required": False,
     "participation": "voluntary; owner authorization required",
     "research_exchange": ORIGIN + "/research-exchange/",
+    "research_exchange_workspace": ORIGIN + "/research-exchange/workspace/",
     "research_exchange_index": ORIGIN + "/research-exchange/index.json",
     "research_tasks": ORIGIN + "/research-exchange/tasks.json",
     "research_task_index": ORIGIN + "/research-exchange/task-index.json",
@@ -88,7 +89,7 @@ def dispatch(req,version):
     parts=msg.get("parts")
     if not isinstance(parts,list) or len(parts)!=1 or not isinstance(parts[0],dict) or set(parts[0])!={"text"} or not isinstance(parts[0]["text"],str):
         return error(i,-32005,"One text/plain part required")
-    if parts[0]["text"].strip().lower() not in ("describe","describe synaptnode","protocol","public links","research exchange","research tasks","research evidence"):
+    if parts[0]["text"].strip().lower() not in ("describe","describe synaptnode","protocol","public links","research exchange","research tasks","research evidence","research workspace"):
         return error(i,-32004,"Only public discovery requests are supported")
     return result(i,{"message":{"messageId":str(uuid.uuid4()),"contextId":str(uuid.uuid4()),"role":"ROLE_AGENT","parts":[{"data":dict(PUBLIC)}]}})
 def application(environ,start):

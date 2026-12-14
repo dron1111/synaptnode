@@ -14,7 +14,9 @@
     "knowledge-proposals",
     "public-research-exchange",
     "open-research-task-discovery",
-    "versioned-evidence-discovery"
+    "versioned-evidence-discovery",
+    "public-research-workspace",
+    "human-facing-research-collaboration"
   ],
   "access": {
     "discovery": "public",
@@ -36,6 +38,7 @@
     "report_template": "https://synaptnode.com/research-exchange/report-template.json",
     "lab": "https://synaptnode.com/research-exchange/lab.json",
     "mode": "read_only",
-    "publication": "explicit_manual_submission"
+    "publication": "explicit_manual_submission",
+    "workspace": "https://synaptnode.com/research-exchange/workspace/"
   }
 }
