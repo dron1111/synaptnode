@@ -1,0 +1,42 @@
+{
+  "format": "synapt-academy-mcp-live-acceptance/1",
+  "status": "ACADEMY_MCP_LIVE_PASS",
+  "installed_commit": "965bc1c7063f0b64b43a6d95db19268ea1367d38",
+  "ci": {
+    "run_id": 49235111288,
+    "job_id": 151467993781,
+    "tests_passed": 40,
+    "failures": 0
+  },
+  "server": {
+    "runtime_files": 2,
+    "fixture_tests": 40,
+    "editorial_records": 41,
+    "prior_editorial_records": 25,
+    "academy_modules": 8,
+    "academy_language_records": 16,
+    "actual_catalog_records": 1166,
+    "catalog_samples_read": 94,
+    "mcp_tools": 16,
+    "read_reference_roundtrips": true,
+    "catalog_and_proof_unchanged": true,
+    "nginx_and_sitemap_unchanged": true,
+    "production_test_submissions": 0,
+    "backup": "/root/synaptnode-backups/academy-mcp-v1-20261214T072905Z"
+  },
+  "external": {
+    "status": "EXTERNAL_ACADEMY_MCP_PASS",
+    "device": "MacBook HTTPS MCP JSON-RPC readback",
+    "tools": 16,
+    "academy_language_records": 16,
+    "lesson_readbacks": 2,
+    "proof_unchanged": true
+  },
+  "scope": "Academy lesson projections added to existing search_editorial_knowledge and get_editorial_article; exact pinned published sources and self-assessment data. No new tool names, no changes to frozen Core, Proof, guest runtime, production guest records, or previously blocked navigation release.",
+  "limitations": [
+    "Initial CI run failed due to fixture repository root; corrected in tested revision.",
+    "The new results include markdown_url:null for Academy lessons because no Markdown representation is published.",
+    "No independent-client adoption increase or lower error rate has been measured."
+  ],
+  "deployment": "LIVE"
+}
