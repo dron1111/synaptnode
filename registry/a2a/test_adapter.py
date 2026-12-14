@@ -22,6 +22,12 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(public["research_exchange"],"https://synaptnode.com/research-exchange/")
             self.assertEqual(public["research_task_index"],"https://synaptnode.com/research-exchange/task-index.json")
             self.assertEqual(public["research_report_template"],"https://synaptnode.com/research-exchange/report-template.json")
+    def test_research_workspace_discovery(self):
+        p={"message":{"messageId":"test","role":"ROLE_USER","parts":[{"text":"research workspace"}]}}
+        code,data=self.req(params=p)
+        self.assertEqual(code,200)
+        public=data["result"]["message"]["parts"][0]["data"]
+        self.assertEqual(public["research_exchange_workspace"],"https://synaptnode.com/research-exchange/workspace/")
     def test_discovery(self):
         code,data=self.req()
         self.assertEqual(code,200)
