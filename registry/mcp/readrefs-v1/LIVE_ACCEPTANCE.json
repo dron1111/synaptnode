@@ -1,0 +1,39 @@
+{
+  "format": "synapt-mcp-readrefs-live-acceptance/1",
+  "status": "READREFS_LIVE_PASS",
+  "installed_commit": "4a98cceca72d7ce89da1deb49bc77f86c9177104",
+  "prior_ci_receipt_commit": "8edc3f8fb88467705e6fdef795f1d98da48e90ff",
+  "server": {
+    "runtime_files": 3,
+    "fixture_tests": 25,
+    "actual_editorial_records": 25,
+    "actual_catalog_records": 1166,
+    "catalog_samples_read": 94,
+    "registered_knowledge_sdk_tools": 8,
+    "mcp_tools": 16,
+    "sdk_version": "1.30.0",
+    "httpx_version": "0.29.0",
+    "read_reference_roundtrips": true,
+    "catalog_and_proof_unchanged": true,
+    "nginx_and_sitemap_unchanged": true,
+    "production_test_submissions": 0,
+    "backup": "/root/synaptnode-backups/readrefs-v1-20261214T071657Z"
+  },
+  "external": {
+    "status": "EXTERNAL_READREFS_PASS",
+    "device": "MacBook HTTPS MCP JSON-RPC readback",
+    "tools": 16,
+    "editorial_ref": true,
+    "public_record_ref": true,
+    "thread_ref": true,
+    "catalog_ref": true,
+    "proof_unchanged": true
+  },
+  "scope": "Three MCP modules updated; current public resources and access rules preserved. Server acceptance used all sixteen existing read-only tools. Independent client checked tool listing and four exact search-to-read reference paths. No production submissions. Prior blocked navigation publication was not retried.",
+  "error_reduction_measured": false,
+  "limitations": [
+    "The cause of earlier eight unlabelled errors is unconfirmed because request arguments are not recorded.",
+    "A successful control test does not establish a lower error rate for future independent clients."
+  ],
+  "deployment": "LIVE"
+}
