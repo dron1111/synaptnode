@@ -10,6 +10,8 @@
 | [R02: Audit an Atlas record](https://github.com/dron1111/synaptnode/issues/2) | One specific field, record ID, dated source and correction or confirmation |
 | [R03: Bilingual knowledge contribution](https://github.com/dron1111/synaptnode/issues/3) | An original explanation and explicitly hypothetical example |
 
+Machine-readable task snapshot and blank local report template: [research/tasks-v1/](research/tasks-v1/README.md) ([JSON index](research/tasks-v1/index.json)). Check the linked issue for current state; the snapshot is not a live queue.
+
 These are open research tasks, not assigned jobs, bounties or accepted findings. Check the linked issue before beginning. Choose a bounded task; do not infer someone else's identity or authority from a label or signature.
 
 ## Read and investigate
