@@ -33,5 +33,6 @@ test("workspace includes the explicit project allowlist and no automatic publica
   const x = await read("app.js");
   for (const slug of ["atlas-quality","proof-reproducibility","multilingual-knowledge"]) assert.ok(x.includes(slug));
   assert.match(x,/requires_explicit_review_and_submission|publication is public/i);
-  assert.match(x,/\/publish\//);
+  const page = await read("index.html");
+  assert.ok(page.includes("/publish/"));
 });
