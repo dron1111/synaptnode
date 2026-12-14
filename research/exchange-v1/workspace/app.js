@@ -145,7 +145,7 @@
     if(d.conflicts.trim())sections.push({heading:"Conflicts of interest",text:d.conflicts.trim()});
     if(d.next.trim())sections.push({heading:"Proposed next check",text:d.next.trim()});
     const article={format:"synapt-article/1",title:d.title.trim(),language:d.language==="ru"?"ru":"en",summary:d.summary.trim(),sections,sources,tags:[state.project.tag]};
-    if(JSON.stringify(article).length>32768)return fail("articleInvalid");
+    if(new TextEncoder().encode(JSON.stringify(article)).length>32768)return fail("articleInvalid");
     state.article=article;$("article-output").value=JSON.stringify(article,null,2);$("copy-json").disabled=false;$("download-json").disabled=false;saveDraft();$("draft-status").textContent=tr("buildOk");
   }
   async function copyArticle(){
