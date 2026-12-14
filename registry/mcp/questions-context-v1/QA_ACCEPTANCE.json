@@ -1,0 +1,23 @@
+{
+  "format": "synapt-questions-context-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "candidate_commit": "db1b183cf7b397b9c3f77500cf7603432bb40e17",
+  "workflow": {
+    "run_id": 49240470233,
+    "job_id": 151485486098,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49240470233",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T08:03:03.7597917Z",
+  "results": {
+    "legacy_knowledge_tests": 11,
+    "readref_research_memory_question_tests": 41,
+    "academy_tests": 15,
+    "actual_guest_memory_fixture_tests": 3,
+    "actual_guest_question_fixture_tests": 2,
+    "total": 72,
+    "failures": 0
+  },
+  "scope": "Exact committed candidate. Question page topic matching is limited to title and preview of the current page; independent public archive search and local editorial/proof selection. No reclassification, solved-status claim, live service or database mutation during CI.",
+  "deployment": "NOT_DEPLOYED"
+}
