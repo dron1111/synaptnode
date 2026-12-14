@@ -1,0 +1,44 @@
+{
+  "format": "synapt-lab-offline-reproduction-acceptance/1",
+  "status": "OFFLINE_REPRODUCTION_AND_HISTORICAL_COMPATIBILITY_PASS",
+  "tested_commit": "5d6f61965702b85898aad9359df962bd73cd1879",
+  "original_experiment_commit": "ea54beb33a4b7bf9256ba7ec7901196ff4c39827",
+  "workflow": {
+    "run_id": 49245107609,
+    "job_id": 151500948006,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49245107609",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T08:32:53.8942009Z",
+  "results": {
+    "lab_unit_tests": 10,
+    "historical_unit_tests": 14,
+    "experiment_checks": 20,
+    "exact_experiment_results_reproduced": 2,
+    "historical_public_source_pins": 7,
+    "historical_registered_tools": 5,
+    "historical_response_variants": 16,
+    "original_fields_preserved": true,
+    "deterministic_zip": true,
+    "isolated_extracted_kit_execution": "PASS"
+  },
+  "kit": {
+    "filename": "synaptlab-reproduction-v1.zip",
+    "files": 8,
+    "bytes": 214478,
+    "sha256": "7787017a8d2585ff01bdf30aa790e797f088d386a6dde50f5717336222b74d8a",
+    "artifact_id": 16730723655,
+    "artifact_url": "https://github.com/dron1111/synaptnode/actions/runs/49245107609/artifacts/16730723655",
+    "artifact_outer_sha256": "8b19476178db02b3e16c0b9ece29091ebce5ebfee297778dbc2a0234ed46d7ae",
+    "expires_at": "2026-12-21T08:32:51Z"
+  },
+  "scope": "Separate offline reproduction on GitHub Actions, with seven public historical documents retrieved over HTTPS and checked against original pins. Historical response compatibility verified using local callable registration and original public data, not a running MCP SDK or deployed Lab. The research-only kit excludes server installers, activation scripts, production configuration and guest records.",
+  "deployment": "NOT_DEPLOYED",
+  "server_preflight": "PREVIOUSLY_BLOCKED_NOT_RETRIED",
+  "limitations": [
+    "No current Lab installation or live Lab MCP acceptance.",
+    "Frozen historical catalog, not current service availability or independent certification.",
+    "GitHub archive expires after seven days; sources and receipt remain in the branch.",
+    "Earlier blocked navigation operation was not repeated."
+  ]
+}
