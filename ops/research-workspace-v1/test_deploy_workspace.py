@@ -84,7 +84,7 @@ class DeploymentWorkspaceTests(unittest.TestCase):
         self.assertIn("streamablehttp_client", source)
         self.assertIn('value.get("research_exchange_workspace") == "https://synaptnode.com/research-exchange/workspace/"', source)
         self.assertNotIn("mcp_request(", source)
-        self.assertIn('"mcp_tools": len(tools)', source)
+        self.assertIn('"mcp_tools": tool_count', source)
 
 
     def test_external_mcp_tool_count_is_parsed_from_sdk_output(self):
