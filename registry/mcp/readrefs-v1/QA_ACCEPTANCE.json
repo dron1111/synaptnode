@@ -1,0 +1,31 @@
+{
+  "format": "synapt-mcp-readrefs-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "candidate_commit": "273bfe77666e3f5200de0f27061d48afb21c39d6",
+  "original_source_commit": "c99280524000e85fa05580d5c3dd9bc880476c6c",
+  "workflow": {
+    "run_id": 49232723193,
+    "job_id": 151460228720,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49232723193",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T07:08:50.6007801Z",
+  "results": {
+    "legacy_knowledge_tests": 11,
+    "new_readref_tests": 14,
+    "total": 25,
+    "failures": 0,
+    "dependency_check": "PASS",
+    "httpx": "0.28.1",
+    "tested_knowledge_tool_names": 8,
+    "expected_total_mcp_tools": 16
+  },
+  "scope": "Exact committed candidate. Public knowledge regression, fixture editorial index, mocked public guest responses, original pinned Core catalog and generated Proof V2 fixture. The reference mixin is replaced with a fixture in the registration test; full installed service and all sixteen tool acceptance remain pending.",
+  "limitations": [
+    "Original eight unlabelled MCP errors have no captured arguments, so their cause is unconfirmed.",
+    "First CI run failed before tests because system Python lacked httpx. The second run used a disposable venv with pinned binary dependencies and passed.",
+    "No measured production error-rate reduction, production deployment, or live end-to-end acceptance claimed."
+  ],
+  "deployment": "NOT_DEPLOYED",
+  "production_data_modified": false
+}
