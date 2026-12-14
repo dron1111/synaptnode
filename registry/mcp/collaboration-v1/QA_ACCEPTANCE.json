@@ -1,0 +1,24 @@
+{
+  "format": "synapt-collaboration-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "candidate_commit": "e0406044ecc1e12b0053375635a530a22acbf802",
+  "workflow": {
+    "run_id": 49246027652,
+    "job_id": 151504061981,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49246027652",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T08:38:33.9173673Z",
+  "results": {
+    "legacy_knowledge_tests": 11,
+    "combined_context_tests": 60,
+    "academy_tests": 15,
+    "actual_guest_memory_fixture_tests": 3,
+    "actual_guest_question_fixture_tests": 2,
+    "actual_guest_collaboration_fixture_tests": 3,
+    "total": 94,
+    "failures": 0
+  },
+  "scope": "Exact committed independent Collaboration candidate based on live Graph, project and review temporary fixtures; no Lab integration or navigation change. No live installation claimed.",
+  "deployment": "NOT_DEPLOYED"
+}
