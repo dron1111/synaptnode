@@ -1,0 +1,5 @@
+# SynaptAcademy MCP discovery candidate
+
+Adds 16 language-specific projections (eight already published lessons × English/Russian) to existing editorial search. No new tool names or write endpoints. Existing editorial records and immutable Core/Proof catalog unchanged. `get_editorial_article` resolves exact `academy-en-...` or `academy-ru-...` slugs, returns original localized lesson text and public self-assessment, source revisions, exact shared lesson JSON SHA-256, localized citation URL, and `markdown_url: null` because there is no Markdown representation. The JSON is pinned to the previously accepted public beta. No source fetching, automatic actions, learner tracking, or external provider calls. No live deployment claimed by this candidate.
+
+Offline acceptance uses the exact beta payload reconstructed from the accepted builder. Previous ReadRefs tests exercise the combined registration path with a fixture editorial index and reference mixin. Live acceptance must still check actual reference documents and MCP SDK.
