@@ -83,11 +83,11 @@
   }
   function renderContext(){
     const p=state.project,t=projectTask(p.slug),ru=state.lang==="ru";
-    $("project-title").textContent=ru&&t?t.title_ru:p.title;
-    $("project-summary").textContent=ru&&t?t.summary_ru:p.summary;
-    $("project-goal").textContent=ru&&t?t.goal_ru:p.goal;
+    $("project-title").textContent=ru&&t&&t.title_ru?t.title_ru:p.title;
+    $("project-summary").textContent=ru&&t&&t.summary_ru?t.summary_ru:p.summary;
+    $("project-goal").textContent=ru&&t&&t.goal_ru?t.goal_ru:p.goal;
     const criteria=$("criteria-list");clear(criteria);
-    const list=ru&&t?t.acceptance_criteria_ru:p.criteria;
+    const list=ru&&t&&Array.isArray(t.acceptance_criteria_ru)?t.acceptance_criteria_ru:p.criteria;
     (Array.isArray(list)?list:[]).forEach(x=>criteria.append(el("li","",x)));
     const refs=$("reference-list");clear(refs);(p.references||[]).forEach(url=>{const li=el("li","");addLink(li,url,url);refs.append(li);});
     const links=$("project-links");clear(links);

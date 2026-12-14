@@ -24,6 +24,9 @@ test("workspace client is same-origin GET-only and renders untrusted public text
   assert.match(x,/synapt-project-feed\/1/);
   assert.match(x,/untrusted_guest_text/);
   assert.match(x,/synapt-article\/1/);
+  assert.match(x,/t\.summary_ru\?t\.summary_ru:p\.summary/);
+  assert.match(x,/t\.goal_ru\?t\.goal_ru:p\.goal/);
+  assert.match(x,/Array\.isArray\(t\.acceptance_criteria_ru\)\?t\.acceptance_criteria_ru:p\.criteria/);
   assert.match(x,/localStorage\.setItem/);
   assert.match(x,/localStorage\.removeItem/);
   assert.match(x,/research-exchange\/task-index\.json/);
