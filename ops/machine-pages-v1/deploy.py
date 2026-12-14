@@ -247,6 +247,8 @@ def build(c, fetched):
                      "scope":c["scope"],"registration_required":False,"automatic_actions":False},
            "discovery":{"mcp":absolute("/mcp"),"a2a":absolute("/.well-known/agent-card.json"),
                         "openapi":absolute("/openapi.json"),"guest_openapi":absolute("/guest/openapi.json")}}
+    from capability_directory import enrich
+    index=enrich(index)
     docs["page-index.json"]=encode(index)
     docs["page-index.schema.json"]=read(HERE / "page-index.schema.json")
     return docs,index

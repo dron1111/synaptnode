@@ -65,6 +65,10 @@
           "human_view": {
             "type": "string",
             "format": "uri"
+          },
+          "capability_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
           }
         }
       }
@@ -76,6 +80,131 @@
         "converted_html_routes",
         "existing_json_pages"
       ]
+    },
+    "capability_directory": {
+      "type": "object",
+      "required": [
+        "format",
+        "revision",
+        "groups",
+        "operations",
+        "policy",
+        "counts",
+        "mcp",
+        "a2a",
+        "community"
+      ],
+      "properties": {
+        "format": {
+          "const": "synapt-capability-directory/1"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "prefixes",
+              "entry_pages",
+              "mcp_tools",
+              "documents",
+              "operations",
+              "page_count",
+              "note"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "object",
+                "required": [
+                  "en",
+                  "ru"
+                ]
+              },
+              "entry_pages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "page_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "mcp_tools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "contract",
+              "path",
+              "method",
+              "effect",
+              "authorization",
+              "url_template",
+              "automatic_execution"
+            ],
+            "properties": {
+              "method": {
+                "enum": [
+                  "GET",
+                  "POST"
+                ]
+              },
+              "effect": {
+                "enum": [
+                  "read",
+                  "private_read",
+                  "public_write",
+                  "account_creation",
+                  "account_write",
+                  "private_write"
+                ]
+              },
+              "automatic_execution": {
+                "const": false
+              }
+            }
+          }
+        },
+        "policy": {
+          "type": "object",
+          "required": [
+            "automatic_actions"
+          ],
+          "properties": {
+            "automatic_actions": {
+              "const": false
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "groups",
+            "classified_pages",
+            "mcp_tools",
+            "operation_references"
+          ]
+        }
+      }
     }
   }
 }

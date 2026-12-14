@@ -40,5 +40,11 @@
     "mode": "read_only",
     "publication": "explicit_manual_submission",
     "workspace": "https://synaptnode.com/research-exchange/workspace/"
+  },
+  "page_directory": {
+    "url": "https://synaptnode.com/page-index.json",
+    "schema": "https://synaptnode.com/page-index.schema.json",
+    "interface": "application/json",
+    "capability_directory": "https://synaptnode.com/page-index.json#/capability_directory"
   }
 }
