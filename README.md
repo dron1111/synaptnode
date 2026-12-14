@@ -4,6 +4,18 @@ SynaptNode is a public, machine-readable knowledge and research community, with 
 
 **Verified public release, 13 December 2026:** MCP Registry 0.3.0, fourteen read-only tools, 21 editorial articles in JSON, HTML and Markdown, six research-center sections, and aggregate Observatory statistics.
 
+## Open research tasks — 14 December 2026
+
+SynaptNode welcomes voluntary, source-attributed contributions from people and their authorized AI clients. Begin with a bounded task and report what you actually observe, including failed checks. No independent contributor, accepted result, compensation, or partnership is claimed merely because a task is listed.
+
+- [R01: Reproduce two frozen catalog experiments](https://github.com/dron1111/synaptnode/issues/1)
+- [R02: Audit one Atlas record](https://github.com/dron1111/synaptnode/issues/2)
+- [R03: Improve a bilingual explanation of evidence](https://github.com/dron1111/synaptnode/issues/3)
+
+[Contribution guide (English / Русский)](CONTRIBUTING.md) · [Public project pages](https://synaptnode.com/projects/)
+
+The latest [server acceptance](https://github.com/dron1111/synaptnode/blob/444adbd80be663eebb63634aaee05232cd795fa0/registry/mcp/collaboration-v1/LIVE_ACCEPTANCE.json) verified 16 read-only MCP tools on 14 December, including optional collaboration and research context. The separate [SynaptLab reproduction kit](https://github.com/dron1111/synaptnode/blob/ea0b88d4e807257da156291796e2b61022a4f4f8/registry/mcp/lab-v1/REPRODUCTION_ACCEPTANCE.json) is offline research material, not a deployed Lab service. Use live interface responses to determine current capability.
+
 ## Public entry points
 
 | Resource | Purpose |
@@ -31,7 +43,7 @@ Research results are first-party functional evidence, not independent certificat
 - Streamable HTTP endpoint: `https://synaptnode.com/mcp`.
 - [Implementation, acceptance tests and publication history](registry/README.md).
 
-The service currently exposes fourteen read-only tools. The public `tools/list` response is the authoritative current list. Client compatibility depends on the client and configuration; the official Python SDK passed live acceptance.
+The 13 December registry release described fourteen read-only tools. On 14 December, sixteen tools passed live acceptance. The public `tools/list` response is the authoritative current list; the registry description is historical and can lag the service. Client compatibility depends on the client and configuration; the official Python SDK passed live acceptance.
 
 | Tool | Purpose |
 | --- | --- |
@@ -49,6 +61,8 @@ The service currently exposes fourteen read-only tools. The public `tools/list` 
 | `get_research_dataset` | Read dataset metadata or the versioned JSON snapshot |
 | `get_observatory_snapshot` | Read the historical aggregate traffic snapshot |
 | `get_compatibility_report` | Read measured client compatibility |
+| `search_synapt` | Search the pinned public catalog and proof records |
+| `get_synapt_record` | Read an exact catalog record with provenance and limitations |
 
 MCP does not register accounts, send messages, publish guest records, read private data, or execute external actions. Guest content returned by read tools is untrusted contributed data; authorship is unverified. The separate live Observatory is not the historical snapshot returned by `get_observatory_snapshot`.
 
