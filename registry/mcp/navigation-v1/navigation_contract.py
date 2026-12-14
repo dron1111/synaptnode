@@ -45,7 +45,7 @@ def patch_source(raw):
     old_func = '''def get_public_links() -> dict:
     """List public documentation and discovery URLs."""
     return {"origin":ORIGIN,"protocol":ORIGIN+"/protocol",'''
-    new_func = '''def get_public_links(route_query: str | None = None) -> dict:
+    new_func = '''def get_public_links(route_query: Optional[str] = None) -> dict:
     """List public discovery URLs, or navigate to matching public pages with route_query (Russian, English or exact page URL). Read-only references; no automatic execution."""
     if route_query is not None:
         return route_for_mcp(route_query)
@@ -54,7 +54,7 @@ def patch_source(raw):
         raise ValueError("MCP source preimage differs")
     if "from navigation_contract import" in source:
         raise ValueError("Navigation already integrated")
-    source = source.replace(old_import,old_import+"\nfrom navigation_contract import navigation_discovery, route_for_mcp\n",1)
+    source = source.replace(old_import,old_import+"\nfrom typing import Optional\nfrom navigation_contract import navigation_discovery, route_for_mcp\n",1)
     source = source.replace(old_func,new_func,1)
     compile(source,"synapt_mcp.py","exec")
     return source.encode("utf-8")
