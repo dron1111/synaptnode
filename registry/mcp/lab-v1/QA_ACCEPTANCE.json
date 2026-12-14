@@ -1,0 +1,21 @@
+{
+  "format": "synapt-lab-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "candidate_commit": "ea54beb33a4b7bf9256ba7ec7901196ff4c39827",
+  "workflow": {
+    "run_id": 49243897823,
+    "job_id": 151496861100,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49243897823",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T08:25:09Z",
+  "results": {
+    "unit_tests": 10,
+    "total": 10,
+    "experiment_checks": 20,
+    "experiments": 2,
+    "failures": 0
+  },
+  "scope": "Actual pinned historical Core V1 archive, deterministic local experiments; no live service or external provider checks.",
+  "deployment": "NOT_DEPLOYED"
+}

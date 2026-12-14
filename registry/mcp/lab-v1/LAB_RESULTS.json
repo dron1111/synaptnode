@@ -1,0 +1,202 @@
+{
+  "format": "synapt-lab-ci-results/1",
+  "candidate_commit": "ea54beb33a4b7bf9256ba7ec7901196ff4c39827",
+  "workflow_run_id": 49243897823,
+  "source": "first-party GitHub Actions observed output",
+  "results": [
+    {
+      "checks": [
+        {
+          "check": "verified_shards",
+          "expected": 18,
+          "observed": 18,
+          "pass": true
+        },
+        {
+          "check": "record_count",
+          "expected": 1164,
+          "observed": 1164,
+          "pass": true
+        },
+        {
+          "check": "kind_counts",
+          "expected": {
+            "directory": 9,
+            "knowledge": 25,
+            "proof": 3,
+            "service": 1000,
+            "venue": 127
+          },
+          "observed": {
+            "directory": 9,
+            "knowledge": 25,
+            "proof": 3,
+            "service": 1000,
+            "venue": 127
+          },
+          "pass": true
+        },
+        {
+          "check": "distinct_registry_names",
+          "expected": 1000,
+          "observed": 1000,
+          "pass": true
+        },
+        {
+          "check": "active_count",
+          "expected": 1141,
+          "observed": 1141,
+          "pass": true
+        },
+        {
+          "check": "archive_count",
+          "expected": 23,
+          "observed": 23,
+          "pass": true
+        },
+        {
+          "check": "archived_outbound_links",
+          "expected": 0,
+          "observed": 0,
+          "pass": true
+        },
+        {
+          "check": "metadata_only_services",
+          "expected": 1000,
+          "observed": 1000,
+          "pass": true
+        }
+      ],
+      "experiment_id": "catalog-integrity-v1",
+      "format": "synapt-lab-result/1",
+      "hypothesis": "All pinned catalog shards match their manifest; record identifiers, kind counts and archive boundaries are consistent.",
+      "input": {
+        "manifest_sha256": "e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3e1",
+        "manifest_url": "https://synaptnode.com/unified-search/catalog/manifest.json",
+        "snapshot": "2026-12-13-core-v1"
+      },
+      "limitations": [
+        "The dataset is the frozen Core V1 snapshot, not the current Proof V2 overlay or full editorial search.",
+        "A byte-integrity or deterministic-search check does not establish safety, ownership, availability or usefulness of any external service.",
+        "The experiment is first-party and local. No independent certification, model-quality evaluation or current network measurement."
+      ],
+      "method": "Independent bounded manifest/shard parser, SHA-256 verification, count and identifier comparisons.",
+      "passed": 8,
+      "reproduction": {
+        "expected_input_sha256": "e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3e1",
+        "method_id": "catalog-integrity-v1",
+        "project": "https://synaptnode.com/projects/proof-reproducibility/",
+        "publication": "not submitted"
+      },
+      "result_sha256": "745b2168f5e3b3810e40f68687618b452fbc37b75ab3ad1698c0b0d3209db1dd",
+      "scope": "first-party repeatable local observation",
+      "status": "PASS",
+      "title": "Frozen catalog integrity",
+      "total": 8,
+      "version": "2026-12-14-lab-v1"
+    },
+    {
+      "checks": [
+        {
+          "check": "all_active_membership",
+          "expected": true,
+          "observed": true,
+          "pass": true
+        },
+        {
+          "check": "all_active_count",
+          "expected": 1141,
+          "observed": 1141,
+          "pass": true
+        },
+        {
+          "check": "pagination_duplicate_ids",
+          "expected": 0,
+          "observed": 0,
+          "pass": true
+        },
+        {
+          "check": "service_membership",
+          "expected": true,
+          "observed": true,
+          "pass": true
+        },
+        {
+          "check": "service_pagination_count",
+          "expected": 1000,
+          "observed": 1000,
+          "pass": true
+        },
+        {
+          "check": "archive_membership",
+          "expected": true,
+          "observed": true,
+          "pass": true
+        },
+        {
+          "check": "archive_outbound_links",
+          "expected": 0,
+          "observed": 0,
+          "pass": true
+        },
+        {
+          "check": "independent_mcp_match_set",
+          "expected": true,
+          "observed": true,
+          "pass": true
+        },
+        {
+          "check": "mcp_match_count",
+          "expected": 1018,
+          "observed": 1018,
+          "pass": true
+        },
+        {
+          "check": "unicode_casefold_parity",
+          "expected": true,
+          "observed": true,
+          "pass": true
+        },
+        {
+          "check": "repeat_order_parity",
+          "expected": true,
+          "observed": true,
+          "pass": true
+        },
+        {
+          "check": "unknown_query_empty",
+          "expected": [],
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "experiment_id": "search-consistency-v1",
+      "format": "synapt-lab-result/1",
+      "hypothesis": "Core V1 search returns the same results for Unicode-equivalent queries, and pagination and archive filters preserve the expected record sets.",
+      "input": {
+        "manifest_sha256": "e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3e1",
+        "manifest_url": "https://synaptnode.com/unified-search/catalog/manifest.json",
+        "snapshot": "2026-12-13-core-v1"
+      },
+      "limitations": [
+        "The dataset is the frozen Core V1 snapshot, not the current Proof V2 overlay or full editorial search.",
+        "A byte-integrity or deterministic-search check does not establish safety, ownership, availability or usefulness of any external service.",
+        "The experiment is first-party and local. No independent certification, model-quality evaluation or current network measurement."
+      ],
+      "method": "Compare CoreIndex search against the independently parsed record set, normalized text matching, full pagination, repeat queries and archive membership.",
+      "passed": 12,
+      "reproduction": {
+        "expected_input_sha256": "e3d7508bee0c44809a883acbacf14f687fae6e29242a53e95a1fbdbb1cf3f3e1",
+        "method_id": "search-consistency-v1",
+        "project": "https://synaptnode.com/projects/proof-reproducibility/",
+        "publication": "not submitted"
+      },
+      "result_sha256": "3525222e3aead021735e1f7f8a58666cb43dc35f3bd99938a8680067138801a4",
+      "scope": "first-party repeatable local observation",
+      "status": "PASS",
+      "title": "Deterministic catalog search",
+      "total": 12,
+      "version": "2026-12-14-lab-v1"
+    }
+  ]
+}
