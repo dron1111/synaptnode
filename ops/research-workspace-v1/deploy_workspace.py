@@ -239,28 +239,6 @@ def update_mcp_source(data):
     need('"research_exchange_workspace"' not in text, "MCP_WORKSPACE_LINK_ALREADY_PRESENT")
     return text.replace(needle, replacement, 1).encode("utf-8")
 
-def mcp_request(payload):
-    req = urllib.request.Request(
-        ORIGIN + "/mcp",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Accept": "application/json, text/event-stream",
-            "MCP-Protocol-Version": "2025-03-26",
-            "User-Agent": "SynaptNode-workspace-acceptance/1"
-        },
-        method="POST"
-    )
-    with urllib.request.urlopen(req, timeout=15) as response:
-        raw = response.read(200_000).decode("utf-8", "replace")
-        if response.status == 202:
-            return None
-        if "text/event-stream" in response.headers.get("Content-Type", ""):
-            events = [line[6:] for line in raw.splitlines() if line.startswith("data: ")]
-            need(events, "MCP_EVENT_STREAM_EMPTY")
-            return json.loads(events[-1])
-        return json.loads(raw)
-
 def external_acceptance():
     def get(path):
         req = urllib.request.Request(ORIGIN + path, headers={"User-Agent": "SynaptNode-workspace-acceptance/1"})
@@ -303,21 +281,43 @@ def external_acceptance():
         "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "workspace-acceptance", "version": "1.0"}}})
     need(initialized and initialized.get("result", {}).get("serverInfo", {}).get("name") == "SynaptNode Discovery", "MCP_INITIALIZE_FAILED")
     mcp_request({"jsonrpc": "2.0", "method": "notifications/initialized"})
-    listing = mcp_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
-    names = {tool["name"] for tool in listing["result"]["tools"]}
-    need("get_public_links" in names and len(names) == 16, "MCP_TOOLSET_CHANGED")
-    called = mcp_request({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
-        "params": {"name": "get_public_links", "arguments": {}}})
-    content = called["result"]["content"]
-    public = None
-    for block in content:
-        if block.get("type") == "text":
-            try:
-                public = json.loads(block["text"])
-                break
-            except Exception:
-                pass
-    need(public and public["research_exchange_workspace"] == WORKSPACE_URL, "MCP_WORKSPACE_LINK_FAILED")
+    sdk_check = r'''
+import asyncio, json, sys
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+async def main():
+    async with streamablehttp_client(sys.argv[1]) as (read, write, _):
+        async with ClientSession(read, write) as session:
+            initialized = await session.initialize()
+            assert initialized.serverInfo.name == "SynaptNode Discovery"
+            listing = await session.list_tools()
+            tools = {tool.name: tool for tool in listing.tools}
+            assert "get_public_links" in tools
+            assert all(tool.annotations and tool.annotations.readOnlyHint and not tool.annotations.destructiveHint for tool in tools.values())
+            result = await session.call_tool("get_public_links", {})
+            assert not result.isError
+            value = result.structuredContent
+            if value is None:
+                for block in result.content:
+                    if getattr(block, "type", None) == "text":
+                        try:
+                            value = json.loads(block.text)
+                            break
+                        except Exception:
+                            pass
+            assert isinstance(value, dict)
+            assert value.get("research_exchange_workspace") == "https://synaptnode.com/research-exchange/workspace/"
+            print("MCP_INITIALIZE=PASS")
+            print("MCP_READ_ONLY_TOOLS=" + str(len(tools)))
+            print("MCP_WORKSPACE_LINK=PASS")
+asyncio.run(main())
+'''
+    sdk_result = subprocess.run(
+        [str(MCP / "venv/bin/python"), "-B", "-c", sdk_check, ORIGIN + "/mcp"],
+        cwd=MCP, capture_output=True, text=True, timeout=90
+    )
+    need(sdk_result.returncode == 0, "MCP_EXTERNAL_ACCEPTANCE_FAILED: " + sdk_result.stdout[-2000:] + sdk_result.stderr[-2000:])
+    need("MCP_WORKSPACE_LINK=PASS" in sdk_result.stdout, "MCP_WORKSPACE_LINK_FAILED")
     return {"https_page_assets": "PASS", "csp": "PASS", "post_denied": "PASS",
         "exchange_manifest": "PASS", "beacon": "PASS", "agent_card": "PASS",
         "llms": "PASS", "sitemap": "PASS", "a2a_discovery": "PASS",
