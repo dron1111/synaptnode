@@ -1,0 +1,29 @@
+{
+  "format": "synapt-academy-mcp-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "candidate_commit": "50115089b38227037429d2fa1df63ea94b1765c8",
+  "workflow": {
+    "run_id": 49235111288,
+    "job_id": 151467993781,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49235111288",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T07:25:55.6198124Z",
+  "results": {
+    "legacy_knowledge_tests": 11,
+    "readref_tests": 14,
+    "academy_tests": 15,
+    "total": 40,
+    "failures": 0,
+    "source_lesson_files": 8,
+    "localized_records": 16,
+    "localized_questions": 48,
+    "unchanged_core_records": 1166
+  },
+  "scope": "Exact published beta source bytes reconstructed locally; no actual service or database mutation during CI. Reference mixin in registration fixtures is mocked; actual server preflight verifies real reference docs and SDK.",
+  "limitations": [
+    "First CI run failed due to incorrect fixture repository root; corrected in tested candidate.",
+    "No live search acceptance or measured traffic increase asserted by CI."
+  ],
+  "deployment": "NOT_DEPLOYED"
+}
