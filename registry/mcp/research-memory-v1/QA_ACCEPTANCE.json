@@ -1,0 +1,22 @@
+{
+  "format": "synapt-research-memory-acceptance/1",
+  "status": "OFFLINE_TESTS_PASS",
+  "candidate_commit": "730b93f989b8710c2e4ce4f8d24f6bb60a0a462f",
+  "workflow": {
+    "run_id": 49238619790,
+    "job_id": 151479447392,
+    "url": "https://github.com/dron1111/synaptnode/actions/runs/49238619790",
+    "conclusion": "success"
+  },
+  "observed_utc": "2026-12-14T07:50:28.7715932Z",
+  "results": {
+    "legacy_knowledge_tests": 11,
+    "readref_research_memory_tests": 34,
+    "academy_tests": 15,
+    "actual_guest_fixture_integration_tests": 3,
+    "total": 63,
+    "failures": 0
+  },
+  "scope": "Exact committed candidate against pinned catalog, generated Proof V2 fixture, published Academy beta reconstruction, fixture editorial and public guest views, and actual Memory WSGI with a temporary SQLite database. No live service or database mutation during CI.",
+  "deployment": "NOT_DEPLOYED"
+}
