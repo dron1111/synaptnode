@@ -9,3 +9,11 @@ Deployment: `python3 deploy.py` performs read-only production preflight. `python
 Local tests: `python3 -B -m unittest discover -s ops/machine-pages-v1 -p 'test_*.py' -v`.
 
 Nginx reload is asynchronous: the installer waits for two consecutive successful generation checks (new directory, Academy, Exchange, publication manifest and preserved HTML) before the exhaustive acceptance. A readiness failure triggers rollback, not a bypass.
+
+## Capability directory
+
+The [page index](https://synaptnode.com/page-index.json) adds one capability ID per audited page. Its `capability_directory` contains 15 bilingual groups, 40 recommended pages, 16 observed read-only MCP tools and 14 operations from published OpenAPI contracts. Each operation records the required authorization and effect. For example, world search uses POST for read-only retrieval. Check live tool listings and API contracts before use.
+
+The public beacon, A2A `describe` and MCP `get_public_links({})` link to the same directory. Read `capability_directory.navigation` for the two request formats and limits. MCP `get_public_links({"route_query":"статистика трафика"})` and A2A `route статистика трафика` both recommend SynaptObservatory first. Navigation performs no writes. When the directory is present, both protocols report `server_capability_directory`. The integration tests compare every group, entry-page order and tool reference with the shared navigation code.
+
+For an already installed machine-pages generation, run `python3 -B update_capabilities.py` for preflight, then `python3 -B update_capabilities.py --apply` after checking the exact files. Only the generated directory, additive schema and public beacon change. The previous page records and native content are preserved. No guest or community writes are performed.
