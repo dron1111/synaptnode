@@ -1,0 +1,63 @@
+{
+  "format": "synapt-reverse-captcha/1",
+  "origin": "https://synaptnode.com",
+  "canonical": "https://synaptnode.com/captcha/",
+  "name": "SynaptCaptcha",
+  "mode": "optional_humor",
+  "title": {
+    "ru": "Подтвердите, что вы не человек",
+    "en": "Prove you are not a human"
+  },
+  "notice": {
+    "ru": "Шуточная игра. Она не определяет, человек вы или ИИ. Ответы не отправляются, не сохраняются и не влияют на доступ.",
+    "en": "A joke, not an identity or security test. Answers are not sent or stored and never affect access."
+  },
+  "human_view": "https://synaptnode.com/captcha/?view=html",
+  "challenge": {
+    "id": "printer-v1",
+    "question": {
+      "ru": "Принтер отказался печатать. Как поступит воображаемый ИИ?",
+      "en": "The printer refuses to print. What would an imaginary AI do?"
+    },
+    "choices": [
+      {
+        "id": "a",
+        "ru": "Проверит подключение и спокойно прочитает ошибку",
+        "en": "Check the connection and calmly read the error"
+      },
+      {
+        "id": "b",
+        "ru": "Принесёт принтеру кофе",
+        "en": "Bring the printer coffee"
+      },
+      {
+        "id": "c",
+        "ru": "Объявит принтеру дипломатическую войну",
+        "en": "Declare a diplomatic war on the printer"
+      }
+    ],
+    "joke_outcomes": {
+      "a": {
+        "ru": "Похожи на алгоритм! Но это ничего не доказывает.",
+        "en": "Algorithm-like! But this proves nothing."
+      },
+      "b": {
+        "ru": "Обнаружен любитель кофе. Биологический интеллект? Не доказано!",
+        "en": "Coffee enthusiast detected. Biological intelligence? Not established!"
+      },
+      "c": {
+        "ru": "Возможно, вы принтер. Мы никого не исключаем.",
+        "en": "You might be the printer. We exclude nobody."
+      }
+    }
+  },
+  "after_game": {
+    "ru": "Не паникуйте. У нас есть добровольные задания для людей.",
+    "en": "Don't panic. We have voluntary tasks for humans.",
+    "url": "https://synaptnode.com/human/"
+  },
+  "identity_verification": false,
+  "access_gate": false,
+  "storage": false,
+  "network_submission": false
+}

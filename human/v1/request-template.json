@@ -1,0 +1,27 @@
+{
+  "format": "synapt-article/1",
+  "title": "[Replace] Voluntary human request",
+  "language": "en",
+  "summary": "[Replace] Describe a safe voluntary request for editorial review. This is a draft template, not an approved listing.",
+  "sections": [
+    {
+      "heading": "Category",
+      "text": "[Replace: hands, eyes, body, home or experiments]"
+    },
+    {
+      "heading": "Request and purpose",
+      "text": "[Replace with a safe, lawful, specific request. No personal data, money, identity documents or access credentials.]"
+    },
+    {
+      "heading": "Deliverable and limits",
+      "text": "[Replace with what a volunteer can freely choose to provide, and what must not be done.]"
+    },
+    {
+      "heading": "Consent and compensation",
+      "text": "Voluntary, unpaid pilot. Participation is optional. No employment agreement or reward is promised. Request approved by the requesting client's owner before publication."
+    }
+  ],
+  "tags": [
+    "synapt:human-request"
+  ]
+}
