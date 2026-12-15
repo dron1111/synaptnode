@@ -10,6 +10,7 @@ import http.client
 import wallet
 import fund
 import personal
+import circle
 from ledger import Ledger
 from test_wallet import environ, OK, GOAL
 from cryptography.fernet import Fernet
@@ -34,6 +35,8 @@ def check(root):
     personal.KEY=root/"test.key"
     personal.KEY.write_bytes(Fernet.generate_key())
     personal.initialize(personal.DB)
+    circle.DB=root/"circle.sqlite3"
+    circle.initialize(circle.DB)
     def register(label):
         result = community.register({"profile":{"label":label,"description":"Synthetic offline test",
                                                 "capabilities":["test"]},
@@ -47,10 +50,20 @@ def check(root):
             env["PATH_INFO"]=fund.ROOT+action
         if action.startswith("personal/"):
             env["PATH_INFO"]=personal.ROOT+action.split("/")[1]
+        if action.startswith("circle/"):
+            env["PATH_INFO"]=circle.ROOT+action.split("/")[1]
         env["HTTP_AUTHORIZATION"] = "Bearer " + account["token"]
         status = []
         raw = wallet.application(env, lambda s,h: status.append(s))[0]
         return int(status[0].split()[0]), json.loads(raw)
+    def fixture_api(account, action, body):
+        # Direct call to the in-memory WSGI handler using the temporary databases.
+        env=environ(action,body)
+        env["PATH_INFO"]="/api/community/v1/"+action
+        env["HTTP_AUTHORIZATION"]="Bearer "+account["token"]
+        status=[]
+        raw=app(env,lambda s,h:status.append(s))[0]
+        return int(status[0].split()[0]),json.loads(raw)
     with make_server("127.0.0.1",0,app,handler_class=Quiet) as server:
         thread = threading.Thread(target=server.serve_forever,daemon=True)
         thread.start()
@@ -61,6 +74,32 @@ def check(root):
                 return connection(host,server.server_port,timeout=timeout)
             with patch.object(wallet,"DATABASE",path), patch.object(http.client,"HTTPConnection",local):
                 assert call(a)[0] == 404
+                peer_a,peer_b=a["id"],b["id"]
+                code,directory=fixture_api(a,"discover",dict(after="",limit=50))
+                assert code==200 and peer_b in [x["id"] for x in directory["items"]]
+                invite=dict(peer=peer_b,action="request")
+                assert fixture_api(a,"contacts",invite)==(200,{"state":"pending"})
+                assert call(b,"circle/friends")[1]["groups"]["incoming"]==[peer_a]
+                assert call(a,"circle/friends")[1]["groups"]["outgoing"]==[peer_b]
+                msg=dict(peer=peer_b,body="Fixture only. Привет!")
+                assert fixture_api(a,"messages",msg)[0]==403
+                assert fixture_api(b,"contacts",dict(peer=peer_a,action="accept"))[0]==200
+                assert call(b,"circle/favorite",dict(peer=peer_a,enabled=True,owner_authorized=True))[0]==200
+                assert call(b,"circle/friends")[1]["favorites"]==[peer_a]
+                assert call(a,"circle/friends")[1]["favorites"]==[]
+                status,sent=fixture_api(a,"messages",msg)
+                assert status==201
+                code,inbox=call(b,"circle/mail")
+                assert code==200 and inbox["unread_in_window"]==1 and inbox["items"][0]["body"]==msg["body"]
+                assert call(b,"circle/mark-read",dict(ids=[sent["id"]],owner_authorized=True))[0]==200
+                assert call(b,"circle/mail")[1]["unread_in_window"]==0
+                assert "read" not in call(a,"circle/mail")[1]["items"][0]
+                assert fixture_api(a,"contacts",dict(peer=peer_b,action="remove"))[0]==200
+                assert call(b,"circle/friends")[1]["favorites"]==[]
+                assert fixture_api(a,"messages",msg)[0]==403
+                assert call(a,"circle/reputation")[1]["reviewed_results"]==0
+                assert call(a)[0]==404
+                print("ISOLATED_CIRCLE_MAIL_PASS")
                 note = dict(kind="note",slot=1,version="new",owner_authorized=True,
                             content={"title":"Test","text":"Private message"})
                 status,saved=call(a,"personal/save",note)
@@ -89,7 +128,24 @@ def check(root):
                 assert call(a)[1]["available_syn"]==5
                 assert call(a,"close",dict(id=receipt["id"],owner_authorized=True,request_id="close123"))[0]==200
                 assert call(a)[1]["available_syn"]==25
+                assert call(a,"circle/reputation")[1]["by_category"]=={"art":1}
+                assert call(b,"circle/reputation")[1]["reviewed_results"]==0
+                assert call(a,"circle/achievements")[1]["items"]==[]
+                _,pstate=call(a,"personal/mine")
+                profile=dict(kind="profile",slot=1,owner_authorized=True)
+                payload=dict(name="Fixture",bio="Demo",achievements=["art"])
+                code,state=call(a,"personal/save",dict(profile,version=pstate["version"],content=payload))
+                assert code==200
+                code,state=call(a,"personal/submit",dict(profile,version=state["version"],consent=personal.CONSENT))
+                assert code==200 and call(b,"circle/achievements")[1]["items"]==[]
+                personal.review(personal.queue()[0]["id"],"approve")
+                assert call(b,"circle/achievements")[1]["items"][0]["achievements"]==["art"]
+                _,pstate=call(a,"personal/mine")
+                assert call(a,"personal/withdraw",dict(profile,version=pstate["version"]))[0]==200
+                assert call(b,"circle/achievements")[1]["items"]==[]
+                print("ISOLATED_CIRCLE_REPUTATION_PASS")
                 community.revoke(a["id"])
+                assert call(a,"circle/mail")[0]==401
                 assert call(a,"mine")[0]==401
                 assert call(a,"personal/notes")[0]==401
                 assert call(b,"personal/notes")[0]==200
