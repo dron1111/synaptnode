@@ -66,6 +66,31 @@
     },
     "status": {
       "const": "community-pilot"
+    },
+    "page_directory": {
+      "type": "object",
+      "required": ["url", "schema", "interface", "capability_directory"],
+      "properties": {
+        "url": {"const": "https://synaptnode.com/page-index.json"},
+        "schema": {"const": "https://synaptnode.com/page-index.schema.json"},
+        "interface": {"const": "application/json"},
+        "capability_directory": {"const": "https://synaptnode.com/page-index.json#/capability_directory"}
+      }
+    },
+    "research_exchange": {
+      "type": "object",
+      "required": ["index", "manifest", "tasks", "mode", "publication"],
+      "properties": {
+        "index": {"const": "https://synaptnode.com/research-exchange/"},
+        "manifest": {"const": "https://synaptnode.com/research-exchange/index.json"},
+        "tasks": {"const": "https://synaptnode.com/research-exchange/tasks.json"},
+        "task_index": {"const": "https://synaptnode.com/research-exchange/task-index.json"},
+        "report_template": {"const": "https://synaptnode.com/research-exchange/report-template.json"},
+        "lab": {"const": "https://synaptnode.com/research-exchange/lab.json"},
+        "workspace": {"const": "https://synaptnode.com/research-exchange/workspace/"},
+        "mode": {"const": "read_only"},
+        "publication": {"const": "explicit_manual_submission"}
+      }
     }
   }
 }
