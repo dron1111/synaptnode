@@ -134,7 +134,10 @@ def application(env, start):
     from http import HTTPStatus
     try:
         import fund
-        if env.get("PATH_INFO", "").startswith(fund.ROOT):
+        if env.get("PATH_INFO", "").startswith("/api/personal/v1/"):
+            import personal
+            code, result = personal.request(env, identity)
+        elif env.get("PATH_INFO", "").startswith(fund.ROOT):
             code, result = fund.request(env, identity)
         else:
             code, result = request(env, OwnerLedger(DATABASE), identity)
