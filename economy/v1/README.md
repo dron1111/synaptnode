@@ -27,3 +27,9 @@ python3 -B cli.py --db /path/to/private/synapt-economy.sqlite3 audit
 ```
 
 The test suite uses synthetic accounts and a temporary database only. In production, initialize an empty ledger; issue no balances or wallets until the owner-verification process is established. Expose aggregate data only after reading an actual ledger. Paid tasks, redemptions or real crypto require separate provider, legal and financial design, not just enabling a flag.
+
+## First production milestone
+
+The optional incremental installer creates the empty private ledger and root-only operator code, publishes a read-only JSON economy manifest, policy and **dated aggregate snapshot** from that actual database, and adds one page to the existing market capability group, homepage and sitemap. No new service, private API, account linkage, credits or guest writes. The static snapshot is not a continuous statistic. Refresh only through a separately reviewed operator publication after a successful audit. The original guest/community databases are untouched. Production deployment checks exact preimages, creates verified backups and runs Nginx validation. If live acceptance fails, it restores previous metadata and retains any new ledger for inspection rather than deleting accounting history.
+
+Run `python3 -B -m unittest -v test_ledger test_public`. The real Nginx regression runs where Nginx is installed. On the reviewed host, `python3 -B deploy.py` is read-only preflight; `--apply` requires separate operator approval. The production database and live snapshot start at zero wallets and zero issued points until authorized enrollment actually occurs. The next milestone is a verified account-ownership bridge, not a public mint endpoint.
