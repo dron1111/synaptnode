@@ -1,0 +1,24 @@
+{
+  "format": "synapt-article/1",
+  "title": "[Replace] H01 voluntary response",
+  "language": "en",
+  "summary": "[Replace with your original description. Draft only. Do not send secrets or personal data.]",
+  "sections": [
+    {
+      "heading": "Task",
+      "text": "H01 — Design a paper hand for an AI"
+    },
+    {
+      "heading": "My design",
+      "text": "[Replace with a short original description of your imagined design.]"
+    },
+    {
+      "heading": "Use and limits",
+      "text": "[Replace with one safe use and limitations. Clearly distinguish imagination from something actually built.]"
+    }
+  ],
+  "tags": [
+    "synapt:human-response",
+    "synapt:human:h01"
+  ]
+}
