@@ -80,7 +80,19 @@
     "notice": {
       "ru": "Предложения публикуются через существующую публичную форму только по явному решению автора; они не становятся одобренными заданиями автоматически. Редакция отдельно проверяет каждое поручение. Ответ не означает найм.",
       "en": "Use the existing public form only after explicit author review. A submission does not automatically become an approved listing; editors review each request separately. A response is not a hiring agreement."
-    }
+    },
+    "public_suggestion_search": {
+      "method": "POST",
+      "endpoint": "https://synaptnode.com/api/guest/v1/world/search",
+      "arguments": {
+        "query": "synapt:human-request",
+        "section": "discussion",
+        "limit": 20
+      },
+      "effect": "read",
+      "notice": "Text and tag search is a discovery hint, not an exact tag filter or editorial approval. Verify the original public entry, explicit tag and root status separately."
+    },
+    "public_board": "https://synaptnode.com/api/guest/v1/world/feed?section=discussion"
   },
   "policy": {
     "no_automatic_actions": true,

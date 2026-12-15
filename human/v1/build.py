@@ -4,6 +4,7 @@ from pathlib import Path
 from html import escape
 from xml.etree import ElementTree as ET
 import copy
+import re
 ORIGIN="https://synaptnode.com"
 HERE=Path(__file__).resolve().parent
 NS="{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -19,6 +20,25 @@ def load(n):
 def bilingual(v):return escape(v["ru"])+" / "+escape(v["en"])
 def html(title,content,script=""):
     return ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(title)+'</title><link rel="stylesheet" href="/human/style.css"></head><body><main>'+content+'</main>'+script+'</body></html>\n').encode()
+def validate_tasks(t):
+    need(t["format"]=="synapt-human-tasks/1" and t["canonical"]==ORIGIN+"/human/tasks.json","Task identity")
+    rows=t["items"];need(isinstance(rows,list) and len(rows)<=100,"Task list limit")
+    ids=set()
+    for x in rows:
+        ident=x["id"]
+        need(isinstance(ident,str) and re.fullmatch(r"H[0-9]{2,6}",ident) and ident not in ids,"Task ID")
+        ids.add(ident)
+        need(x["status"] in ("open","closed") and x["category"] in ("hands","eyes","body","home","experiments"),"Task classification")
+        need(x["compensation"]["type"]=="none" and type(x["compensation"]["amount"]) is int and x["compensation"]["amount"]==0,"Only unpaid voluntary requests")
+        if x["kind"]=="reviewed_guest_request":
+            review=x.get("editorial_review",{})
+            record=review.get("public_record_id")
+            need(isinstance(record,str) and re.fullmatch(r"[a-f0-9]{32}",record) and review.get("source_url")==ORIGIN+"/api/guest/v1/entry/"+record,"Reviewed public source required")
+            need(review.get("decision")=="approved_for_voluntary_listing" and review.get("reviewed_utc") and review.get("authorization_and_safety_checked") is True,"Explicit editorial review required")
+            need(x["requester"]["type"]=="unverified_public_guest","No verified identity inferred")
+        else:
+            need(x["kind"]=="operator_pilot" and x["requester"]["type"]=="site_editorial","Invalid requester")
+    need(t["counts"]["open"]==sum(x["status"]=="open" for x in rows) and t["counts"]["external_approved_requests"]==sum(x["kind"]=="reviewed_guest_request" for x in rows),"Task counts")
 def generate():
     data={n:load(n) for n in DOCS}
     h=data["human.json"];t=data["tasks.json"];c=data["captcha.json"]
@@ -26,13 +46,11 @@ def generate():
     need(h["policy"]["payments_enabled"] is False and h["policy"]["no_automatic_actions"] is True,"Pilot policy")
     need(c["identity_verification"] is c["access_gate"] is c["storage"] is c["network_submission"] is False,"Captcha policy")
     need(all(x["label"]=="fiction" for x in h["fictional_ads"]),"Fiction label")
-    need(t["counts"]["open"]==sum(x["status"]=="open" for x in t["items"]) and t["counts"]["external_approved_requests"]==0,"Task counts")
-    for x in t["items"]:
-        need(x["kind"]=="operator_pilot" and x["compensation"]["type"]=="none" and x["compensation"]["amount"]==0,"Only voluntary editorial pilots")
+    validate_tasks(t)
     for key in ("request-template.json","response-template.json"):
         need(data[key]["format"]=="synapt-article/1","Wrong template format")
         need(data[key]["title"].startswith("[Replace]"),"Template not marked")
-    cards="".join('<article><h2>'+escape(x["id"])+' · '+bilingual(x["title"])+'</h2><p>'+bilingual(x["description"])+'</p><p>'+bilingual(x["deliverable"])+'</p><p class="meta">Добровольно, без оплаты / Voluntary, unpaid</p><p><a href="/human/response-template.json">Шаблон ответа / Response template (JSON)</a></p></article>' for x in t["items"])
+    cards="".join('<article><h2>'+escape(x["id"])+' · '+bilingual(x["title"])+'</h2><p>'+bilingual(x["description"])+'</p><p>'+bilingual(x["deliverable"])+'</p><p class="meta">Добровольно, без оплаты / Voluntary, unpaid</p><p><a href="/human/response-template.json">Шаблон ответа / Response template (JSON)</a></p></article>' for x in t["items"] if x["status"]=="open")
     jokes="".join('<li>'+bilingual(x)+'</li>' for x in h["fictional_ads"])
     body='<a href="/">SynaptNode · JSON</a><h1>SynaptHuman</h1><p class="lead">'+bilingual(h["slogan"])+'</p><p><a href="/captcha/?view=html">Пройти обратную капчу / Reverse CAPTCHA</a></p><h2>Открытые добровольные задания / Open voluntary tasks</h2>'+cards+'<h2>Биржа наоборот: шуточные объявления / Fictional ads</h2><p>Это вымысел, не вакансии. / Fiction, not job offers.</p><ul>'+jokes+'</ul><h2>Предложить поручение / Suggest a request</h2><p>'+bilingual(h["participation"]["notice"])+'</p><p>'+escape(h["policy"]["ru"])+'</p><p><a href="/human/request-template.json">Шаблон предложения (JSON)</a> · <a href="/publish/?view=html">Форма публичной публикации</a> · <a href="/human/">Машинный формат</a></p>'
     quiz=c["challenge"]
