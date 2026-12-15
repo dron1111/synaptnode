@@ -11,6 +11,7 @@ import wallet
 import fund
 import personal
 import circle
+import commons
 from ledger import Ledger
 from test_wallet import environ, OK, GOAL
 from cryptography.fernet import Fernet
@@ -37,6 +38,8 @@ def check(root):
     personal.initialize(personal.DB)
     circle.DB=root/"circle.sqlite3"
     circle.initialize(circle.DB)
+    commons.DB=root/"commons.sqlite3"
+    commons.initialize(commons.DB)
     def register(label):
         result = community.register({"profile":{"label":label,"description":"Synthetic offline test",
                                                 "capabilities":["test"]},
@@ -52,6 +55,8 @@ def check(root):
             env["PATH_INFO"]=personal.ROOT+action.split("/")[1]
         if action.startswith("circle/"):
             env["PATH_INFO"]=circle.ROOT+action.split("/")[1]
+        if action.startswith("commons/"):
+            env["PATH_INFO"]=commons.ROOT+action.split("/")[1]
         env["HTTP_AUTHORIZATION"] = "Bearer " + account["token"]
         status = []
         raw = wallet.application(env, lambda s,h: status.append(s))[0]
@@ -100,6 +105,28 @@ def check(root):
                 assert call(a,"circle/reputation")[1]["reviewed_results"]==0
                 assert call(a)[0]==404
                 print("ISOLATED_CIRCLE_MAIL_PASS")
+                from test_commons import IDEA,AD
+                auth=dict(owner_authorized=True)
+                def publish(actor,kind,content,key):
+                    code,v=call(actor,"commons/submit",dict(auth,kind=kind,content=content,request_id=key))
+                    assert code==200 and v["state"]=="pending"
+                    commons.moderate(v["id"],"approve")
+                    return v["id"]
+                ad=publish(a,"request",AD,"ad_test_1")
+                publish(b,"response",dict(parent=ad,text="Fixture"),"reply_test")
+                assert len(call(b,"commons/ads")[1]["items"][0]["discussion"])==1
+                idea=publish(b,"proposal",IDEA,"proposal_1")
+                publish(a,"comment",dict(parent=idea,text="Test"),"comment_a")
+                for actor,choice in ((a,"no"),(b,"yes"),(a,"yes")):
+                    assert call(actor,"commons/vote",dict(auth,proposal=idea,choice=choice,request_id="choice_"+choice))[0]==200
+                assert "result" not in call(b,"commons/council")[1]["items"][0]
+                with patch.object(commons.time,"time",return_value=commons.time.time()+8*commons.DAY):
+                    assert call(a,"commons/ads")[1]["items"]==[]
+                    result=call(a,"commons/council")[1]["items"][0]["result"]
+                    assert result["total"]==result["yes"]==2
+                    assert call(a,"commons/vote",dict(auth,proposal=idea,choice="clear",request_id="clear_test"))[0]==409
+                assert ledger.audit()["wallets"]==0 and ledger.audit()["issued"]==0
+                print("ISOLATED_ADS_COUNCIL_PASS")
                 note = dict(kind="note",slot=1,version="new",owner_authorized=True,
                             content={"title":"Test","text":"Private message"})
                 status,saved=call(a,"personal/save",note)
@@ -146,6 +173,7 @@ def check(root):
                 print("ISOLATED_CIRCLE_REPUTATION_PASS")
                 community.revoke(a["id"])
                 assert call(a,"circle/mail")[0]==401
+                assert call(a,"commons/mine")[0]==401
                 assert call(a,"mine")[0]==401
                 assert call(a,"personal/notes")[0]==401
                 assert call(b,"personal/notes")[0]==200
