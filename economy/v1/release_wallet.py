@@ -52,7 +52,7 @@ After={UNIT}.socket synaptnode.service
 User={USER}
 Group={USER}
 WorkingDirectory={CODE}
-ExecStart=/opt/synaptnode/venv/bin/gunicorn --workers 2 --timeout 12 --bind fd://3 --error-logfile - --log-level warning wallet:application
+ExecStart=/opt/synaptnode/venv/bin/gunicorn --workers 2 --timeout 12 --bind unix:/tmp/wallet-fallback.sock --error-logfile - --log-level warning wallet:application
 Environment=PYTHONDONTWRITEBYTECODE=1
 NoNewPrivileges=true
 UMask=0077
@@ -147,10 +147,21 @@ def ready():
     check_api()
 
 
-def install(apply):
+def install(apply, resume=False):
     d.need(os.geteuid()==0 and d.run("hostname").strip().lower() in ("183263","183263.com"),"Host")
     d.need(shutil.disk_usage("/").free>2*1024**3,"Disk minimum")
-    d.need(all(not p.exists() and not p.is_symlink() for p in (CODE,SOCK,SERVICE,SOCKET)),"Check existing installation")
+    if resume:
+        d.need(not SOCK.exists() and not SOCK.is_symlink(), "Previous socket active")
+        for unit in (SERVICE, SOCKET):
+            d.need(d.run("systemctl","show",unit.name,"-p","ActiveState","--value").strip()
+                   in ("inactive","failed"), "Wait for rollback")
+        d.need(d.read(SOCKET)==SOCKET_CONF.encode(), "Unexpected socket unit")
+        previous=SERVICE_CONF.replace("unix:/tmp/wallet-fallback.sock","fd://3").encode()
+        d.need(d.read(SERVICE)==previous, "Unexpected service unit")
+        d.need(CODE.resolve()==CODE and CODE.stat().st_uid==0 and set(CODE.iterdir())=={CODE/n for n in SRC}
+               and all(d.read(CODE/n)==d.read(d.HERE/n) for n in SRC), "Code mismatch")
+    else:
+        d.need(all(not p.exists() and not p.is_symlink() for p in (CODE,SOCK,SERVICE,SOCKET)),"Check existing installation")
     for p,mode in ((d.DATA,0o700),(w.DATABASE,0o600)):
         d.need(p.resolve()==p and p.stat().st_uid==0 and stat.S_IMODE(p.stat().st_mode)==mode,"Initial owner")
     d.need(set(d.DATA.iterdir())=={w.DATABASE} and w.DATABASE.stat().st_nlink==1,"Unexpected ledger files")
@@ -168,7 +179,13 @@ def install(apply):
         account = pwd.getpwnam(USER)
     except KeyError:
         account = None
-    d.need(account is None,"User already exists, review service owner")
+    if resume:
+        import grp
+        d.need(account and account.pw_uid!=0 and account.pw_shell=="/usr/sbin/nologin"
+               and account.pw_dir=="/nonexistent" and grp.getgrgid(account.pw_gid).gr_name==USER
+               and not grp.getgrgid(account.pw_gid).gr_mem, "Worker account mismatch")
+    else:
+        d.need(account is None,"User already exists, review service owner")
     print("SYN_WALLET_PREFLIGHT_PASS",flush=True)
     if not apply:
         return
@@ -180,14 +197,17 @@ def install(apply):
     print("BACKUP",backup,flush=True)
     changed = []
     try:
-        d.run("useradd","--system","--user-group","--no-create-home","--home-dir","/nonexistent",
-              "--shell","/usr/sbin/nologin",USER)
-        account = pwd.getpwnam(USER)
-        CODE.mkdir()
-        CODE.chmod(0o755)
-        for n in SRC:
-            d.atomic(CODE/n,d.read(d.HERE/n))
-        d.atomic(SOCKET,SOCKET_CONF.encode())
+        if not resume:
+            d.run("useradd","--system","--user-group","--no-create-home","--home-dir","/nonexistent",
+                  "--shell","/usr/sbin/nologin",USER)
+            account = pwd.getpwnam(USER)
+            CODE.mkdir()
+            CODE.chmod(0o755)
+            for n in SRC:
+                d.atomic(CODE/n,d.read(d.HERE/n))
+            d.atomic(SOCKET,SOCKET_CONF.encode())
+        else:
+            d.atomic(backup/"service.pre",d.read(SERVICE),mode=0o600)
         d.atomic(SERVICE,SERVICE_CONF.encode())
         d.run("systemctl","daemon-reload")
         d.need(d.read(w.DATABASE)==d.read(backup/"ledger.pre"),"Ledger changed")
@@ -255,7 +275,8 @@ def install(apply):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply",action="store_true")
+    parser.add_argument("--resume-socket-fix",action="store_true")
     options=parser.parse_args()
     with open(d.LOCK,"a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        install(options.apply)
+        install(options.apply,options.resume_socket_fix)
