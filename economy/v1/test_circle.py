@@ -119,3 +119,28 @@ class CircleTests(unittest.TestCase):
             self.assertNotIn(MESSAGE["body"],str(body))
             login.return_value=None
             self.assertEqual(call("friends")[0],401)
+
+
+class ContractTests(unittest.TestCase):
+    def test_owner_routes(self):
+        import circle_pages as pages
+        actions={}
+        for key in pages.PATHS:
+            doc=pages.document(key)
+            self.assertFalse(doc["automatic_actions"])
+            self.assertEqual(doc["interface"],"application/json")
+            for item in doc["owner_operations"].values():
+                if item["url"].startswith(pages.API):
+                    actions[item["url"][len(pages.API):]]=item["method"]
+        self.assertEqual(actions,{**dict.fromkeys(c.READ,"GET"),**dict.fromkeys(c.WRITE,"POST")})
+        self.assertEqual(pages.document("reputation")["public_feed"],pages.API+"achievements")
+
+    def test_community_writes_are_separate(self):
+        import circle_pages as pages
+        mail=pages.document("mail")["owner_operations"]
+        friends=pages.document("friends")["owner_operations"]
+        for item in (mail["send"],mail["report"],friends["contact"]):
+            self.assertTrue(item["url"].startswith(pages.COMM))
+            self.assertEqual(item["method"],"POST")
+        self.assertFalse(mail["mark_read"]["sender_notified"])
+        self.assertFalse(mail["mail"]["reading_changes_state"])
