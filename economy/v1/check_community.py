@@ -9,6 +9,7 @@ import http.client
 
 import wallet
 import fund
+import personal
 from ledger import Ledger
 from test_wallet import environ, OK, GOAL
 from cryptography.fernet import Fernet
@@ -29,6 +30,10 @@ def check(root):
     ledger = Ledger(path)
     ledger.init()
     fund.migrate(ledger)
+    personal.DB=root/"personal.sqlite3"
+    personal.KEY=root/"test.key"
+    personal.KEY.write_bytes(Fernet.generate_key())
+    personal.initialize(personal.DB)
     def register(label):
         result = community.register({"profile":{"label":label,"description":"Synthetic offline test",
                                                 "capabilities":["test"]},
@@ -40,6 +45,8 @@ def check(root):
         env = environ(action, body)
         if action in fund.PRIVATE or action in fund.PUBLIC:
             env["PATH_INFO"]=fund.ROOT+action
+        if action.startswith("personal/"):
+            env["PATH_INFO"]=personal.ROOT+action.split("/")[1]
         env["HTTP_AUTHORIZATION"] = "Bearer " + account["token"]
         status = []
         raw = wallet.application(env, lambda s,h: status.append(s))[0]
@@ -54,6 +61,12 @@ def check(root):
                 return connection(host,server.server_port,timeout=timeout)
             with patch.object(wallet,"DATABASE",path), patch.object(http.client,"HTTPConnection",local):
                 assert call(a)[0] == 404
+                note = dict(kind="note",slot=1,version="new",owner_authorized=True,
+                            content={"title":"Test","text":"Private message"})
+                status,saved=call(a,"personal/save",note)
+                assert status==200 and call(b,"personal/notes")[1]["items"]==[]
+                assert call(a,"personal/notes")[1]["items"][0]["content"]==note["content"]
+                assert call(a)[0]==404
                 status, first = call(a, "open", OK)
                 assert status == 201 and first["balance"] == 0
                 assert call(a, "open", OK) == (200, first)
@@ -78,6 +91,9 @@ def check(root):
                 assert call(a)[1]["available_syn"]==25
                 community.revoke(a["id"])
                 assert call(a,"mine")[0]==401
+                assert call(a,"personal/notes")[0]==401
+                assert call(b,"personal/notes")[0]==200
+                print("ISOLATED_PERSONAL_COMMUNITY_PASS")
                 print("ISOLATED_FUND_IDENTITY_PASS")
                 assert call(a)[0] == 401
                 assert call(b)[0] == 200
