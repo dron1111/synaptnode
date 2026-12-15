@@ -42,7 +42,7 @@ def read(p):
 def run(*a,timeout=30):
     return subprocess.run(a,check=True,timeout=timeout,text=True,capture_output=True).stdout
 def get(path,method="GET"):
-    need(path in PUBLIC or path in VIEWS or path in META or path in ("/publish/?view=html","/_synapt_human_v1/human.html","/human/?view=original","/captcha/?view=original"),"Unexpected public path")
+    need(path in PUBLIC or path in VIEWS or path in META or path in ("/publish/?view=html","/_synapt_human_v1/human.html","/_synapt_human_v1/human.json","/_synapt_human_v1/captcha.json","/human/?view=original","/captcha/?view=original"),"Unexpected public path")
     args=["curl","--silent","--show-error","--noproxy","*","--resolve","synaptnode.com:443:127.0.0.1",
           "--connect-timeout","4","--max-time","12","--max-filesize","524288","-A",UA,"-w","\n%{http_code}\t%{content_type}"]
     if method=="HEAD":args.append("--head")
@@ -63,13 +63,23 @@ def config(root=ROOT):
          '    add_header Strict-Transport-Security "max-age=86400" always;',
          "    add_header X-Content-Type-Options nosniff always;",
          '    add_header Cache-Control "no-store" always;'])
-        policy="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" if internal else "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+        policy="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" if mime=="text/html" else "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"
         rows.append('    add_header Content-Security-Policy "'+policy+'" always;')
-        if internal:rows.append('    add_header X-Robots-Tag "noindex, nofollow" always;')
+        if internal and mime=="text/html":rows.append('    add_header X-Robots-Tag "noindex, nofollow" always;')
         rows.append("}")
         return "\n".join(rows)+"\n"
     text="\n# SynaptHuman and optional joke CAPTCHA v1\n"
-    for p,(name,mime) in PUBLIC.items():text+=block(p,name,mime,view=("human.html" if p=="/human/" else "captcha.html" if p=="/captcha/" else None))
+    for p,(name,mime) in PUBLIC.items():
+        if p in ("/human/","/captcha/"):
+            html_name="human.html" if p=="/human/" else "captcha.html"
+            text+=("location = "+p+" {\n"
+                   "    if ($arg_view = html) { rewrite ^ /_synapt_human_v1/"+html_name+" last; }\n"
+                   "    if ($arg_view = original) { rewrite ^ /_synapt_human_v1/"+html_name+" last; }\n"
+                   "    rewrite ^ /_synapt_human_v1/"+name+" last;\n"
+                   "}\n")
+            text+=block("/_synapt_human_v1/"+name,name,mime,internal=True)
+        else:
+            text+=block(p,name,mime)
     for name in VIEWS.values():text+=block("/_synapt_human_v1/"+name,name,"text/html",internal=True)
     return text.encode()
 def atomic(p,raw,attrs=None):
@@ -88,12 +98,13 @@ def atomic(p,raw,attrs=None):
 def accept_pages(docs):
     for p,(name,mime) in PUBLIC.items():
         code,typ,raw=get(p)
-        need(code==200 and typ==mime and raw==docs[name],"Page mismatch "+p)
+        need(code==200 and typ==mime and raw==docs[name],"Page mismatch "+p+" status="+str(code)+" media_type="+typ+" sha256="+sha(raw)+" expected="+sha(docs[name]))
     for p,name in VIEWS.items():
         need(get(p)==(200,"text/html",docs[name]),"View mismatch "+p)
     for p,name in (("/human/?view=original","human.html"),("/captcha/?view=original","captcha.html")):
         need(get(p)==(200,"text/html",docs[name]),"Original view "+p)
-    need(get("/_synapt_human_v1/human.html")[0]==404,"Internal view exposed")
+    for p in ("/_synapt_human_v1/human.html","/_synapt_human_v1/human.json","/_synapt_human_v1/captcha.json"):
+        need(get(p)[0]==404,"Internal resource exposed "+p)
     need(get("/human/","POST")[0] in (403,405),"Unexpected write route")
     need(get("/captcha/","HEAD")[:2]==(200,"application/json"),"HEAD mismatch")
     need(get("/publish/?view=html")[:2]==(200,"text/html"),"Existing publish form")

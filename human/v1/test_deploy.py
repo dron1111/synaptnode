@@ -9,8 +9,10 @@ class DeployTests(unittest.TestCase):
   self.assertIn("location = /human/ {",raw)
   self.assertIn("location = /captcha/ {",raw)
   self.assertIn("location = /_synapt_human_v1/captcha.html {",raw)
-  self.assertEqual(raw.count("    internal;"),2)
+  self.assertEqual(raw.count("    internal;"),4)
   self.assertEqual(raw.count("limit_except GET"),len(d.PUBLIC)+2)
+  self.assertIn("rewrite ^ /_synapt_human_v1/human.json last;",raw)
+  self.assertIn("rewrite ^ /_synapt_human_v1/captcha.json last;",raw)
   self.assertNotIn("proxy_pass",raw)
   self.assertIn("form-action 'none'",raw)
  def test_rollback_after_reloaded_config(self):

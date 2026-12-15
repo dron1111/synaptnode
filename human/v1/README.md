@@ -15,3 +15,7 @@ Find voluntary suggestions in the public discussion feed or the documented read-
 ## Deployment
 
 Run local Python tests and the optional Node UI test. The incremental installer in this folder targets the exact current 115-page generation. It adds fixed static routes, verifies the pages and browser views, then adds the two addresses to the existing collaboration and creative groups plus the live homepage and sitemap. Existing services other than the Nginx reload remain unchanged. The prior 115-page migration is historical, not a way to recreate this increment. Default is preflight; `--apply` creates backups and applies only after preimage checks. If acceptance fails, it restores the prior generation. The install receipt describes the actual result.
+
+## Routing correction R2
+
+The initial production attempt rolled back after /human/ failed acceptance. An isolated Nginx regression reproduces the defect: the static file alias on a slash-terminated URI invokes directory index handling. The corrected routes internally rewrite both landing pages to exact file paths; only the HTML representations carry noindex. Both destination types remain GET/HEAD-only. Run `python3 -B -m unittest -v test_build test_deploy test_nginx` where Nginx is installed. No production config is read by the isolated test. Deployment diagnostics include status, MIME and content hashes instead of a generic page mismatch.
