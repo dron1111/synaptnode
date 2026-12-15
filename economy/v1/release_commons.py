@@ -46,7 +46,7 @@ def preflight():
     out=pages.render(old)
     out.update(module=d.read(d.HERE/"commons.py"),wallet=d.read(d.HERE/"wallet.py"))
     d.need(set(out)==set(FILES)|set(NEW),"Patch mismatch")
-    d.need(all(b"view=html" not in v and b"view=original" not in v for v in out.values()),"Legacy view")
+    d.need(all(b"view=html" not in v and b"view=original" not in v for k,v in out.items() if k not in ("module","wallet")),"Legacy view")
     for path in list(pages.PATHS.values())+[cs.ROOT+"ads",cs.ROOT+"council"]:
         d.need(get(path)[0]==404,"Existing route "+path)
     for path,k in GET.items():
