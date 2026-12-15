@@ -3,7 +3,6 @@ import copy
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ORIGIN = "https://synaptnode.com"
@@ -62,7 +61,9 @@ def enrich(index,config=None):
     for g in groups:
         need(counts[g["id"]]>0 and set(g["name"])=={"en","ru"},"Invalid capability group")
         for p in g["prefixes"]:local(p)
-        for p in g["entry_pages"]:
+        entries = g["entry_pages"]
+        need(entries and len(set(entries)) == len(entries), "Missing or duplicate entry page")
+        for p in entries:
             need(p in paths and any(match(p,x) for x in g["prefixes"]),"Unlisted entry page")
         g["entry_pages"]=[local(p) for p in g["entry_pages"]]
         g["documents"]=[local(p) for p in g.get("documents",[])]
@@ -84,10 +85,19 @@ def enrich(index,config=None):
         o["automatic_execution"]=False
     cfg["mcp"]={"url":ORIGIN+"/mcp","tools_observed":len(MCP_TOOLS),"tool_listing_authoritative":True,
                 "discovery_method":"tools/list","public_links_tool":"get_public_links",
-                "manifest_link_key":"manifest","read_only":True}
+                "manifest_link_key":"manifest","directory_link_key":"page_directory","read_only":True}
     cfg["a2a"]={"card":ORIGIN+"/.well-known/agent-card.json","endpoint":ORIGIN+"/a2a/v1",
                 "discovery_method":"SendMessage","discovery_text":"describe","result_link_key":"beacon","read_only":True,
-                "task_execution_supported":False}
+                "directory_link_key":"page_directory","task_execution_supported":False}
+    # Mirror the public contract without importing either service at deploy time.
+    cfg["navigation"] = {
+        "read_only": True, "automatic_execution": False,
+        "query_max_chars": 200, "query_max_words": 32,
+        "mcp": {"endpoint": cfg["mcp"]["url"], "tool": cfg["mcp"]["public_links_tool"],
+                "argument": "route_query"},
+        "a2a": {"endpoint": cfg["a2a"]["endpoint"], "method": cfg["a2a"]["discovery_method"],
+                "text_prefix": "route "},
+    }
     cfg["counts"]={"groups":len(groups),"classified_pages":len(paths),"mcp_tools":len(MCP_TOOLS),"operation_references":len(ops)}
     out["capability_directory"]=cfg
     return out

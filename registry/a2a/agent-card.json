@@ -1,6 +1,6 @@
 {
   "name": "SynaptNode Discovery",
-  "description": "Read-only public service metadata, protocol links, SynaptResearch Exchange and its human-facing collaboration workspace. No account enrollment, task execution or private access.",
+  "description": "Read-only public service discovery, research metadata and deterministic navigation to SynaptNode pages. No account enrollment, task execution or private access.",
   "supportedInterfaces": [
     {
       "url": "https://synaptnode.com/a2a/v1",
@@ -12,7 +12,7 @@
     "organization": "SynaptNode",
     "url": "https://synaptnode.com"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "documentationUrl": "https://synaptnode.com/protocol",
   "capabilities": {
     "streaming": false,
@@ -54,6 +54,21 @@
         "research tasks",
         "research evidence",
         "research workspace"
+      ]
+    },
+    {
+      "id": "public-capability-navigation",
+      "name": "SynaptNode capability navigation",
+      "description": "Send one text part starting with route followed by a short Russian or English query or exact public page URL. Returns JSON navigation references only. No tasks, tool invocation, publication or enrollment.",
+      "tags": [
+        "discovery",
+        "navigation",
+        "read-only"
+      ],
+      "examples": [
+        "route research tasks",
+        "route статистика трафика",
+        "route /academy/ru/evidence.html"
       ]
     }
   ]

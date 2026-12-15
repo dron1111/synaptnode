@@ -1,4 +1,6 @@
 import copy,json,unittest
+import sys
+from unittest.mock import patch
 import capability_directory as c
 import deploy as routing
 import update_capabilities as u
@@ -37,6 +39,45 @@ class CapabilityTests(unittest.TestCase):
     def test_overlapping_groups_rejected(self):
         self.cfg["groups"][1]["prefixes"].append("/research/")
         with self.assertRaises(ValueError):c.enrich(self.index,self.cfg)
+
+    def test_require_distinct_entry_pages(self):
+        for entries in ([], ["/", "/"]):
+            self.cfg["groups"][0]["entry_pages"] = entries
+            with self.assertRaisesRegex(ValueError, "entry page"):
+                c.enrich(self.index, self.cfg)
+
+    def test_real_navigation_contract_and_ranking(self):
+        # Exercise the actual API gateway and client against all audited paths.
+        root = c.HERE.parents[1]
+        dirs = ["clients/machine-discovery-v1", "registry/a2a", "registry/mcp/navigation-v1"]
+        with patch.object(sys, "path", [str(root / d) for d in dirs] + sys.path):
+            import gateway, navigation, navigation_contract, adapter
+        index = c.enrich(self.index)
+        clean = gateway.validate_index(index)
+        caps = index["capability_directory"]
+        self.assertEqual(caps["navigation"], navigation_contract.navigation_discovery()["navigation"])
+        for key, value in caps["navigation"]["a2a"].items():
+            self.assertEqual(adapter.PUBLIC["navigation"][key], value)
+        self.assertEqual(adapter.PUBLIC[caps["a2a"]["directory_link_key"]], c.INDEX)
+        self.assertEqual(navigation_contract.navigation_discovery()[caps["mcp"]["directory_link_key"]], c.INDEX)
+        self.assertLessEqual(len(routing.encode(index)), gateway.MAX_BYTES)
+        grouped = {g["id"]:g for g in caps["groups"]}
+        self.assertEqual(set(grouped), set(navigation.BY_ID))
+        self.assertEqual(len({url for g in grouped.values() for url in g["entry_pages"]}), 40)
+        for key, ru, en, entries, _, tools, _ in navigation.GROUPS:
+            with self.subTest(group=key):
+                group = grouped[key]
+                self.assertEqual(group["name"], {"ru":ru, "en":en})
+                self.assertEqual(group["entry_pages"], [c.local(p) for p in entries])
+                self.assertEqual(group["mcp_tools"], list(tools))
+                before = navigation.navigate(self.index, key)
+                after = navigation.navigate(clean, key)
+                self.assertEqual(after["source"], "server_capability_directory")
+                self.assertEqual(before["matches"], after["matches"])
+        for p in clean["pages"]:
+            match = navigation.navigate(clean, p["path"])["matches"][0]
+            self.assertEqual(match["capability_id"], p["capability_id"])
+            self.assertEqual(match["url"], p["url"])
 
     def test_write_cannot_be_automatic(self):
         d=c.enrich(self.index)["capability_directory"]

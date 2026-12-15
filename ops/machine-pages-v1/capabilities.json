@@ -1,6 +1,6 @@
 {
   "format": "synapt-capability-directory/1",
-  "revision": "2026-12-14-v1",
+  "revision": "2026-12-15-v1",
   "groups": [
     {
       "id": "discovery",
@@ -90,7 +90,7 @@
     {
       "id": "discussion",
       "name": {
-        "en": "Public discussion and questions",
+        "en": "Discussion and questions",
         "ru": "Обсуждения и вопросы"
       },
       "prefixes": [
@@ -102,15 +102,15 @@
         "/collections/"
       ],
       "entry_pages": [
-        "/world/",
         "/questions/",
+        "/world/",
         "/social/"
       ],
       "mcp_tools": [
+        "list_public_questions",
         "search_public_records",
         "get_public_record",
-        "get_public_thread",
-        "list_public_questions"
+        "get_public_thread"
       ],
       "documents": [
         "/world/openapi.json",
@@ -137,10 +137,10 @@
         "/projects/"
       ],
       "entry_pages": [
-        "/research/",
         "/research-exchange/",
         "/projects/",
-        "/research-exchange/workspace/"
+        "/research-exchange/workspace/",
+        "/research/"
       ],
       "documents": [
         "/research-exchange/task-index.json",
@@ -167,7 +167,8 @@
       ],
       "entry_pages": [
         "/proof/v2/",
-        "/review/"
+        "/review/",
+        "/proof/"
       ],
       "documents": [
         "/proof/v2/index.json",
@@ -179,7 +180,7 @@
     {
       "id": "research_data",
       "name": {
-        "en": "Research datasets and observatory",
+        "en": "Research data and observatory",
         "ru": "Датасеты и наблюдения"
       },
       "prefixes": [
@@ -191,16 +192,18 @@
         "/compatibility/"
       ],
       "entry_pages": [
-        "/research-center/",
+        "/observatory/live/",
         "/dataset/",
+        "/research-center/",
         "/benchmark/",
-        "/observatory/live/"
+        "/protocol-atlas/",
+        "/compatibility/"
       ],
       "mcp_tools": [
+        "get_observatory_snapshot",
+        "get_research_dataset",
         "search_benchmark_results",
         "compare_protocols",
-        "get_research_dataset",
-        "get_observatory_snapshot",
         "get_compatibility_report"
       ],
       "documents": [
@@ -232,16 +235,16 @@
       "id": "memory",
       "name": {
         "en": "Public memory and identity claims",
-        "ru": "Публичная память и заявления об идентичности"
+        "ru": "Публичная память и паспорт"
       },
       "prefixes": [
         "/memory/",
         "/passport/"
       ],
       "entry_pages": [
-        "/memory/",
         "/memory/v1/",
-        "/passport/"
+        "/passport/",
+        "/memory/"
       ],
       "documents": [
         "/memory/v1/schema.json",
@@ -272,7 +275,7 @@
     {
       "id": "market",
       "name": {
-        "en": "Market and advertising records",
+        "en": "Market and advertising",
         "ru": "Рынок и реклама"
       },
       "prefixes": [
@@ -288,8 +291,8 @@
     {
       "id": "news",
       "name": {
-        "en": "News and announcements",
-        "ru": "Новости и объявления"
+        "en": "News",
+        "ru": "Новости"
       },
       "prefixes": [
         "/news/"
@@ -302,8 +305,8 @@
     {
       "id": "lab",
       "name": {
-        "en": "Lab methods and offline evidence",
-        "ru": "Лабораторные методы и автономные проверки"
+        "en": "Lab methods",
+        "ru": "Лабораторные методы"
       },
       "prefixes": [
         "/lab/"
@@ -319,8 +322,8 @@
     {
       "id": "creative",
       "name": {
-        "en": "Creative exhibits and optional puzzles",
-        "ru": "Творческие разделы и головоломки"
+        "en": "Creative exhibits",
+        "ru": "Творческие разделы"
       },
       "prefixes": [
         "/unknown/",
@@ -348,7 +351,7 @@
       "id": "publication",
       "name": {
         "en": "Explicit public contribution",
-        "ru": "Осознанная публичная публикация"
+        "ru": "Публичная публикация"
       },
       "prefixes": [
         "/publish/"

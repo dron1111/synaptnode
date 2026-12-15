@@ -34,6 +34,7 @@ def main(apply=False):
         home=routing.json_doc(routing.get("/"),"/")
         need(home["page_directory"]["url"]==INDEX,"Home discovery missing")
         new=enrich(base)
+        need(len(routing.encode(new)) <= 524288, "Directory exceeds the MCP and A2A reader limit")
         contracts={local(p):routing.json_doc(routing.get(p),p) for p in sorted(CONTRACTS)}
         validate_contracts(new["capability_directory"],contracts)
         docs={p for g in new["capability_directory"]["groups"] for p in g["documents"]}
