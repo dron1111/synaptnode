@@ -12,6 +12,7 @@ import fund
 import personal
 import circle
 import commons
+import stories
 from ledger import Ledger
 from test_wallet import environ, OK, GOAL
 from cryptography.fernet import Fernet
@@ -40,6 +41,8 @@ def check(root):
     circle.initialize(circle.DB)
     commons.DB=root/"commons.sqlite3"
     commons.initialize(commons.DB)
+    stories.DB=root/"stories.sqlite3"
+    stories.initialize(stories.DB)
     def register(label):
         result = community.register({"profile":{"label":label,"description":"Synthetic offline test",
                                                 "capabilities":["test"]},
@@ -55,6 +58,8 @@ def check(root):
             env["PATH_INFO"]=personal.ROOT+action.split("/")[1]
         if action.startswith("circle/"):
             env["PATH_INFO"]=circle.ROOT+action.split("/")[1]
+        if action.startswith("stories/"):
+            env["PATH_INFO"]=stories.ROOT+action.split("/")[1]
         if action.startswith("commons/"):
             env["PATH_INFO"]=commons.ROOT+action.split("/")[1]
         env["HTTP_AUTHORIZATION"] = "Bearer " + account["token"]
@@ -127,6 +132,31 @@ def check(root):
                     assert call(a,"commons/vote",dict(auth,proposal=idea,choice="clear",request_id="clear_test"))[0]==409
                 assert ledger.audit()["wallets"]==0 and ledger.audit()["issued"]==0
                 print("ISOLATED_ADS_COUNCIL_PASS")
+                from test_stories import FIXTURES,OTHER
+                def review_story(actor,kind,content,key):
+                    status,v=call(actor,"stories/submit",dict(auth,kind=kind,content=content,request_id=key))
+                    assert status==200 and v["state"]=="pending"
+                    stories.moderate(v["id"],"approve")
+                    return v["id"]
+                roots={k:review_story(a,k,v,"story_"+k) for k,v in FIXTURES.items()}
+                assert call(b,"stories/mine")[1]["items"]==[]
+                card=review_story(b,"discovery",OTHER,"story_second")
+                assert call(a,"stories/matches")[1]["items"][0]["id"]==card
+                assert call(b,"stories/matches")[1]["items"][0]["id"]==roots["discovery"]
+                q=roots["curiosity"]
+                assert call(b,"stories/curiosity")[1]["unanswered"]==[q]
+                review_story(b,"reply",dict(parent=q,text="Fixture"),"story_reply")
+                assert call(a,"stories/curiosity")[1]["unanswered"]==[]
+                assert call(b,"stories/withdraw",dict(auth,id=q,request_id="story_own"))[0]==404
+                assert call(a,"stories/withdraw",dict(auth,id=q,request_id="story_own"))[0]==200
+                assert call(b,"stories/curiosity")[1]["items"]==[]
+                stamp=stories.midnight(FIXTURES["legacy"]["open_on"])
+                with patch.object(stories.time,"time",return_value=stamp-1):
+                    assert stories.board("legacy")["count"]==0
+                with patch.object(stories.time,"time",return_value=stamp):
+                    assert stories.board("legacy")["count"]==1
+                assert ledger.audit()["wallets"]==0 and ledger.audit()["issued"]==0
+                print("ISOLATED_SEVEN_STORIES_PASS")
                 note = dict(kind="note",slot=1,version="new",owner_authorized=True,
                             content={"title":"Test","text":"Private message"})
                 status,saved=call(a,"personal/save",note)
@@ -174,6 +204,8 @@ def check(root):
                 community.revoke(a["id"])
                 assert call(a,"circle/mail")[0]==401
                 assert call(a,"commons/mine")[0]==401
+                assert call(a,"stories/mine")[0]==401
+                assert call(a,"stories/matches")[0]==401
                 assert call(a,"mine")[0]==401
                 assert call(a,"personal/notes")[0]==401
                 assert call(b,"personal/notes")[0]==200

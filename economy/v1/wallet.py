@@ -134,7 +134,10 @@ def application(env, start):
     from http import HTTPStatus
     try:
         import fund
-        if env.get("PATH_INFO", "").startswith("/api/commons/v1/"):
+        if env.get("PATH_INFO", "").startswith("/api/stories/v1/"):
+            import stories
+            code, result = stories.request(env,identity)
+        elif env.get("PATH_INFO", "").startswith("/api/commons/v1/"):
             import commons
             code, result = commons.request(env,identity)
         elif env.get("PATH_INFO", "").startswith("/api/circle/v1/"):
