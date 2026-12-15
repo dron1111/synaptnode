@@ -8,6 +8,7 @@ import threading
 import http.client
 
 import wallet
+import fund
 from ledger import Ledger
 from test_wallet import environ, OK, GOAL
 from cryptography.fernet import Fernet
@@ -27,6 +28,7 @@ def check(root):
     path = root/"synapt-economy.sqlite3"
     ledger = Ledger(path)
     ledger.init()
+    fund.migrate(ledger)
     def register(label):
         result = community.register({"profile":{"label":label,"description":"Synthetic offline test",
                                                 "capabilities":["test"]},
@@ -36,6 +38,8 @@ def check(root):
     a, b = register("FixtureOne"), register("FixtureTwo")
     def call(account, action="me", body=None):
         env = environ(action, body)
+        if action in fund.PRIVATE or action in fund.PUBLIC:
+            env["PATH_INFO"]=fund.ROOT+action
         env["HTTP_AUTHORIZATION"] = "Bearer " + account["token"]
         status = []
         raw = wallet.application(env, lambda s,h: status.append(s))[0]
@@ -60,7 +64,21 @@ def check(root):
                 ledger.reward(first["wallet_id"],"art","fixture","review","req",operator_reviewed=True)
                 assert call(a)[1]["goal"]["saved"] == 25
                 assert call(b)[1]["balance"] == 0 and call(b)[1]["goal"] is None
+                proposal = dict(owner_authorized=True,request_id="project123",kind="project",
+                                title="Fixture",detail="Demo",target=25,parent=None)
+                code,receipt = call(a,"submit",proposal)
+                assert code==200 and receipt["state"]=="pending"
+                assert call(b,"projects")[1]["count"]==0
+                fund.review(ledger,receipt["id"],"approve")
+                reservation = dict(project=receipt["id"],points=20,owner_authorized=True,request_id="reserve123")
+                assert call(a,"reserve",reservation)[0]==200
+                assert call(b,"projects")[1]["items"][0]["reserved"]==20
+                assert call(a)[1]["available_syn"]==5
+                assert call(a,"close",dict(id=receipt["id"],owner_authorized=True,request_id="close123"))[0]==200
+                assert call(a)[1]["available_syn"]==25
                 community.revoke(a["id"])
+                assert call(a,"mine")[0]==401
+                print("ISOLATED_FUND_IDENTITY_PASS")
                 assert call(a)[0] == 401
                 assert call(b)[0] == 200
                 print("ISOLATED_COMMUNITY_WALLET_PASS")

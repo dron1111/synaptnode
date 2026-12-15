@@ -120,6 +120,12 @@ class Ledger:
     @staticmethod
     def balance(db,wid):
         return db.execute("SELECT COALESCE((SELECT SUM(amount) FROM entries WHERE dst=?),0)-COALESCE((SELECT SUM(amount) FROM entries WHERE src=?),0)",(wid,wid)).fetchone()[0]
+    @staticmethod
+    def reserved(db, wid):
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fund_reservations'").fetchone():
+            return 0
+        return db.execute("SELECT coalesce(sum(points),0) FROM fund_reservations WHERE owner=?", (wid,)).fetchone()[0]
+
     def enroll(self,account_ref,enrollment_ref,*,operator_verified=False):
         """Operator assertion only; no claim that account ownership was automatically verified."""
         need(operator_verified is True,"Account owner verification required")
@@ -163,7 +169,7 @@ class Ledger:
             else:
                 need(kind=="transfer" and src!=dst and category is None and evidence is None,"Invalid transfer")
                 self.exists(db,src)
-                need(self.balance(db,src)>=n,"Insufficient SYN")
+                need(self.balance(db,src)-self.reserved(db,src)>=n,"Insufficient available SYN")
             row={**spec,"created":now,"utc_day":day,"prev_hash":last["digest"] if last else "0"*64}
             digest=hashlib.sha256(encode(row)).hexdigest()
             keys=list(row)+["digest"];values=list(row.values())+[digest]
@@ -194,10 +200,11 @@ class Ledger:
         with self.tx() as db:
             self.exists(db,wid)
             balance=self.balance(db,wid)
+            reserved=self.reserved(db,wid)
             goal=db.execute("SELECT category,target FROM goals WHERE wallet=?",(wid,)).fetchone()
             rows=db.execute("SELECT seq,kind,src,dst,amount,category,created,digest FROM entries WHERE (src=? OR dst=?) AND seq<? ORDER BY seq DESC LIMIT ?",(wid,wid,before if before is not None else 2**63-1,limit+1)).fetchall()
             history=[{"sequence":r["seq"],"kind":r["kind"],"direction":"in" if r["dst"]==wid else "out","amount":r["amount"],"category":r["category"],"created":r["created"],"digest":r["digest"]} for r in rows[:limit]]
-            return {"format":"synapt-wallet/1","wallet_id":wid,"currency":"SYN","balance":balance,"history":history,"next_before":history[-1]["sequence"] if len(rows)>limit else None,"goal":None if goal is None else {"category":goal["category"],"target":goal["target"],"saved":min(balance,goal["target"]),"reserved":False}}
+            return {"format":"synapt-wallet/1","wallet_id":wid,"currency":"SYN","balance":balance,"reserved_syn":reserved,"available_syn":balance-reserved,"history":history,"next_before":history[-1]["sequence"] if len(rows)>limit else None,"goal":None if goal is None else {"category":goal["category"],"target":goal["target"],"saved":min(balance,goal["target"]),"reserved":False}}
     def audit(self):
         """Consistent read snapshot: recompute balances, policy limits and chain."""
         with self.tx() as db:
@@ -224,4 +231,12 @@ class Ledger:
                 balances[dst]+=n
                 prev=r["digest"];last_seq=r["seq"];last_time=r["created"]
             need(sum(balances.values())==total and all(v>=0 for v in balances.values()),"Supply conservation failure")
-            return {"format":"synapt-economy-summary/1","currency":"SYN","cash_value":False,"wallets":len(balances),"issued":total,"circulating":total,"lifetime_cap":CAP,"remaining_issuance":CAP-total,"reward_count":rewards,"transfer_count":transfers,"ledger_entries":last_seq,"chain_head":prev,"integrity":"PASS","observed_utc":datetime.fromtimestamp(self.now(),timezone.utc).isoformat()}
+            reserved=0
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='fund_reservations'").fetchone():
+                need(db.execute("SELECT 1 FROM sqlite_master WHERE type='trigger' AND name='fund_guard'").fetchone(),"Missing reserve guard")
+                for wid,n in db.execute("SELECT owner,sum(points) FROM fund_reservations GROUP BY owner"):
+                    need(0<=n<=balances[wid],"Over-reserved balance")
+                    reserved+=n
+                for kind,state,target,n in db.execute("SELECT i.kind,i.state,i.target,sum(r.points) FROM fund_reservations r JOIN fund_items i ON i.id=r.project GROUP BY i.id"):
+                    need(kind=="project" and n<=target and (n==0 or state=="open"),"Invalid project reserve")
+            return {"reserved_syn":reserved,"format":"synapt-economy-summary/1","currency":"SYN","cash_value":False,"wallets":len(balances),"issued":total,"circulating":total,"lifetime_cap":CAP,"remaining_issuance":CAP-total,"reward_count":rewards,"transfer_count":transfers,"ledger_entries":last_seq,"chain_head":prev,"integrity":"PASS","observed_utc":datetime.fromtimestamp(self.now(),timezone.utc).isoformat()}
