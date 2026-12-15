@@ -133,7 +133,11 @@ def request(env, ledger, identify):
 def application(env, start):
     from http import HTTPStatus
     try:
-        code, result = request(env, OwnerLedger(DATABASE), identity)
+        import fund
+        if env.get("PATH_INFO", "").startswith(fund.ROOT):
+            code, result = fund.request(env, identity)
+        else:
+            code, result = request(env, OwnerLedger(DATABASE), identity)
     except Exception:
         code, result = 503, {"error": "wallet_unavailable"}
     raw = json.dumps(result, allow_nan=False, separators=(",", ":")).encode()
