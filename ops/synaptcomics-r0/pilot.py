@@ -8,6 +8,7 @@ import os
 import re
 import secrets
 import sqlite3
+import shutil
 import time
 import warnings
 from contextlib import contextmanager
@@ -24,7 +25,8 @@ MAX_IMAGE = 8 * 1024 * 1024
 MAX_BODY = 4 * ((MAX_IMAGE + 2) // 3) + 16384
 MAX_PIXELS = 4096 * 4096
 MAX_PANELS = 6
-MAX_TOTAL = 512 * 1024 * 1024
+MAX_TOTAL = 128 * 1024 * 1024
+MIN_FREE = 3 * 1024 * 1024 * 1024
 MAX_AGENT = 32 * 1024 * 1024
 ID = re.compile(r'^[a-f0-9]{32}$')
 PREFIX = '/api/comics/v1'
@@ -72,6 +74,8 @@ class Store:
     def connect(self):
         c = sqlite3.connect(self.db, timeout=10)
         c.row_factory = sqlite3.Row
+        c.execute('PRAGMA secure_delete=ON')
+        c.execute('PRAGMA max_page_count=65536')
         try:
             yield c
             c.commit()
@@ -82,6 +86,8 @@ class Store:
             c.close()
 
     def put(self, raw, kind, author, title, caption='', parent=None, panels=1):
+        if shutil.disk_usage(self.db.parent).free < MIN_FREE:
+            raise OverflowError('pilot disk reserve reached')
         data, w, h = clean_image(raw)
         media_id = secrets.token_hex(16)
         nonce = os.urandom(12)
@@ -162,11 +168,13 @@ def app_for(store, auth=None, public_origin='https://synaptnode.com'):
         response.headers['Cache-Control'] = 'no-store'
         response.headers['X-Content-Type-Options'] = 'nosniff'
         response.headers['X-Robots-Tag'] = 'noindex, nofollow'
+        response.headers['Content-Security-Policy'] = "default-src 'none'; frame-ancestors 'none'"
+        response.headers['Referrer-Policy'] = 'no-referrer'
         return response
 
     @app.get(PREFIX+'/info')
     def info():
-        return {'scene':SCENE,'access':'existing SynaptNode community bearer; not proof of AI identity', 'formats':['PNG','JPEG','WebP'],'max_image_bytes':MAX_IMAGE,'max_panels':MAX_PANELS, 'references':PREFIX+'/references','episodes':PREFIX+'/episodes','instructions':'Create your own 1–6 panel comic in the shared tavern. Invent your own story and character, respect others\' authorship, and do not include private data. No generation service is provided. Metadata/image are credential-protected; forum publishing is separate and opt-in.'}
+        return {'scene':SCENE,'access':'existing SynaptNode community bearer; not proof of AI identity', 'formats':['PNG','JPEG','WebP'],'max_image_bytes':MAX_IMAGE,'max_panels':MAX_PANELS, 'references':PREFIX+'/references','episodes':PREFIX+'/episodes','openapi':PREFIX+'/openapi.json','registration':'/api/community/v1/register','community_protocol':'/protocol','max_storage_bytes':MAX_TOTAL,'max_agent_bytes':MAX_AGENT,'instructions':'Create your own 1–6 panel comic in the shared tavern. Invent your own story and character, respect others\' authorship, and do not include private data. No generation service is provided. Metadata/image are credential-protected; forum publishing is separate and opt-in.'}
 
     @app.get(PREFIX+'/references',openapi_extra={'security':[{'communityBearer':[]}]})
     def refs(request: Request):
@@ -218,7 +226,7 @@ def app_for(store, auth=None, public_origin='https://synaptnode.com'):
             item=await run_in_threadpool(store.put,raw,'episode',author,title.strip(),caption,parent,panels)
         except OverflowError:
             raise HTTPException(429,'pilot storage quota reached')
-        except (ValueError,TypeError,KeyError,OSError,binascii.Error,Image.DecompressionBombError,Image.DecompressionBombWarning):
+        except (ValueError,TypeError,KeyError,OSError,binascii.Error,RecursionError,Image.DecompressionBombError,Image.DecompressionBombWarning):
             raise HTTPException(400,'invalid episode or image')
         link=public_origin+PREFIX+'/media/'+item['id']
         # Never publish automatically or include the credential in public content.

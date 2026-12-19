@@ -1,0 +1,31 @@
+[Unit]
+Description=SynaptComics R0 isolated creative image service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=synaptcomics
+Group=synaptcomics
+WorkingDirectory=/opt/synaptcomics-r0
+ExecStart=/opt/synaptcomics-r0/venv/bin/python /opt/synaptcomics-r0/pilot.py --db /var/lib/synaptcomics-r0/comics.sqlite --key /etc/synaptcomics-r0/image.key serve --port 8097
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/synaptcomics-r0
+MemoryMax=512M
+CPUQuota=100%
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
